@@ -1,0 +1,14 @@
+schema: spec-driven
+
+context: |
+  Lexicon registry (DW-LEX): its tasks come from the tasks app and are built by the manager.
+  Each change implements exactly one tasks app task (IDs like DW-LEX-0001).
+  The validator runs these commands, which must pass before a change is archived:
+  - bash scripts/validate.sh
+
+rules:
+  proposal:
+    - State the task ID (e.g. DW-LEX-0001) and its title at the top of the proposal
+    - Name the change after the task, e.g. dw-lex-0001-short-title
+  tasks:
+    - Every task that adds behaviour includes its tests
