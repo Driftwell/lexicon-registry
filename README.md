@@ -37,7 +37,7 @@ Slow tests belong in separate scripts that `validate.sh` does not run. There are
 
 ## Add or change a Lexicon
 
-1. Write the JSON in `lexicons/`, in the path of its type name. Reuse a published Lexicon before defining one.
+1. Write the JSON in `lexicons/`, in the path of its type name. Reuse a published Lexicon before defining one; [`docs/reuse.md`](docs/reuse.md) records what was reviewed, and a new type gets a row there.
 2. Install the packages and build, which generates the code and writes `dist/`:
 
    ```sh
