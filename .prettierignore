@@ -1,0 +1,14 @@
+# Generated and built files
+dist/
+.build/
+.tools/
+packages/lexicons/src/generated/
+pnpm-lock.yaml
+
+# Written or locked by other tools
+*.md
+openspec/
+.agents/
+.claude/
+third-party-lexicons/
+lexicons.json

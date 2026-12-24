@@ -21,6 +21,8 @@ See proposal.md. Checked on 2026-12-24 in a scratch directory outside the repo, 
 
 **Versions, pinned exactly.** `@atproto/lex` 0.8.5; pnpm 10.34.10 in `packageManager` (install from git was tried with pnpm 10, per DW-LEX-0006; 12 exists); TypeScript 6.0.3 (7.x is out of range for `typescript-eslint`); `@types/node` 22.x; current Vitest, ESLint, `typescript-eslint` and Prettier releases that support Node 22. `pnpm-lock.yaml` is committed and installs use `--frozen-lockfile`.
 
+**Node.js 22.19 is the minimum.** `@atproto/lex` 0.8.5 installs `undici` 8, which needs 22.19 (on 22.0.0 `lex` crashed with a `TypeError`). `engines` and `validate.sh` name 22.19, instead of pinning older dependencies to reach early 22 releases. The built package itself loads on 22.0.0.
+
 **pnpm through corepack**, as `corepack pnpm` with the download prompt off; `npx --yes pnpm@10.34.10` when corepack is absent (Node 25+). No `corepack enable`, which can need root. So scripts must not call a bare `pnpm` from inside another script.
 
 **goat.** `scripts/` keeps version 0.2.11 and the SHA-256 of the archive for each supported platform, and downloads into ignored `.tools/`. The archive is verified on every run, then unpacked. Values, which match the release's asset digests:

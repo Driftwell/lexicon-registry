@@ -7,7 +7,7 @@ Gives anyone, including an unattended session, one command that tells whether a 
 ## ADDED Requirements
 
 ### Requirement: One command validates a clean clone
-`bash scripts/validate.sh` SHALL install what it needs, then run lint, type checks, tests and the build. It SHALL need only Node.js 22 or later, common shell tools and network access, with no root, account or secret. It SHALL exit 0 only if every step passed.
+`bash scripts/validate.sh` SHALL install what it needs, then run lint, type checks, tests and the build. It SHALL need only Node.js 22.19 or later, common shell tools and network access, with no root, account or secret. It SHALL exit 0 only if every step passed.
 
 #### Scenario: Clean clone
 - **WHEN** the command runs on a clean clone on Linux where pnpm and goat are not installed
@@ -18,7 +18,7 @@ Gives anyone, including an unattended session, one command that tells whether a 
 - **THEN** the command exits with a non-zero status
 
 #### Scenario: Unsupported Node.js
-- **WHEN** the command runs on a Node.js version older than 22
+- **WHEN** the command runs on a Node.js version older than 22.19
 - **THEN** it stops with a message naming the required version
 
 ### Requirement: Downloaded tools are verified

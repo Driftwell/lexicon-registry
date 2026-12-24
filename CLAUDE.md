@@ -27,3 +27,11 @@ This repository also provides the shared contracts of the other projects. Change
 ## Technology
 
 TypeScript on Node.js 22 or later, with pnpm. SQLite stores the data, where a database is needed.
+
+## Commands
+
+- `bash scripts/validate.sh`: every check, on a clean clone.
+- `corepack pnpm run build`: generates the code and writes `packages/lexicons/dist/`. Run it and commit `dist/` after changing a Lexicon or a tool version.
+- `corepack pnpm run format`: applies Prettier.
+
+See `README.md` for the layout and how to add a Lexicon.

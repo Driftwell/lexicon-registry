@@ -1,0 +1,4 @@
+node_modules/
+.tools/
+.build/
+packages/lexicons/src/generated/
