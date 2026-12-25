@@ -1,31 +1,23 @@
-Result: FAIL
+Result: PASS
 
 # Verification of dw-lex-0012-define-layer-methods
 
+Second verification, of HEAD 43c16a4, after tasks 6.1 and 6.2.
+
 ## Checks run
 
-- `bash scripts/validate.sh` on a fresh clone of HEAD (8420531): passed (989 tests in 49 files, the browser tests, the `dist/` comparison and the install check).
-- `openspec validate dw-lex-0012-define-layer-methods --strict`: passed.
+- `bash scripts/validate.sh` on a fresh clone of HEAD: passed (994 tests in 49 files, 16 browser tests and the other checks).
 - `node scripts/generate-vectors.mjs --check` on the same clone: passed.
-- All tasks of tasks.md 1.1 to 5.4 are done. The Lexicons, functions, vectors, tests, document and release 0.7.0 are there.
+- `openspec validate dw-lex-0012-define-layer-methods --strict`: passed.
+- All tasks of tasks.md, 1.1 to 6.2, are done.
 
-## Problems
+## The two earlier problems
 
-Both concern the requirement "A requestId is used once": a repeat with the same content gets the first answer.
+- **Held requests without `resultCid` (6.1):** fixed. The obligation to keep the computed `resultCid` is in `docs/layer-methods.md`, `docs/layer-records.md`, the docstring of `compareRequests`, design.md and the spec delta. Tests cover rejected and stale `create` and `update`. `isSuggestion` still accepts a suggestion without it, so it is an obligation of the layer that the package does not check.
+- **Repeat of an accepted `share` (6.2):** fixed in the document, design.md and the spec delta, with a test.
 
-### 1. An identical repeat of a rejected or stale `create` can get `RequestIdReused`
+## Notes, not blocking
 
-A `create` may be sent without `resultCid`. The layer computes it from `record`, but nothing says that it must keep it in the suggestion of a held request: `docs/layer-records.md` lists `resultCid` as optional, and `docs/layer-methods.md` only says that the layer computes it. After a rejection the record is gone. `isSuggestion` accepts such an outcome without `resultCid`, and `compareRequests` then answers `different` for the identical request.
-
-Reproduced with the built package: a rejected `create` suggestion without `resultCid` is valid, and the identical repeat (with its computed `resultCid`) compares as `different`.
-
-The same omission lets a *different* patch pass as a repeat of a rejected or stale held `update` (reproduced: `same`). The documented limit names only saved updates. Keeping the computed `resultCid` when a request is held closes both, with no schema change. The docstring of `compareRequests` mentions this only for a pending `update`.
-
-### 2. The first answer of an accepted `share` cannot be rebuilt
-
-An accepted `share` answers with the current CID of the item (design, Lexicon, document). Its history record holds no CID, and `isHistoryRecord` refuses `resultCid` for a `share`. After the item changes, the layer cannot give that CID again. `docs/layer-methods.md` says "The first answer can be rebuilt from what is kept", and design.md says the same. This is not true for this case. No new stored field is needed: state that a repeat of an accepted `share` answers with `accepted` and the address, and may leave out `cid` (the output already allows that), in the document and the spec delta.
-
-## Notes, no fix needed
-
-- The mock server in `test/layer-methods.test.ts` covers the contract only as far as its calls need. Behaviour of a real layer (cursor changes, expiry, order of checks) is stated in the specs and document and is out of scope.
-- The limit for a saved `update` sent without `resultCid` is documented and allowed by the spec delta ("Update that cannot be recomputed").
+1. **A repeat whose patch no longer applies.** An `update` repeated with the same `requestId`, `item` and `baseCid`, with a different patch that cannot be applied, and without `resultCid`, has no CID to compare. `compareRequests` answers `same` (checked with the built package), also while `baseCid` is still current. The documented limit names only a base version that is gone, and the documents do not say what a layer answers here. Nothing is applied either way. One sentence in "Request IDs and repeats" would settle it, for example that such a repeat gets `RequestIdReused`.
+2. **Stale `update` first sent without `resultCid`.** A different patch without `resultCid` gets the first answer and is not applied. This is the documented limit and the spec delta allows it. Requiring `resultCid` on every `update` would close it, a schema change that is possible until publication.
+3. **`cid` in the `requestChange` Lexicon.** Its description says that an accepted `share` gives the current CID of the item, and does not say that a repeat may leave it out. The output schema allows that.
