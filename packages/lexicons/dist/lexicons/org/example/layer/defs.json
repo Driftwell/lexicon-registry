@@ -1,0 +1,24 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.defs",
+  "defs": {
+    "itemRef": {
+      "type": "object",
+      "description": "One version of a private or public item. The uri is 'entity://<DID>/<type>/<key>' or 'at://<DID>/<type>/<key>', with no handle, query or fragment. The schema accepts other URIs, so a reader MUST also check the uri with the rule function isItemUri of the types package. A public record MUST NOT carry an 'entity://' address; public records use com.atproto.repo.strongRef.",
+      "required": ["uri", "cid"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 3072,
+          "description": "Address of the item: 'entity://' for a private item, 'at://' for a public record, each with a DID, a type and a key."
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the version of the item."
+        }
+      }
+    }
+  }
+}

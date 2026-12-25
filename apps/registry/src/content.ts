@@ -18,6 +18,7 @@ const RULES: Record<string, { document: DocumentName; sections?: string[] }> = {
   'content.origin': { document: 'public-records', sections: ['Origin tag'] },
   'layer.editor': { document: 'public-records', sections: ['Editor listing'] },
   'content.images': { document: 'images' },
+  'layer.defs': { document: 'entity-uri' },
   'content.addressProof': { document: 'address-proof' },
   'registry.defs': {
     document: 'registry-queries',

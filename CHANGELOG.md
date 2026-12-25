@@ -4,6 +4,16 @@ Changes to published paths and types.
 
 ## Unreleased
 
+## 0.3.0 - 2026-12-25
+
+### Added
+
+- The object `org.example.layer.defs` with `itemRef`, a reference to one version of a private or public item (group `stage-4`, state `ready`).
+- The exports `parseEntityUri`, `formatEntityUri`, `isEntityUri`, `InvalidEntityUriError`, `EntityUriParts`, `isItemUri` and `recordCid` of `@driftwell/lexicons`, and the exports of the new type under `org.example` and `layer`.
+- The dependency `@atproto/syntax` 0.8.0 of the package.
+- Test vectors in `packages/lexicons/vectors/entity-uri/` and `packages/lexicons/vectors/cid/`.
+- `docs/entity-uri.md`, with the rules of `entity://` addresses and record CIDs, served by the registry site at `/docs/entity-uri`.
+
 ## 0.2.0 - 2026-12-25
 
 ### Added

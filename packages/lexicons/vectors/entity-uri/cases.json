@@ -1,0 +1,276 @@
+{
+  "cases": [
+    {
+      "name": "did:plc",
+      "uri": "entity://did:plc:ana/net.sample.note/3lab2c",
+      "valid": true,
+      "did": "did:plc:ana",
+      "type": "net.sample.note",
+      "key": "3lab2c"
+    },
+    {
+      "name": "did:plc of 24 characters",
+      "uri": "entity://did:plc:abcdefghijklmnopqrstuv27/net.sample.note/3lab2c",
+      "valid": true,
+      "did": "did:plc:abcdefghijklmnopqrstuv27",
+      "type": "net.sample.note",
+      "key": "3lab2c"
+    },
+    {
+      "name": "did:web",
+      "uri": "entity://did:web:a.example/net.sample.note/3lab2c",
+      "valid": true,
+      "did": "did:web:a.example",
+      "type": "net.sample.note",
+      "key": "3lab2c"
+    },
+    {
+      "name": "did:web with a port",
+      "uri": "entity://did:web:a.example%3A3000/net.sample.note/3lab2c",
+      "valid": true,
+      "did": "did:web:a.example%3A3000",
+      "type": "net.sample.note",
+      "key": "3lab2c"
+    },
+    {
+      "name": "did:web with one label",
+      "uri": "entity://did:web:localhost%3A8080/net.sample.note/3lab2c",
+      "valid": true,
+      "did": "did:web:localhost%3A8080",
+      "type": "net.sample.note",
+      "key": "3lab2c"
+    },
+    {
+      "name": "type with an uppercase name",
+      "uri": "entity://did:plc:ana/net.sample.savedNote/3lab2c",
+      "valid": true,
+      "did": "did:plc:ana",
+      "type": "net.sample.savedNote",
+      "key": "3lab2c"
+    },
+    {
+      "name": "every kind of key character",
+      "uri": "entity://did:plc:ana/net.sample.note/aZ0.-_:~",
+      "valid": true,
+      "did": "did:plc:ana",
+      "type": "net.sample.note",
+      "key": "aZ0.-_:~"
+    },
+    {
+      "name": "key of three dots",
+      "uri": "entity://did:plc:ana/net.sample.note/...",
+      "valid": true,
+      "did": "did:plc:ana",
+      "type": "net.sample.note",
+      "key": "..."
+    },
+    {
+      "name": "key of 512 characters",
+      "uri": "entity://did:plc:ana/net.sample.note/kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+      "valid": true,
+      "did": "did:plc:ana",
+      "type": "net.sample.note",
+      "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk"
+    },
+    {
+      "name": "handle as owner",
+      "uri": "entity://ana.example/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "two parts",
+      "uri": "entity://did:plc:ana/net.sample.note",
+      "valid": false
+    },
+    {
+      "name": "four parts",
+      "uri": "entity://did:plc:ana/net.sample.note/3lab2c/more",
+      "valid": false
+    },
+    {
+      "name": "trailing slash",
+      "uri": "entity://did:plc:ana/net.sample.note/3lab2c/",
+      "valid": false
+    },
+    {
+      "name": "empty owner",
+      "uri": "entity:///net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "empty type",
+      "uri": "entity://did:plc:ana//3lab2c",
+      "valid": false
+    },
+    {
+      "name": "empty key",
+      "uri": "entity://did:plc:ana/net.sample.note/",
+      "valid": false
+    },
+    {
+      "name": "key of one dot",
+      "uri": "entity://did:plc:ana/net.sample.note/.",
+      "valid": false
+    },
+    {
+      "name": "key of two dots",
+      "uri": "entity://did:plc:ana/net.sample.note/..",
+      "valid": false
+    },
+    {
+      "name": "encoded slash in the key",
+      "uri": "entity://did:plc:ana/net.sample.note/a%2Fb",
+      "valid": false
+    },
+    {
+      "name": "key of 513 characters",
+      "uri": "entity://did:plc:ana/net.sample.note/kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+      "valid": false
+    },
+    {
+      "name": "key that is not ASCII",
+      "uri": "entity://did:plc:ana/net.sample.note/é",
+      "valid": false
+    },
+    {
+      "name": "query",
+      "uri": "entity://did:plc:ana/net.sample.note/3lab2c?v=1",
+      "valid": false
+    },
+    {
+      "name": "fragment",
+      "uri": "entity://did:plc:ana/net.sample.note/3lab2c#a",
+      "valid": false
+    },
+    {
+      "name": "space at the start",
+      "uri": " entity://did:plc:ana/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "space at the end",
+      "uri": "entity://did:plc:ana/net.sample.note/3lab2c ",
+      "valid": false
+    },
+    {
+      "name": "space in the key",
+      "uri": "entity://did:plc:ana/net.sample.note/a b",
+      "valid": false
+    },
+    {
+      "name": "line break at the end",
+      "uri": "entity://did:plc:ana/net.sample.note/3lab2c\n",
+      "valid": false
+    },
+    {
+      "name": "uppercase scheme",
+      "uri": "ENTITY://did:plc:ana/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "capitalized scheme",
+      "uri": "Entity://did:plc:ana/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "at-URI",
+      "uri": "at://did:plc:ana/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "no slashes",
+      "uri": "entity:x",
+      "valid": false
+    },
+    {
+      "name": "uppercase type domain",
+      "uri": "entity://did:plc:ana/NET.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "type of two parts",
+      "uri": "entity://did:plc:ana/sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "other DID method",
+      "uri": "entity://did:key:zana/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "uppercase DID method",
+      "uri": "entity://did:PLC:ana/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "uppercase did:plc identifier",
+      "uri": "entity://did:plc:Ana/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "did:plc identifier with a digit outside base32",
+      "uri": "entity://did:plc:ana1/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "encoded letter in did:plc",
+      "uri": "entity://did:plc:%61na/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "uppercase did:web host",
+      "uri": "entity://did:web:A.example/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "lowercase escape before the port",
+      "uri": "entity://did:web:a.example%3a3000/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "port 443",
+      "uri": "entity://did:web:a.example%3A443/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "port 0",
+      "uri": "entity://did:web:a.example%3A0/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "port with a leading zero",
+      "uri": "entity://did:web:a.example%3A03000/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "port above 65535",
+      "uri": "entity://did:web:a.example%3A65536/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "did:web path",
+      "uri": "entity://did:web:a.example:ana/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "encoded slash in did:web",
+      "uri": "entity://did:web:a.example%2Fana/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "encoded letter in did:web",
+      "uri": "entity://did:web:%41.example/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "host with a trailing dot",
+      "uri": "entity://did:web:a.example./net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "IP address as host",
+      "uri": "entity://did:web:127.0.0.1/net.sample.note/3lab2c",
+      "valid": false
+    }
+  ]
+}

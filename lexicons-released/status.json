@@ -11,6 +11,10 @@
     "group": "stage-1",
     "state": "ready"
   },
+  "org.example.layer.defs": {
+    "group": "stage-4",
+    "state": "ready"
+  },
   "org.example.layer.editor": {
     "group": "stage-1",
     "state": "ready"

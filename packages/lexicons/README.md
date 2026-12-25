@@ -125,6 +125,26 @@ console.log(editors.map((editor) => editor.status));
 
 `active` means valid and not hidden, not reviewed, and apps SHOULD say so. Check the hash of a bundle yourself. The other rules for callers are in [`docs/registry-queries.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/registry-queries.md).
 
+## Private item addresses and CIDs
+
+A private item has the address `entity://<owner DID>/<type>/<key>`. `parseEntityUri`, `formatEntityUri` and `isEntityUri` read and write it, and refuse every other spelling. Compare two addresses as text. `recordCid` gives the CID of a record, which names one version of it. None of them uses the network.
+
+`layer.defs.itemRef` is a reference to one version of a private or public item. Its schema accepts any URI, so check the `uri` with `isItemUri` too. A public record must never carry an `entity://` address.
+
+```ts
+import { formatEntityUri, isItemUri, layer, parseEntityUri, recordCid } from '@driftwell/lexicons';
+
+const address = 'entity://did:plc:ana/net.sample.task/3lab2c';
+const { did, type, key } = parseEntityUri(address);
+if (formatEntityUri({ did, type, key }) !== address) throw new Error('another spelling');
+
+const cid = await recordCid({ $type: type, title: 'Water the plants' });
+const reference = layer.defs.itemRef.safeParse({ uri: address, cid });
+if (!reference.success || !isItemUri(reference.value.uri)) throw new Error('no item reference');
+```
+
+The rules are in [`docs/entity-uri.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/entity-uri.md).
+
 ## Lexicons and test vectors
 
 The package holds the Lexicon JSON of our types, in the path of each type name, and test vectors that any implementation can run. Import either by package path, where `<namespace folders>` is the namespace with `/` for `.`:
@@ -132,6 +152,9 @@ The package holds the Lexicon JSON of our types, in the path of each type name, 
 ```text
 @driftwell/lexicons/lexicons/<namespace folders>/license/statement.json
 @driftwell/lexicons/vectors/address-proof/cases.json
+@driftwell/lexicons/vectors/cid/cases.json
+@driftwell/lexicons/vectors/entity-uri/cases.json
+@driftwell/lexicons/vectors/entity-uri/item-uri.json
 @driftwell/lexicons/vectors/registry-editors/cases.json
 ```
 

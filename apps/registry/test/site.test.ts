@@ -66,6 +66,17 @@ describe('pages of our Lexicons', () => {
     expect(document.text).toContain('compare bundle CIDs');
   });
 
+  it('shows the item reference with the rules of addresses', async () => {
+    const { status, text } = await get(`/lexicons/${ourType('layer.defs')}`);
+    expect(status).toBe(200);
+    for (const part of ['itemRef', 'No private addresses in public records', 'isItemUri']) {
+      expect(text).toContain(part);
+    }
+    const document = await get('/docs/entity-uri');
+    expect(document.status).toBe(200);
+    expect(document.text).toContain('Address of a private item');
+  });
+
   it('answers 404 for an unknown type', async () => {
     expect((await get('/lexicons/com.other.thing')).status).toBe(404);
   });

@@ -8,3 +8,6 @@ export * from './images.js';
 export * from './license.js';
 export * from './origin.js';
 export * from './registry.js';
+export { formatEntityUri, InvalidEntityUriError, isEntityUri, parseEntityUri, } from './entity-uri.js';
+export * from './item-uri.js';
+export * from './record-cid.js';

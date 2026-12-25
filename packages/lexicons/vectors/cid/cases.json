@@ -1,0 +1,302 @@
+{
+  "cases": [
+    {
+      "name": "empty record",
+      "record": {},
+      "cid": "bafyreigbtj4x7ip5legnfznufuopl4sg4knzc2cof6duas4b3q2fy6swua"
+    },
+    {
+      "name": "record with a type",
+      "record": {
+        "$type": "net.sample.note",
+        "text": "Hello",
+        "createdAt": "2026-12-25T10:00:00Z"
+      },
+      "cid": "bafyreihja5ns7k2hc6n2d5dc5gbvbd2hpnzo5eaqghpdjqwsskmrlk37ha"
+    },
+    {
+      "name": "fields in one order",
+      "record": {
+        "a": 1,
+        "b": 2,
+        "aa": 3
+      },
+      "cid": "bafyreicbnehr4klhqj44pn5agjm4q2exgwsmwk44ugnh2qymjlxohayyiq"
+    },
+    {
+      "name": "fields in another order",
+      "record": {
+        "aa": 3,
+        "b": 2,
+        "a": 1
+      },
+      "cid": "bafyreicbnehr4klhqj44pn5agjm4q2exgwsmwk44ugnh2qymjlxohayyiq"
+    },
+    {
+      "name": "keys ordered by their length in bytes",
+      "record": {
+        "é": 1,
+        "zz": 2,
+        "z": 3,
+        "€": 4,
+        "aaaa": 5
+      },
+      "cid": "bafyreidfmu4jk4yt24drspxiv7b43otkuqhyrsko5feutqiami2nqtzisu"
+    },
+    {
+      "name": "nested objects and arrays",
+      "record": {
+        "a": {
+          "b": [
+            {
+              "c": []
+            },
+            [
+              1,
+              [
+                2
+              ]
+            ],
+            {}
+          ]
+        }
+      },
+      "cid": "bafyreidugtjh5yc3qw4fj3enmyvmk7mrkdugtg35mur37bjx54bnf6mh5q"
+    },
+    {
+      "name": "text that is not ASCII",
+      "record": {
+        "text": "Ünïcode, 漢字, 😀 and a\u0000zero"
+      },
+      "cid": "bafyreigqu5rx3pcg6up7c6nfiwvxo7rvzdx4vezabo22mvo3ltawfmeyxe"
+    },
+    {
+      "name": "text of 300 characters",
+      "record": {
+        "text": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "cid": "bafyreifwb52kcddylusbrzm3qlsae2wa4jhnarslznjwpi3ziz2z3dymra"
+    },
+    {
+      "name": "é as one code point",
+      "record": {
+        "text": "é"
+      },
+      "cid": "bafyreigtzieqjzturyyiwo7jepavcdcsln7kjdnsr5bb446podoeuwqvxa"
+    },
+    {
+      "name": "é as a letter and a combining mark",
+      "record": {
+        "text": "é"
+      },
+      "cid": "bafyreighsnyib33iwkmxmcgimjbaia3ov7u32ksmc2w4bthkvlv3nnwt5y"
+    },
+    {
+      "name": "integers at the limits of their sizes",
+      "record": {
+        "n": [
+          0,
+          23,
+          24,
+          255,
+          256,
+          65535,
+          65536,
+          4294967295,
+          4294967296,
+          9007199254740991
+        ]
+      },
+      "cid": "bafyreiegwdi5qeuzwxszluqzkqktu2galkkh5py2cbdroumaxv7mmzys6a"
+    },
+    {
+      "name": "negative integers",
+      "record": {
+        "n": [
+          -1,
+          -24,
+          -25,
+          -256,
+          -257,
+          -4294967297,
+          -9007199254740991
+        ]
+      },
+      "cid": "bafyreifw4cfw6xomj7nuf2o6wpa4l3emwjff5y52xb3obokfbk37heiiim"
+    },
+    {
+      "name": "null and booleans",
+      "record": {
+        "a": null,
+        "b": true,
+        "c": false
+      },
+      "cid": "bafyreieuuyebr2cpmrastq7vdlklmenxlcuokbmkh2vt7644cvphlchb2u"
+    },
+    {
+      "name": "link",
+      "record": {
+        "ref": {
+          "$link": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+        }
+      },
+      "cid": "bafyreidenwdqemnbjonkaglg6poepf4wbvhvlsgpteiszpisddj4sjnxny"
+    },
+    {
+      "name": "bytes",
+      "record": {
+        "data": {
+          "$bytes": "AAECAwQF"
+        }
+      },
+      "cid": "bafyreieifuqezxxr2ikkbwqvlqsgc4nkevmjnv27jygc6hopzcoxrsbsg4"
+    },
+    {
+      "name": "empty bytes",
+      "record": {
+        "data": {
+          "$bytes": ""
+        }
+      },
+      "cid": "bafyreide7jeixkeknm4ph7dmc57c5atx6lfdjcfucj537xtj5iqer4siaq"
+    },
+    {
+      "name": "blob of a file",
+      "record": {
+        "$type": "net.sample.note",
+        "file": {
+          "$type": "blob",
+          "ref": {
+            "$link": "bafkreibm6jg3ux5qumhcn2b3flc3tyu6dmlb4xa7u5bf44yegnrjhc4yeq"
+          },
+          "mimeType": "text/plain",
+          "size": 5
+        }
+      },
+      "cid": "bafyreih3yiwmwykrbm645lrcnrnnctmuvtruxm4dfi5jqozgc5xc7wzzru"
+    },
+    {
+      "name": "array as the record",
+      "record": [
+        1
+      ],
+      "refused": true
+    },
+    {
+      "name": "text as the record",
+      "record": "a",
+      "refused": true
+    },
+    {
+      "name": "null as the record",
+      "record": null,
+      "refused": true
+    },
+    {
+      "name": "link as the record",
+      "record": {
+        "$link": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+      },
+      "refused": true
+    },
+    {
+      "name": "number that is not whole",
+      "record": {
+        "n": 1.5
+      },
+      "refused": true
+    },
+    {
+      "name": "integer above the limit",
+      "record": {
+        "n": 9007199254740992
+      },
+      "refused": true
+    },
+    {
+      "name": "integer below the limit",
+      "record": {
+        "n": -9007199254740992
+      },
+      "refused": true
+    },
+    {
+      "name": "lone surrogate in text",
+      "record": {
+        "text": "\ud800"
+      },
+      "refused": true
+    },
+    {
+      "name": "lone surrogate in a key",
+      "record": {
+        "\udc00": 1
+      },
+      "refused": true
+    },
+    {
+      "name": "__proto__ key",
+      "record": {
+        "__proto__": 1
+      },
+      "refused": true
+    },
+    {
+      "name": "empty $type",
+      "record": {
+        "$type": ""
+      },
+      "refused": true
+    },
+    {
+      "name": "$type that is not text",
+      "record": {
+        "a": {
+          "$type": 1
+        }
+      },
+      "refused": true
+    },
+    {
+      "name": "$link that is not a CID",
+      "record": {
+        "a": {
+          "$link": "x"
+        }
+      },
+      "refused": true
+    },
+    {
+      "name": "$link with another field",
+      "record": {
+        "a": {
+          "$link": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "b": 1
+        }
+      },
+      "refused": true
+    },
+    {
+      "name": "$bytes that are not base64",
+      "record": {
+        "a": {
+          "$bytes": "!"
+        }
+      },
+      "refused": true
+    },
+    {
+      "name": "blob without a size",
+      "record": {
+        "file": {
+          "$type": "blob",
+          "ref": {
+            "$link": "bafkreibm6jg3ux5qumhcn2b3flc3tyu6dmlb4xa7u5bf44yegnrjhc4yeq"
+          },
+          "mimeType": "text/plain"
+        }
+      },
+      "refused": true
+    }
+  ]
+}

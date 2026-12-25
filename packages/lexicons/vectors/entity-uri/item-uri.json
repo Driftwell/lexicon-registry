@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "name": "entity address",
+      "uri": "entity://did:plc:ana/net.sample.note/3lab2c",
+      "valid": true
+    },
+    {
+      "name": "at-URI",
+      "uri": "at://did:plc:ana/net.sample.note/3lab2c",
+      "valid": true
+    },
+    {
+      "name": "at-URI of a did:web with a port",
+      "uri": "at://did:web:a.example%3A3000/net.sample.note/3lab2c",
+      "valid": true
+    },
+    {
+      "name": "no slashes",
+      "uri": "entity:x",
+      "valid": false
+    },
+    {
+      "name": "web address",
+      "uri": "https://a.example/",
+      "valid": false
+    },
+    {
+      "name": "at-URI with a handle",
+      "uri": "at://ana.example/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "at-URI without a key",
+      "uri": "at://did:plc:ana/net.sample.note",
+      "valid": false
+    },
+    {
+      "name": "at-URI of an account",
+      "uri": "at://did:plc:ana",
+      "valid": false
+    },
+    {
+      "name": "at-URI with a trailing slash",
+      "uri": "at://did:plc:ana/net.sample.note/3lab2c/",
+      "valid": false
+    },
+    {
+      "name": "at-URI with a query",
+      "uri": "at://did:plc:ana/net.sample.note/3lab2c?v=1",
+      "valid": false
+    },
+    {
+      "name": "at-URI with a fragment",
+      "uri": "at://did:plc:ana/net.sample.note/3lab2c#/text",
+      "valid": false
+    },
+    {
+      "name": "uppercase at scheme",
+      "uri": "AT://did:plc:ana/net.sample.note/3lab2c",
+      "valid": false
+    },
+    {
+      "name": "entity address with a handle",
+      "uri": "entity://ana.example/net.sample.note/3lab2c",
+      "valid": false
+    }
+  ]
+}
