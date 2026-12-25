@@ -1,0 +1,7 @@
+{
+  "$type": "org.example.message",
+  "to": ["ben.example"],
+  "subject": "Venue",
+  "text": "It is booked.",
+  "createdAt": "2026-12-23T10:05:00Z"
+}

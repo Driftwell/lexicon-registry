@@ -1,0 +1,59 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.notify",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Delivers a notice that an item was shared, updated, deleted or unshared. It MUST NOT carry content. The sender's layer server calls with a service token of the sender's account: the issuer is the owner in uri, the audience is the recipient's layer service. A repeat of a noticeId succeeds and does nothing. Read the recipient's declaration before each try.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the recipient, whose layer is called."
+          }
+        }
+      },
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["event", "uri", "collection", "noticeId"],
+          "properties": {
+            "event": {
+              "type": "string",
+              "maxLength": 64,
+              "knownValues": ["shared", "updated", "deleted", "unshared"],
+              "description": "What happened to the item."
+            },
+            "uri": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 3072,
+              "description": "The 'entity://' address of the item. Its owner is the sender."
+            },
+            "collection": {
+              "type": "string",
+              "format": "nsid",
+              "description": "Type of the item, the same as in uri."
+            },
+            "noticeId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "ID of the notice, the same in every retry: 1 to 128 of A-Z, a-z, 0-9 and . _ ~ : -"
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "AccountUnavailable",
+          "description": "The recipient's account is not on this server or cannot take notices now."
+        }
+      ]
+    }
+  }
+}

@@ -20,18 +20,30 @@ importers:
       '@atproto/lex-cbor':
         specifier: 0.1.13
         version: 0.1.13
+      '@atproto/repo':
+        specifier: 0.13.0
+        version: 0.13.0
       '@atproto/syntax':
         specifier: 0.8.0
         version: 0.8.0
+      '@did-plc/lib':
+        specifier: 1.0.0
+        version: 1.0.0
       '@eslint/js':
         specifier: 10.0.1
         version: 10.0.1(eslint@10.17.0)
+      '@ipld/dag-cbor':
+        specifier: 9.2.7
+        version: 9.2.7
       '@types/node':
         specifier: 22.20.8
         version: 22.20.8
       eslint:
         specifier: 10.17.0
         version: 10.17.0
+      multiformats:
+        specifier: 13.4.2
+        version: 13.4.2
       prettier:
         specifier: 3.10.3
         version: 3.10.3
@@ -75,9 +87,15 @@ importers:
       '@atproto/lex-cbor':
         specifier: 0.1.13
         version: 0.1.13
+      '@atproto/repo':
+        specifier: 0.13.0
+        version: 0.13.0
       '@atproto/syntax':
         specifier: 0.8.0
         version: 0.8.0
+      '@did-plc/lib':
+        specifier: 1.0.0
+        version: 1.0.0
       mdast-util-from-markdown:
         specifier: 2.1.0
         version: 2.1.0
@@ -4487,7 +4505,7 @@ snapshots:
     dependencies:
       '@atproto/common': 0.1.0
       '@atproto/crypto': 0.1.0
-      '@did-plc/lib': 0.0.1
+      '@did-plc/lib': 1.0.0
       axios: 1.23.0
       cors: 2.8.6
       express: 4.22.3

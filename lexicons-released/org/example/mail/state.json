@@ -1,0 +1,31 @@
+{
+  "lexicon": 1,
+  "id": "org.example.mail.state",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Whether one received message was read and archived. A private item that is never shared: a layer refuses a request to share one. If two records name one message, the newest counts.",
+      "record": {
+        "type": "object",
+        "required": ["message", "read", "archived", "updatedAt"],
+        "properties": {
+          "message": {
+            "type": "ref",
+            "ref": "org.example.layer.defs#itemRef"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

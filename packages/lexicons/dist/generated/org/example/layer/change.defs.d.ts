@@ -70,8 +70,8 @@ export declare const $build: {
         baseCid?: l.CidString | undefined;
         grant?: LayerDefs.ProposedGrant | undefined;
         resultCid?: l.CidString | undefined;
-        author: l.DidString;
         createdAt: l.DatetimeString;
+        author: l.DidString;
         changedFields?: (string)[] | undefined;
         grantUri?: l.UriString | undefined;
         $type: "org.example.layer.change";
@@ -84,8 +84,8 @@ export declare const $build: {
         baseCid?: l.CidString | undefined;
         grant?: LayerDefs.ProposedGrant | undefined;
         resultCid?: l.CidString | undefined;
-        author: l.DidString;
         createdAt: l.DatetimeString;
+        author: l.DidString;
         changedFields?: (string)[] | undefined;
         grantUri?: l.UriString | undefined;
         $type: "org.example.layer.change";
@@ -99,8 +99,8 @@ export declare const $assert: (input: unknown, options?: l.ValidateOptions) => a
     baseCid?: l.CidString | undefined;
     grant?: LayerDefs.ProposedGrant | undefined;
     resultCid?: l.CidString | undefined;
-    author: l.DidString;
     createdAt: l.DatetimeString;
+    author: l.DidString;
     changedFields?: (string)[] | undefined;
     grantUri?: l.UriString | undefined;
     $type: "org.example.layer.change";
@@ -114,8 +114,8 @@ export declare const $cast: <I>(input: I, options?: l.ValidateOptions) => I & {
     baseCid?: l.CidString | undefined;
     grant?: LayerDefs.ProposedGrant | undefined;
     resultCid?: l.CidString | undefined;
-    author: l.DidString;
     createdAt: l.DatetimeString;
+    author: l.DidString;
     changedFields?: (string)[] | undefined;
     grantUri?: l.UriString | undefined;
     $type: "org.example.layer.change";
@@ -128,8 +128,8 @@ export declare const $ifMatches: <I>(input: I, options?: l.ValidateOptions) => (
     baseCid?: l.CidString | undefined;
     grant?: LayerDefs.ProposedGrant | undefined;
     resultCid?: l.CidString | undefined;
-    author: l.DidString;
     createdAt: l.DatetimeString;
+    author: l.DidString;
     changedFields?: (string)[] | undefined;
     grantUri?: l.UriString | undefined;
     $type: "org.example.layer.change";
@@ -142,8 +142,8 @@ export declare const $matches: <I>(input: I, options?: l.ValidateOptions) => inp
     baseCid?: l.CidString | undefined;
     grant?: LayerDefs.ProposedGrant | undefined;
     resultCid?: l.CidString | undefined;
-    author: l.DidString;
     createdAt: l.DatetimeString;
+    author: l.DidString;
     changedFields?: (string)[] | undefined;
     grantUri?: l.UriString | undefined;
     $type: "org.example.layer.change";
@@ -156,8 +156,8 @@ export declare const $parse: (input: unknown, options?: l.ParseOptions) => {
     baseCid?: l.CidString | undefined;
     grant?: LayerDefs.ProposedGrant | undefined;
     resultCid?: l.CidString | undefined;
-    author: l.DidString;
     createdAt: l.DatetimeString;
+    author: l.DidString;
     changedFields?: (string)[] | undefined;
     grantUri?: l.UriString | undefined;
     $type: "org.example.layer.change";
@@ -170,8 +170,8 @@ export declare const $safeParse: (input: unknown, options?: l.ParseOptions) => l
     baseCid?: l.CidString | undefined;
     grant?: LayerDefs.ProposedGrant | undefined;
     resultCid?: l.CidString | undefined;
-    author: l.DidString;
     createdAt: l.DatetimeString;
+    author: l.DidString;
     changedFields?: (string)[] | undefined;
     grantUri?: l.UriString | undefined;
     $type: "org.example.layer.change";
@@ -184,8 +184,8 @@ export declare const $validate: <I>(input: I, options?: l.ValidateOptions) => I 
     baseCid?: l.CidString | undefined;
     grant?: LayerDefs.ProposedGrant | undefined;
     resultCid?: l.CidString | undefined;
-    author: l.DidString;
     createdAt: l.DatetimeString;
+    author: l.DidString;
     changedFields?: (string)[] | undefined;
     grantUri?: l.UriString | undefined;
     $type: "org.example.layer.change";
@@ -198,8 +198,8 @@ export declare const $safeValidate: <I>(input: I, options?: l.ValidateOptions) =
     baseCid?: l.CidString | undefined;
     grant?: LayerDefs.ProposedGrant | undefined;
     resultCid?: l.CidString | undefined;
-    author: l.DidString;
     createdAt: l.DatetimeString;
+    author: l.DidString;
     changedFields?: (string)[] | undefined;
     grantUri?: l.UriString | undefined;
     $type: "org.example.layer.change";

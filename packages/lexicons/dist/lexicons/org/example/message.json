@@ -1,0 +1,69 @@
+{
+  "lexicon": 1,
+  "id": "org.example.message",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "A message. A private item. Every recipient gets the same record, so it MUST NOT have a Bcc field or anything that hints at one, such as a recipient count. A sent message is final: a correction is a new message. It has no attachments. Check it with the rule function checkMessage of the types package.",
+      "record": {
+        "type": "object",
+        "required": ["to", "text", "createdAt"],
+        "properties": {
+          "to": {
+            "type": "array",
+            "maxLength": 50,
+            "items": {
+              "type": "string",
+              "format": "did"
+            },
+            "description": "DIDs of the recipients, never handles. Empty if there are none. With cc, at most 50."
+          },
+          "cc": {
+            "type": "array",
+            "maxLength": 50,
+            "items": {
+              "type": "string",
+              "format": "did"
+            },
+            "description": "DIDs of the recipients of a copy."
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 300
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 100000,
+            "description": "Plain text."
+          },
+          "reply": {
+            "type": "ref",
+            "ref": "#reply"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "Set by the sender. A claim, not proof of time."
+          }
+        }
+      }
+    },
+    "reply": {
+      "type": "object",
+      "description": "The message that this one replies to and the first of the thread, each with an 'entity://' address.",
+      "required": ["root", "parent"],
+      "properties": {
+        "root": {
+          "type": "ref",
+          "ref": "org.example.layer.defs#itemRef"
+        },
+        "parent": {
+          "type": "ref",
+          "ref": "org.example.layer.defs#itemRef"
+        }
+      }
+    }
+  }
+}

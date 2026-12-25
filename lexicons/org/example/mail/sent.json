@@ -1,0 +1,79 @@
+{
+  "lexicon": 1,
+  "id": "org.example.mail.sent",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "The send record of one message, written before the message exists. It names Bcc recipients. A private item that is never shared: a layer refuses a request to share one.",
+      "record": {
+        "type": "object",
+        "required": ["messageCid", "requestId", "recipients", "createdAt", "updatedAt"],
+        "properties": {
+          "messageCid": {
+            "type": "string",
+            "format": "cid",
+            "description": "CID of the message, computed before sending."
+          },
+          "messageUri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "The 'entity://' address of the message, added after the layer has created it."
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "requestId of the request that creates the message."
+          },
+          "recipients": {
+            "type": "array",
+            "minLength": 1,
+            "maxLength": 50,
+            "items": {
+              "type": "ref",
+              "ref": "#recipient"
+            },
+            "description": "Every recipient, To, Cc and Bcc."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    },
+    "recipient": {
+      "type": "object",
+      "required": ["did", "role", "requestId", "state"],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did",
+          "description": "The recipient."
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["to", "cc", "bcc"]
+        },
+        "requestId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "requestId of the request that shares the message with them."
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["sending", "waiting", "sent", "refused", "failed"]
+        }
+      }
+    }
+  }
+}

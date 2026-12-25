@@ -1,5 +1,6 @@
 import * as confirmMove from './generated/org/example/layer/confirmMove.defs.js';
 import * as declaration from './generated/org/example/layer/declaration.defs.js';
+import { type ServiceTokenCheck, type ServiceTokenFailure } from './service-token.js';
 /** Lengths are in characters, times in seconds. */
 export declare const MOVE_LIMITS: Readonly<{
     hold: 300;
@@ -92,15 +93,8 @@ export declare function answerMove(options: {
  *   `swapRecord`; it is `cancelled` only when that write has succeeded.
  */
 export declare function cancelMove(move: StoredMove, now: Date): 'refused' | 'cancel' | 'write';
-export type MoveTokenFailure = 'too-long' | 'malformed' | 'type' | 'algorithm' | 'issuer' | 'signature' | 'audience' | 'method' | 'expired' | 'replayed';
-export type MoveTokenCheck = {
-    valid: true;
-    jti: string;
-    expiresAt: Date;
-} | {
-    valid: false;
-    reason: MoveTokenFailure;
-};
+export type MoveTokenFailure = ServiceTokenFailure;
+export type MoveTokenCheck = ServiceTokenCheck;
 /**
  * Checks the service token of a call, before any account data is read. It must
  * be signed by the owner's account. The first failure wins.

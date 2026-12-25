@@ -1,0 +1,10 @@
+{
+  "$type": "org.example.mail.state",
+  "message": {
+    "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+    "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+  },
+  "read": true,
+  "archived": false,
+  "updatedAt": "2026-12-23T10:05:00Z"
+}

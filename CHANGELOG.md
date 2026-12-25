@@ -2,6 +2,22 @@
 
 Changes to published paths and types.
 
+## 0.10.0 - 2026-12-25
+
+### Added
+
+- The query `org.example.layer.getSignedCopy`, the procedure `org.example.layer.notify` and the private records `org.example.message`, `org.example.mail.sent` and `org.example.mail.state` (group `stage-5`, state `ready`).
+- The definitions `signedCopy`, `copyBundle`, `bundleDeclaration` and `bundleIdentity` in `org.example.layer.defs`.
+- The exports `checkSignedCopy`, `signCopy`, `verifySignedCopy`, `SignedCopy`, `CopySigner`, `SignedCopyFailure`, `SignedCopyCheck`, `SignedCopyVerification`, `verifyCopyBundle`, `CopyBundleCheck`, `CopyBundleFailure`, `checkNoticeRequest`, `checkNoticeToken`, `findNoticeTarget`, `NOTICE_LIMITS`, `NOTICE_SCOPE`, `NoticeRequest`, `NoticeTokenCheck`, `NoticeTokenFailure`, `NoticeTarget`, `checkMessage`, `checkSendRecord`, `checkMessageState`, `latestStates`, `MAIL_LIMITS`, `MessageCheck`, `SendRecordCheck` and `NEVER_SHARED_TYPES` of `@driftwell/lexicons`, and the exports of the new types under `org.example`, `layer`, `mail` and `message`.
+- Test vectors in `packages/lexicons/vectors/signed-copy/`, `vectors/notify/` and `vectors/mail/`.
+- The formats and rules in `docs/signed-copies.md` and `docs/mail-records.md`.
+
+### Changed
+
+- The package needs Node.js 22.18 or later (was 22), and has the new dependencies `@atproto/repo` and `@did-plc/lib`.
+- `checkChangeRequest` has a new result, `never-shared`, for a `share` of an `org.example.mail.sent` or `org.example.mail.state` item. A layer refuses it with `ChangeNotAllowed`.
+- The description of `org.example.layer.defs#signature` also covers signed copies. Its schema did not change.
+
 ## 0.9.0 - 2026-12-25
 
 ### Added

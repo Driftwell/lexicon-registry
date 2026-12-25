@@ -50,7 +50,7 @@
     },
     "signature": {
       "type": "object",
-      "description": "The signature of a change request by its author. It signs a short summary of the request, never the patch or other content.",
+      "description": "A signature with a key of the signer. Of a change request: by its author, over a short summary of the request, never the patch or other content. Of a signed copy: by the owner’s layer key, over the copy without sig.",
       "required": ["key", "value"],
       "properties": {
         "key": {
@@ -62,6 +62,117 @@
           "type": "string",
           "maxLength": 1024,
           "description": "The signature, in base64url without padding."
+        }
+      }
+    },
+    "signedCopy": {
+      "type": "object",
+      "description": "A version of a private item, signed for one recipient with the owner's layer key, so that the recipient can prove later what they received and from whom. The signature covers every field except sig. The schema cannot say all rules: check a copy with the rule function verifySignedCopy of the types package.",
+      "required": ["owner", "recipient", "uri", "cid", "record", "deliveredAt", "sig"],
+      "properties": {
+        "owner": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the owner of the item, who sends the copy."
+        },
+        "recipient": {
+          "type": "string",
+          "format": "did",
+          "description": "DID of the one recipient of this copy."
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 3072,
+          "description": "The 'entity://' address of the item. Its owner MUST be owner."
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of record. It MUST match."
+        },
+        "record": {
+          "type": "unknown",
+          "description": "The version of the item."
+        },
+        "deliveredAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the copy was signed. This is a claim of the signer, not proof of time."
+        },
+        "sig": {
+          "type": "ref",
+          "ref": "#signature"
+        }
+      }
+    },
+    "copyBundle": {
+      "type": "object",
+      "description": "A signed copy with its evidence, which any app can check offline, also when the accounts and servers are gone. As a file it is this object as JSON. Check it with the rule function verifyCopyBundle of the types package.",
+      "required": ["copy", "receivedAt", "declaration"],
+      "properties": {
+        "copy": {
+          "type": "ref",
+          "ref": "#signedCopy"
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the copy was received. A claim of whoever made the bundle."
+        },
+        "declaration": {
+          "type": "ref",
+          "ref": "#bundleDeclaration"
+        },
+        "identity": {
+          "type": "ref",
+          "ref": "#bundleIdentity",
+          "description": "Missing if it could not be fetched. It SHOULD be added later. Without it, the account key is not checked."
+        }
+      }
+    },
+    "bundleDeclaration": {
+      "type": "object",
+      "description": "The owner's layer declaration with its repository proof.",
+      "required": ["record", "proof", "fetchedAt"],
+      "properties": {
+        "record": {
+          "type": "unknown",
+          "description": "The declaration, exactly as in the repository."
+        },
+        "proof": {
+          "type": "bytes",
+          "maxLength": 1048576,
+          "description": "The CAR file that com.atproto.sync.getRecord returns for the declaration."
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the declaration and proof were fetched."
+        }
+      }
+    },
+    "bundleIdentity": {
+      "type": "object",
+      "description": "The owner's identity data: operations for did:plc, document for did:web. It holds the account key that signed the repository.",
+      "required": ["fetchedAt"],
+      "properties": {
+        "fetchedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the identity data was fetched."
+        },
+        "operations": {
+          "type": "array",
+          "maxLength": 1000,
+          "items": {
+            "type": "unknown"
+          },
+          "description": "For did:plc: the full operation log, as the directory's /<DID>/log returns it, oldest first."
+        },
+        "document": {
+          "type": "unknown",
+          "description": "For did:web: the DID document as seen. It has no history."
         }
       }
     }

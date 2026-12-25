@@ -1,0 +1,11 @@
+{
+  "params": {
+    "owner": "did:plc:ben"
+  },
+  "input": {
+    "event": "shared",
+    "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+    "collection": "org.example.message",
+    "noticeId": "01JFTB3K5D"
+  }
+}

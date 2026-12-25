@@ -1,6 +1,6 @@
 # @driftwell/lexicons
 
-The shared types of the Entity Layer: TypeScript types, validators, type names, rule functions, the Lexicon JSON and test vectors. `@driftwell/lexicons` is a working name. The package is ES modules only, needs Node.js 22 or later, and is not on npm: install it from a commit of its public repository.
+The shared types of the Entity Layer: TypeScript types, validators, type names, rule functions, the Lexicon JSON and test vectors. `@driftwell/lexicons` is a working name. The package is ES modules only, needs Node.js 22.18 or later, and is not on npm: install it from a commit of its public repository.
 
 **The type names use a placeholder namespace until the project has a domain. Changing the namespace breaks consumers, and any records already written with the old names.** So take names from the package, as below, and never write the namespace in your code.
 
@@ -35,7 +35,7 @@ The type declarations of the `@atproto` packages need the DOM types. Set one of 
 
 ## Validate a record
 
-Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `layer.declaration`, `layer.grant`, `layer.change`, `layer.suggestion`, `layer.publication`, `task`, `vouch.person`, `vouch.accept` and `vouch.ignore`. Each gives the validator, the type name (`$type`) and the type (`Main`). The service listing is `registry.service`. The queries of the registry are under `registry`, those of vouches under `vouch`, and the methods of a layer under `layer` (see below).
+Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `layer.declaration`, `layer.grant`, `layer.change`, `layer.suggestion`, `layer.publication`, `task`, `vouch.person`, `vouch.accept`, `vouch.ignore`, `message`, `mail.sent` and `mail.state`. Each gives the validator, the type name (`$type`) and the type (`Main`). The service listing is `registry.service`. The queries of the registry are under `registry`, those of vouches under `vouch`, and the methods of a layer under `layer` (see below).
 
 ```ts
 import { license } from '@driftwell/lexicons';
@@ -377,6 +377,57 @@ if (readMoveAnswer(undefined).open) throw new Error('no answer allows nothing');
 
 The rules are in [`docs/move.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/move.md).
 
+## Signed copies and notices
+
+`layer.getSignedCopy` gives a recipient a copy of an item, signed with the owner's layer key. A layer makes it with `signCopy`; `checkSignedCopy` and `verifySignedCopy` check it. A recipient keeps it in a bundle (`layer.copyBundle`) with the owner's declaration, its repository proof and identity data, which `verifyCopyBundle` checks offline: `account-not-checked` means that the identity data is missing, and `earlier` that the account key was replaced later.
+
+`layer.notify` tells a recipient's layer about an item, without content. The sender's server uses `findNoticeTarget` before every try and signs with a token of the sender's account (`NOTICE_SCOPE`). The receiver uses `checkNoticeRequest` and `checkNoticeToken`, and ignores repeats of a `noticeId`.
+
+```ts
+import { P256Keypair } from '@atproto/crypto';
+import { layer, signCopy, verifySignedCopy } from '@driftwell/lexicons';
+
+const keypair = await P256Keypair.create();
+const declaration = {
+  $type: layer.declaration.$type,
+  keys: [{ key: keypair.did(), validFrom: '2026-01-01T00:00:00Z' }],
+  createdAt: '2026-01-01T00:00:00Z',
+};
+
+const copy = await signCopy(
+  {
+    owner: 'did:plc:ana',
+    recipient: 'did:plc:ben',
+    uri: 'entity://did:plc:ana/net.sample.message/3lab7x',
+    record: { $type: 'net.sample.message', text: 'It is booked.' },
+  },
+  keypair,
+);
+const check = await verifySignedCopy(copy, declaration);
+if (!check.valid) throw new Error(check.reason);
+```
+
+The rules, the limits of what a copy proves and the bundle file format are in [`docs/signed-copies.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/signed-copies.md).
+
+## Mail records
+
+`message` is a message, `mail.sent` the sender's send record and `mail.state` what a recipient did with a message. Whoever writes them checks them with `checkMessage`, `checkSendRecord` and `checkMessageState`; `latestStates` picks the state that counts. `checkMessage` refuses unknown fields, such as `bcc`, which a reader ignores. A send record names Bcc recipients: it and the states are never shared (`NEVER_SHARED_TYPES`, and `checkChangeRequest` answers `never-shared`). The limits are in `MAIL_LIMITS`.
+
+```ts
+import { checkMessage, message } from '@driftwell/lexicons';
+
+const draft = {
+  $type: message.$type,
+  to: ['did:plc:ben'],
+  text: 'It is booked.',
+  createdAt: '2026-12-25T10:00:00Z',
+};
+if (checkMessage(draft) !== 'valid') throw new Error('not a message');
+if (checkMessage({ ...draft, bcc: [] }) !== 'unknown-field') throw new Error('bcc was accepted');
+```
+
+The rules are in [`docs/mail-records.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/mail-records.md).
+
 ## Connect requests
 
 A service asks for access to private data by sending the person to their layer's `/connect` page with a signed request. The service uses `findConnectPage`, `createConnectRequest`, `connectUrl` and `readConnectResponse`; the layer uses `readConnectIssuer`, `checkConnectRequest` and `buildConnectResponse`. You pass in the DID documents and a store of used IDs.
@@ -456,11 +507,15 @@ The package holds the Lexicon JSON of our types, in the path of each type name, 
 @driftwell/lexicons/vectors/layer-records/declaration.json
 @driftwell/lexicons/vectors/layer-records/grant.json
 @driftwell/lexicons/vectors/layer-records/records.json
+@driftwell/lexicons/vectors/mail/cases.json
 @driftwell/lexicons/vectors/move/auth.json
 @driftwell/lexicons/vectors/move/requests.json
 @driftwell/lexicons/vectors/move/state.json
+@driftwell/lexicons/vectors/notify/cases.json
 @driftwell/lexicons/vectors/registry-editors/cases.json
 @driftwell/lexicons/vectors/registry-services/cases.json
+@driftwell/lexicons/vectors/signed-copy/bundles.json
+@driftwell/lexicons/vectors/signed-copy/cases.json
 @driftwell/lexicons/vectors/vouch/cases.json
 ```
 

@@ -2,7 +2,7 @@
 
 The methods by which others read an owner's shared items and ask for changes to them: `layer.getItem`, `layer.listShared`, `layer.requestChange`, `layer.getRequest` and `layer.listGrants`. Names are given without the prefix of our namespace (see `namespace.json`). The background is in [the spec](spec.md#api), and the records that these methods work with are in [layer records](layer-records.md). These rules were chosen on 2026-12-24 and can change until the types are published to the network.
 
-The spec has ten public methods. The other five are defined separately; `confirmMove` is in [planned moves](move.md).
+The spec has ten public methods. The other five are defined separately: `getSignedCopy` and `notify` are in [signed copies and notices](signed-copies.md), and `confirmMove` is in [planned moves](move.md).
 
 The types package has a function for each rule that code can check. None of them uses the network.
 
@@ -65,7 +65,7 @@ A procedure. Every request has `requestId` and `operation`, and may have `messag
 | `delete` | `item`, `baseCid` | | Delete the item. **A delete is final: there is no trash and no undo** |
 | `share` | `item`, `grant` | | Give one more person or service read access to the item |
 
-Any other field, or a missing one, is refused with `InvalidRequest`, also inside `grant` and `sig`. The schema cannot say this, so a layer MUST check each request with `checkChangeRequest`. It answers `valid`, `malformed` or `layer-type`: a request that names a [protected type](layer-records.md#protected-types) is refused with `ItemNotFound` or `ChangeNotAllowed`, and nothing is saved.
+Any other field, or a missing one, is refused with `InvalidRequest`, also inside `grant` and `sig`. The schema cannot say this, so a layer MUST check each request with `checkChangeRequest`. It answers `valid`, `malformed`, `layer-type` or `never-shared`: a request that names a [protected type](layer-records.md#protected-types), or a `share` of an item of a type that is [never shared](mail-records.md#never-shared) (`mail.sent`, `mail.state`), is refused with `ItemNotFound` or `ChangeNotAllowed`, and nothing is saved.
 
 The answer has `status`, `accepted` or `pending`, and where they apply `uri` and `cid`:
 
@@ -90,7 +90,7 @@ A `share` is allowed only on an item covered by a `write` grant that the caller 
 
 The layer checks in this order and answers with the first that fails.
 
-1. The form of the request: `InvalidRequest`, or for `layer-type` the refusal of step 5.
+1. The form of the request: `InvalidRequest`, or for `layer-type` and `never-shared` the refusal of step 5: `ChangeNotAllowed`, or `ItemNotFound` if the caller cannot read the item.
 2. Authentication.
 3. The account: `AccountUnavailable`.
 4. A [repeat](#request-ids-and-repeats) of the `requestId`: the first answer, or `RequestIdReused`.

@@ -14,6 +14,8 @@ export const DOCUMENTS = [
   'layer-records',
   'layer-methods',
   'move',
+  'signed-copies',
+  'mail-records',
   'connect',
   'conventions',
   'reuse',

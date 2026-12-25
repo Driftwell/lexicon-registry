@@ -40,7 +40,7 @@ function runChecks(options: { cwd: string; env: NodeJS.ProcessEnv; stdio: 'pipe'
 describe.skipIf(process.env[SKIP])('a second namespace on a copy of the repository', () => {
   const sample = sampleFolder();
 
-  it('leaves no old name behind, and the checks pass', { timeout: 1_200_000 }, () => {
+  it('leaves no old name behind, and the checks pass', { timeout: 2_400_000 }, () => {
     const copy = sample.path;
     const previous = readNamespace(root);
     const next = previous === 'net.second.space' ? 'net.third.space' : 'net.second.space';

@@ -4,14 +4,21 @@ export type ChangeRequest = requestChange.$InputBody;
 export type ChangeOperation = 'create' | 'update' | 'delete' | 'share';
 /** Whether a value can be a `requestId`. */
 export declare function isRequestId(value: unknown): value is string;
+/**
+ * Types whose items are never shared: a send record names Bcc recipients, and a
+ * message state says what its owner read.
+ */
+export declare const NEVER_SHARED_TYPES: readonly string[];
 /** Whether a request has the form of its operation, or why not. */
-export type ChangeRequestCheck = 'valid' | 'malformed' | 'layer-type';
+export type ChangeRequestCheck = 'valid' | 'malformed' | 'layer-type' | 'never-shared';
 /**
  * Checks the input of `requestChange` before anything else is done with it.
  * For `malformed`, answer `InvalidRequest`. `layer-type` names a type of the
  * layer itself: answer `ItemNotFound` or `ChangeNotAllowed`, as for any item
- * that no grant can cover, and save nothing. Grants, `baseCid`, the record
- * itself and the signature are not checked here.
+ * that no grant can cover, and save nothing. `never-shared` is a `share` of an
+ * item of one of `NEVER_SHARED_TYPES`: answer `ChangeNotAllowed`, or
+ * `ItemNotFound` if the caller cannot read the item. Grants, `baseCid`, the
+ * record itself and the signature are not checked here.
  */
 export declare function checkChangeRequest(input: unknown): ChangeRequestCheck;
 interface ProposedTerms {

@@ -23,6 +23,10 @@ node scripts/check-evolution.mjs
 step 'Test vectors'
 node scripts/generate-vectors.mjs --check
 
+# Uses only docs/signed-copies.md and general libraries, not our package.
+step 'Signed copy vectors, checked a second time'
+node scripts/verify-signed-copy.mjs
+
 step 'Generate code'
 node scripts/generate.mjs
 

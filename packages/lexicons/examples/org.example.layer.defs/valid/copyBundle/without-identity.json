@@ -1,0 +1,42 @@
+{
+  "copy": {
+    "owner": "did:plc:ana",
+    "recipient": "did:plc:ben",
+    "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+    "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+    "record": {
+      "$type": "org.example.message",
+      "to": ["did:plc:ben"],
+      "subject": "Venue",
+      "text": "It is booked.",
+      "createdAt": "2026-12-23T10:05:00Z"
+    },
+    "deliveredAt": "2026-12-23T10:06:00Z",
+    "sig": {
+      "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+      "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+    }
+  },
+  "receivedAt": "2026-12-23T10:07:00Z",
+  "declaration": {
+    "record": {
+      "$type": "org.example.layer.declaration",
+      "service": "did:web:layer.example#entity_layer",
+      "keys": [
+        {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "validFrom": "2026-12-23T10:00:00Z"
+        },
+        {
+          "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+          "validFrom": "2026-12-23T10:00:00Z"
+        }
+      ],
+      "createdAt": "2026-12-23T10:00:00Z"
+    },
+    "proof": {
+      "$bytes": "aGVsbG8"
+    },
+    "fetchedAt": "2026-12-23T10:07:00Z"
+  }
+}

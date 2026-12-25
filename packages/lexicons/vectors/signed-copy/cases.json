@@ -1,0 +1,911 @@
+{
+  "keys": [
+    {
+      "did": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+      "privateKey": "d4d8fb39a91daea7a56610d2857ff5a872d74929f8d486b2b809a805331dfd0d"
+    },
+    {
+      "did": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+      "privateKey": "d4d8fb39a91daea7a56610d2857ff5a872d74929f8d486b2b809a805331dfd0d"
+    },
+    {
+      "did": "did:key:zDnaerR19fDMXngognXdTMB2v7g4TSbJYu91xgU431QQruT8w",
+      "privateKey": "936a599aa231f1e2f48973898fc1219c60f964badf2d93f90ff8376ecdf49979"
+    }
+  ],
+  "cases": [
+    {
+      "name": "spec example, P-256",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "name": "K-256",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+          "value": "-fCMotWI_aajDYCeNmLEOVIm0C53AlGWrvjzBVUxcrskE81H_MjeiuQF9TT50pGT1KSLy0aSvuB3XbTxrF64mg"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "name": "record with a link, bytes and nested values",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreif5fmlhpxjntmxmhtt4z3qair2afqegtjgefdq5ldboanifam5vka",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z",
+          "link": {
+            "$link": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+          },
+          "data": {
+            "$bytes": "aGVsbG8"
+          },
+          "nested": [
+            {
+              "zz": null,
+              "a": true,
+              "é": -5
+            }
+          ]
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "VBxrJKSsiTOUAxuuEJmeaDKixwk23jEQue7zT1Kt6M8UisSzsEwmGNIDQFgPq06U7NOHQ1kP169nkq0nOe0aqQ"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWlmNWZtbGhweGpudG14bWh0dDR6M3FhaXIyYWZxZWd0amdlZmRxNWxkYm9hbmlmYW01dmthY3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkqGJ0b4FrZGlkOnBsYzpiZW5kZGF0YUVoZWxsb2RsaW5r2CpYJQABcRIgsVDC1VSpolsxgIgzltilO5RjLu5lRdJ2AEJb5f1Bbq9kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2VmbmVzdGVkgaNhYfVienr2YsOpJGdzdWJqZWN0ZVZlbnVlaWNyZWF0ZWRBdHQyMDI2LTEyLTIzVDEwOjA1OjAwWmlyZWNpcGllbnRrZGlkOnBsYzpiZW5rZGVsaXZlcmVkQXR0MjAyNi0xMi0yM1QxMDowNjowMFo",
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "name": "a $type and a later field, both signed",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "extra": 1,
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_cylTxGUHWi7KrQUpNboUVc47lo5XzRfFYFHxvy1Y8pLadpv-zl9uk34cbftN7jAmWueAsAsc6XBc8JAiaroEg"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "p2NjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlZXh0cmEBZW93bmVya2RpZDpwbGM6YW5hZnJlY29yZKVidG-Ba2RpZDpwbGM6YmVuZHRleHRtSXQgaXMgYm9va2VkLmUkdHlwZXNvcmcuZXhhbXBsZS5tZXNzYWdlZ3N1YmplY3RlVmVudWVpY3JlYXRlZEF0dDIwMjYtMTItMjNUMTA6MDU6MDBaaXJlY2lwaWVudGtkaWQ6cGxjOmJlbmtkZWxpdmVyZWRBdHQyMDI2LTEyLTIzVDEwOjA2OjAwWg",
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "name": "declaration without service",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": true
+      }
+    },
+    {
+      "name": "altered recipient",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:cyn",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6Y3lua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "signature"
+      }
+    },
+    {
+      "name": "altered deliveredAt",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:07:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDc6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "signature"
+      }
+    },
+    {
+      "name": "field added after signing",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        },
+        "extra": 1
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "p2NjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlZXh0cmEBZW93bmVya2RpZDpwbGM6YW5hZnJlY29yZKVidG-Ba2RpZDpwbGM6YmVuZHRleHRtSXQgaXMgYm9va2VkLmUkdHlwZXNvcmcuZXhhbXBsZS5tZXNzYWdlZ3N1YmplY3RlVmVudWVpY3JlYXRlZEF0dDIwMjYtMTItMjNUMTA6MDU6MDBaaXJlY2lwaWVudGtkaWQ6cGxjOmJlbmtkZWxpdmVyZWRBdHQyMDI2LTEyLTIzVDEwOjA2OjAwWg",
+      "expected": {
+        "valid": false,
+        "reason": "signature"
+      }
+    },
+    {
+      "name": "altered record",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is cancelled.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dHBJdCBpcyBjYW5jZWxsZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "cid"
+      }
+    },
+    {
+      "name": "missing recipient",
+      "copy": {
+        "owner": "did:plc:ana",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "expected": {
+        "valid": false,
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "wrong key",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "RU6SwJeHDpD2LqeSA3BLOr5M9Qnag5MYcbQwTED_XUwaWsbhJkMZGikmYyYf_qSWZUBrNwk0hnT0Ey99LSk7iQ"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "signature"
+      }
+    },
+    {
+      "name": "key that is not declared",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaerR19fDMXngognXdTMB2v7g4TSbJYu91xgU431QQruT8w",
+          "value": "RU6SwJeHDpD2LqeSA3BLOr5M9Qnag5MYcbQwTED_XUwaWsbhJkMZGikmYyYf_qSWZUBrNwk0hnT0Ey99LSk7iQ"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "unknown-key"
+      }
+    },
+    {
+      "name": "cid of another record",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreihwhhnmn2f67ikw6wrjab4ciwa3ibh4xtyn73iul7ubl2niwy37zq",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "59wJgO1nqQUSeQVV_zspEijKrNshJQk-slH27XdQGC8aeOmBMtg5Tuu-3idtbaopKbBy83jSfrTRAsKVraWEqg"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWlod2hobm1uMmY2N2lrdzZ3cmphYjRjaXdhM2liaDR4dHluNzNpdWw3dWJsMm5pd3kzN3pxY3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "cid"
+      }
+    },
+    {
+      "name": "owner that does not match the address",
+      "copy": {
+        "owner": "did:plc:cyn",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "E5mq_x1gMMv2yNqKtaT-l9FUHvMDvqfrZuW1uapQz9ZAcg2vgMK3NerVU1xUl6QuDe-YIgAXeyqyfYcKbXblMg"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzpjeW5mcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "owner"
+      }
+    },
+    {
+      "name": "at:// address",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "at://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "z9Es7gwlOiYnRCcJTMgT4C8hh2VvgxEcXsTGfD99YCddkYPJPyUCGSBQcqrCqGzxkLx2W0nSkaTJoja98_CtPw"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgrYXQ6Ly9kaWQ6cGxjOmFuYS9vcmcuZXhhbXBsZS5tZXNzYWdlLzNsYWI3eGVvd25lcmtkaWQ6cGxjOmFuYWZyZWNvcmSlYnRvgWtkaWQ6cGxjOmJlbmR0ZXh0bUl0IGlzIGJvb2tlZC5lJHR5cGVzb3JnLmV4YW1wbGUubWVzc2FnZWdzdWJqZWN0ZVZlbnVlaWNyZWF0ZWRBdHQyMDI2LTEyLTIzVDEwOjA1OjAwWmlyZWNpcGllbnRrZGlkOnBsYzpiZW5rZGVsaXZlcmVkQXR0MjAyNi0xMi0yM1QxMDowNjowMFo",
+      "expected": {
+        "valid": false,
+        "reason": "owner"
+      }
+    },
+    {
+      "name": "key not yet valid",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:06:01Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "key-not-valid"
+      }
+    },
+    {
+      "name": "key that ended at deliveredAt",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z",
+            "validUntil": "2026-12-23T10:06:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "key-not-valid"
+      }
+    },
+    {
+      "name": "declaration without keys",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "declaration"
+      }
+    },
+    {
+      "name": "declaration without $type",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+        }
+      },
+      "declaration": {
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "declaration"
+      }
+    },
+    {
+      "name": "high S",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH96jQCcAe83s2pPy9Pa8VD3sbiW5Xtav7LpJiYUPovJWWQ"
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "signature"
+      }
+    },
+    {
+      "name": "signature with padding",
+      "copy": {
+        "owner": "did:plc:ana",
+        "recipient": "did:plc:ben",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "record": {
+          "$type": "org.example.message",
+          "to": [
+            "did:plc:ben"
+          ],
+          "subject": "Venue",
+          "text": "It is booked.",
+          "createdAt": "2026-12-23T10:05:00Z"
+        },
+        "deliveredAt": "2026-12-23T10:06:00Z",
+        "sig": {
+          "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+          "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A=="
+        }
+      },
+      "declaration": {
+        "$type": "org.example.layer.declaration",
+        "service": "did:web:layer.example#entity_layer",
+        "keys": [
+          {
+            "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+            "validFrom": "2026-12-23T10:00:00Z"
+          },
+          {
+            "key": "did:key:zQ3shab6dhU3cUpyzLLmCSG4z5jRDf3dfQ21p9VjvX5jp3nUc",
+            "validFrom": "2026-12-23T10:00:00Z"
+          }
+        ],
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "bytes": "pmNjaWR4O2JhZnlyZWljYXc3cnpqc2dsNzZ5eXZtbW02a292NDIyZ3phYnc3Zm9vYmN0cHFienk2NGptZ3B0aXZ1Y3VyaXgvZW50aXR5Oi8vZGlkOnBsYzphbmEvb3JnLmV4YW1wbGUubWVzc2FnZS8zbGFiN3hlb3duZXJrZGlkOnBsYzphbmFmcmVjb3JkpWJ0b4FrZGlkOnBsYzpiZW5kdGV4dG1JdCBpcyBib29rZWQuZSR0eXBlc29yZy5leGFtcGxlLm1lc3NhZ2Vnc3ViamVjdGVWZW51ZWljcmVhdGVkQXR0MjAyNi0xMi0yM1QxMDowNTowMFppcmVjaXBpZW50a2RpZDpwbGM6YmVua2RlbGl2ZXJlZEF0dDIwMjYtMTItMjNUMTA6MDY6MDBa",
+      "expected": {
+        "valid": false,
+        "reason": "signature"
+      }
+    }
+  ]
+}

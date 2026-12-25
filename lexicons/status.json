@@ -39,6 +39,10 @@
     "group": "stage-4",
     "state": "ready"
   },
+  "org.example.layer.getSignedCopy": {
+    "group": "stage-5",
+    "state": "ready"
+  },
   "org.example.layer.grant": {
     "group": "stage-4",
     "state": "ready"
@@ -49,6 +53,10 @@
   },
   "org.example.layer.listShared": {
     "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.notify": {
+    "group": "stage-5",
     "state": "ready"
   },
   "org.example.layer.publication": {
@@ -69,6 +77,18 @@
   },
   "org.example.license.statement": {
     "group": "stage-1",
+    "state": "ready"
+  },
+  "org.example.mail.sent": {
+    "group": "stage-5",
+    "state": "ready"
+  },
+  "org.example.mail.state": {
+    "group": "stage-5",
+    "state": "ready"
+  },
+  "org.example.message": {
+    "group": "stage-5",
     "state": "ready"
   },
   "org.example.registry.defs": {

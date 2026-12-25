@@ -47,7 +47,7 @@ Do not read these addresses with a general URL parser. The standard `URL` class 
 | `uri` | yes | `entity://<DID>/<type>/<key>` or `at://<DID>/<type>/<key>` |
 | `cid` | yes | CID of the version |
 
-The other definitions of `layer.defs`, `proposedGrant` and `signature`, belong to the [layer records](layer-records.md).
+The other definitions of `layer.defs`, `proposedGrant` and `signature`, belong to the [layer records](layer-records.md). `signedCopy`, `copyBundle` and its parts are in [signed copies](signed-copies.md).
 
 Grants and change requests cover private and public items, so they use it. `com.atproto.repo.strongRef` cannot point to a private item, because its `uri` is an `at-uri`, which refuses `entity://`.
 

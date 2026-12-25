@@ -1,0 +1,12 @@
+{
+  "owner": "did:plc:ana",
+  "recipient": "did:plc:ben",
+  "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+  "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+  "record": "It is booked.",
+  "deliveredAt": "2026-12-23T10:06:00Z",
+  "sig": {
+    "key": "did:key:zDnaeVgE8DnemXsJntDcmiVt7DhKnpvwcEmYiSVMXtQp3d8BV",
+    "value": "_CjqkfnC4Fkn41g_RyPZiJYojV_uG2LXp5ATaOxkH95cv9j-hDITJmwNCwlDq8ITTsFBTtBnscqqMEWzWXDO-A"
+  }
+}

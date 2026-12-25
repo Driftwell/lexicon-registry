@@ -10,6 +10,18 @@ export { itemRef };
 /** The grant that a share request proposes. The item is the one that the request names. */
 const proposedGrant = /*#__PURE__*/ l.typedObject($nsid, "proposedGrant", /*#__PURE__*/ l.object({ "audience": /*#__PURE__*/ l.string({ "format": "did" }), "access": /*#__PURE__*/ l.literal("read"), "copy": /*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({ "maxLength": 64 })), "expiresAt": /*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({ "format": "datetime" })) }));
 export { proposedGrant };
-/** The signature of a change request by its author. It signs a short summary of the request, never the patch or other content. */
+/** A signature with a key of the signer. Of a change request: by its author, over a short summary of the request, never the patch or other content. Of a signed copy: by the owner’s layer key, over the copy without sig. */
 const signature = /*#__PURE__*/ l.typedObject($nsid, "signature", /*#__PURE__*/ l.object({ "key": /*#__PURE__*/ l.string({ "format": "did" }), "value": /*#__PURE__*/ l.string({ "maxLength": 1024 }) }));
 export { signature };
+/** A version of a private item, signed for one recipient with the owner's layer key, so that the recipient can prove later what they received and from whom. The signature covers every field except sig. The schema cannot say all rules: check a copy with the rule function verifySignedCopy of the types package. */
+const signedCopy = /*#__PURE__*/ l.typedObject($nsid, "signedCopy", /*#__PURE__*/ l.object({ "owner": /*#__PURE__*/ l.string({ "format": "did" }), "recipient": /*#__PURE__*/ l.string({ "format": "did" }), "uri": /*#__PURE__*/ l.string({ "format": "uri", "maxLength": 3072 }), "cid": /*#__PURE__*/ l.string({ "format": "cid" }), "record": /*#__PURE__*/ l.lexMap(), "deliveredAt": /*#__PURE__*/ l.string({ "format": "datetime" }), "sig": /*#__PURE__*/ l.ref((() => signature)) }));
+export { signedCopy };
+/** A signed copy with its evidence, which any app can check offline, also when the accounts and servers are gone. As a file it is this object as JSON. Check it with the rule function verifyCopyBundle of the types package. */
+const copyBundle = /*#__PURE__*/ l.typedObject($nsid, "copyBundle", /*#__PURE__*/ l.object({ "copy": /*#__PURE__*/ l.ref((() => signedCopy)), "receivedAt": /*#__PURE__*/ l.string({ "format": "datetime" }), "declaration": /*#__PURE__*/ l.ref((() => bundleDeclaration)), "identity": /*#__PURE__*/ l.optional(/*#__PURE__*/ l.ref((() => bundleIdentity))) }));
+export { copyBundle };
+/** The owner's layer declaration with its repository proof. */
+const bundleDeclaration = /*#__PURE__*/ l.typedObject($nsid, "bundleDeclaration", /*#__PURE__*/ l.object({ "record": /*#__PURE__*/ l.lexMap(), "proof": /*#__PURE__*/ l.bytes({ "maxLength": 1048576 }), "fetchedAt": /*#__PURE__*/ l.string({ "format": "datetime" }) }));
+export { bundleDeclaration };
+/** The owner's identity data: operations for did:plc, document for did:web. It holds the account key that signed the repository. */
+const bundleIdentity = /*#__PURE__*/ l.typedObject($nsid, "bundleIdentity", /*#__PURE__*/ l.object({ "fetchedAt": /*#__PURE__*/ l.string({ "format": "datetime" }), "operations": /*#__PURE__*/ l.optional(/*#__PURE__*/ l.array(/*#__PURE__*/ l.lexMap(), { "maxLength": 1000 })), "document": /*#__PURE__*/ l.optional(/*#__PURE__*/ l.lexMap()) }));
+export { bundleIdentity };

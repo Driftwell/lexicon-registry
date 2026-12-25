@@ -35,6 +35,17 @@ const RULES: Record<string, { document: DocumentName; sections?: string[] }> = {
   },
   task: { document: 'layer-records', sections: ['Task'] },
   'layer.confirmMove': { document: 'move' },
+  'layer.getSignedCopy': {
+    document: 'signed-copies',
+    sections: ['Get a signed copy', 'Signed copy', 'Signed bytes', 'Signature', 'Checking a copy'],
+  },
+  'layer.notify': { document: 'signed-copies', sections: ['Notices'] },
+  message: {
+    document: 'mail-records',
+    sections: ['Message', 'Limits', 'Final messages'],
+  },
+  'mail.sent': { document: 'mail-records', sections: ['Send record', 'Send flow', 'Never shared'] },
+  'mail.state': { document: 'mail-records', sections: ['Message state', 'Never shared'] },
   'layer.getItem': {
     document: 'layer-methods',
     sections: ['Calls and authentication', 'Get an item'],

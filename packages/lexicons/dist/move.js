@@ -5,9 +5,9 @@ import { toBase64 } from '@atproto/lex';
 import { layerEndpoint } from './did-document.js';
 import * as confirmMove from './generated/org/example/layer/confirmMove.defs.js';
 import * as declaration from './generated/org/example/layer/declaration.defs.js';
-import { decodeToken, isAlgorithm, signingKey, verifies } from './jwt.js';
 import { readDeclaration } from './layer-records.js';
 import { parseServiceRef } from './service-ref.js';
+import { checkServiceToken, } from './service-token.js';
 /** Lengths are in characters, times in seconds. */
 export const MOVE_LIMITS = Object.freeze({
     hold: 300,
@@ -133,46 +133,13 @@ export function cancelMove(move, now) {
  * @throws {TypeError} When `now` is not a time.
  */
 export async function checkMoveToken(options) {
-    const { token, didDocument, audience, owner, remember } = options;
-    const now = options.now.getTime() / 1000;
-    if (Number.isNaN(now))
-        throw new TypeError('not a time');
-    const fail = (reason) => ({ valid: false, reason });
-    if (typeof token !== 'string')
-        return fail('malformed');
-    if (token.length > MOVE_LIMITS.token)
-        return fail('too-long');
-    const decoded = decodeToken(token);
-    if (!decoded)
-        return fail('malformed');
-    const { header, claims, signature, signed } = decoded;
-    if (header['typ'] !== undefined && header['typ'] !== 'JWT')
-        return fail('type');
-    const alg = header['alg'];
-    if (!isAlgorithm(alg))
-        return fail('algorithm');
-    const { iss, aud, lxm, exp, jti } = claims;
-    if (typeof iss !== 'string' || iss !== owner)
-        return fail('issuer');
-    const key = signingKey(didDocument, iss);
-    if (key === undefined)
-        return fail('issuer');
-    if (!(await verifies(key, alg, signed, signature)))
-        return fail('signature');
-    if (aud !== audience)
-        return fail('audience');
-    if (lxm !== confirmMove.$lxm)
-        return fail('method');
-    if (typeof exp !== 'number' || typeof jti !== 'string' || jti === '')
-        return fail('malformed');
-    const expiresAt = new Date(exp * 1000);
-    if (Number.isNaN(expiresAt.getTime()))
-        return fail('malformed');
-    if (now >= exp)
-        return fail('expired');
-    if ((await remember(iss, jti, expiresAt)) !== true)
-        return fail('replayed');
-    return { valid: true, jti, expiresAt };
+    const { owner, ...rest } = options;
+    return checkServiceToken({
+        ...rest,
+        issuer: owner,
+        method: confirmMove.$lxm,
+        maxLength: MOVE_LIMITS.token,
+    });
 }
 /**
  * Where the new server asks. This is the only way to find the old server: never

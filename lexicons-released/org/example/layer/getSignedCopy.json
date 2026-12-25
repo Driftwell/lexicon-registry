@@ -1,0 +1,48 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.getSignedCopy",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Gives the caller a signed copy of the current version of an item, with the caller as the only recipient. Needs a grant with the copy mode 'delivered'. Needs AT Protocol service authentication: the caller is the issuer of the token.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner", "uri"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "The 'entity://' address of the item."
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "ref",
+          "ref": "org.example.layer.defs#signedCopy"
+        }
+      },
+      "errors": [
+        {
+          "name": "ItemNotFound",
+          "description": "No such item, or no grant lets the caller read it. The answer is the same, so that existence is not revealed."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, or the caller's imported access still waits for the owner's confirmation."
+        },
+        {
+          "name": "CopyNotAllowed",
+          "description": "The caller can read the item, but no grant of the caller is 'delivered'."
+        }
+      ]
+    }
+  }
+}

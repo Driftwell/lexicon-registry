@@ -1,0 +1,15 @@
+{
+  "$type": "org.example.mail.sent",
+  "messageCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+  "requestId": "01JFTB3K5D",
+  "recipients": [
+    {
+      "did": "did:plc:ben",
+      "role": "bcc",
+      "requestId": "01JFTB3K5E",
+      "state": "sending"
+    }
+  ],
+  "createdAt": "2026-12-23T10:05:00Z",
+  "updatedAt": "2026-12-23T10:05:00Z"
+}

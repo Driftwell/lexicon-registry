@@ -8,5 +8,20 @@
     "nsid": "org.example.layer.requestChange",
     "rule": "large-string",
     "reason": "A change request carries its JSON Patch as text, up to 1 MiB, the limit that the task sets for it."
+  },
+  {
+    "nsid": "org.example.layer.defs",
+    "rule": "large-bytes",
+    "reason": "A copy bundle carries the repository proof of the declaration, a CAR file of up to 1 MiB. A bundle is a file that the recipient keeps and is never published as a record."
+  },
+  {
+    "nsid": "org.example.layer.notify",
+    "rule": "endpoint-output-undefined",
+    "reason": "A notice needs no answer beyond success, and an empty output would only have to be kept."
+  },
+  {
+    "nsid": "org.example.message",
+    "rule": "large-string",
+    "reason": "The text of a mail message may be up to 100,000 bytes, the limit that the task sets. A message is a private item and never published."
   }
 ]
