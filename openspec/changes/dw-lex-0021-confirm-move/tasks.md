@@ -26,3 +26,7 @@
 - [x] 5.2 Link it from `docs/layer-records.md` (leaving, waiting for confirmation), `docs/layer-methods.md` and the root README, describe the functions in the package README (a `ts` block must run alone); verify with the registry tests and `bash scripts/test-install.sh`
 - [x] 5.3 Add the changelog entries under `## 0.9.0` and run `corepack pnpm run release 0.9.0`; verify the version, the new exports in `dist/` and the Lexicon in `lexicons-released/`
 - [x] 5.4 Run `corepack pnpm run format`, then verify `bash scripts/validate.sh` passes
+
+## Verification fixes
+
+- [ ] 6.1 In `docs/move.md`, say what the old server does once it reads that the declaration names a new server it confirmed: the move has happened, it stops serving the account (not only changes), and it deletes the data after 30 days or when the owner asks (`docs/spec.md`, "Planned move"), without changing the declaration; reword "it stops" in step 2 of "Cancelling"; verify against the `planned-move` spec and with `bash scripts/validate.sh`
