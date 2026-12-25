@@ -47,6 +47,8 @@ Do not read these addresses with a general URL parser. The standard `URL` class 
 | `uri` | yes | `entity://<DID>/<type>/<key>` or `at://<DID>/<type>/<key>` |
 | `cid` | yes | CID of the version |
 
+The other definitions of `layer.defs`, `proposedGrant` and `signature`, belong to the [layer records](layer-records.md).
+
 Grants and change requests cover private and public items, so they use it. `com.atproto.repo.strongRef` cannot point to a private item, because its `uri` is an `at-uri`, which refuses `entity://`.
 
 The schema can only say that `uri` is a URI, which also accepts text such as `entity:x`. A reader MUST also check it with `isItemUri`: an entity address, or `at://` followed by a DID, type and key under the same rules, so with no handle.

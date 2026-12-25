@@ -1,0 +1,32 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.publication",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Private item of a layer that links a private draft to the record that was published from it. It holds no content of either. The schema accepts unknown fields, so a reader MUST use the rule function isPublication of the types package.",
+      "record": {
+        "type": "object",
+        "required": ["draft", "record", "createdAt"],
+        "properties": {
+          "draft": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "'entity://' address of the private draft."
+          },
+          "record": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The published record."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

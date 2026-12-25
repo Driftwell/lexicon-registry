@@ -1,0 +1,9 @@
+{
+  "$type": "org.example.layer.grant",
+  "audience": "did:web:tasks.example",
+  "collections": ["org.example.task"],
+  "access": "suggest",
+  "operations": ["create", "update", "share"],
+  "createdAt": "2026-12-23T10:00:00Z",
+  "expiresAt": "2027-12-23T10:00:00Z"
+}

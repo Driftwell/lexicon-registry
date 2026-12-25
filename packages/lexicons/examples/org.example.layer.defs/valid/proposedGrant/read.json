@@ -1,0 +1,5 @@
+{
+  "audience": "did:plc:ben",
+  "access": "read",
+  "copy": "delivered"
+}

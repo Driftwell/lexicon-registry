@@ -1,0 +1,9 @@
+{
+  "$type": "org.example.layer.publication",
+  "draft": "entity://did:plc:ana/site.standard.document/3lab2c",
+  "record": {
+    "uri": "at://did:plc:ana/site.standard.document/3lab2d",
+    "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+  },
+  "createdAt": "2026-12-23T10:00:00Z"
+}

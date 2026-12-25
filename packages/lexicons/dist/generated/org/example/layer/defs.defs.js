@@ -7,3 +7,9 @@ export { $nsid };
 /** One version of a private or public item. The uri is 'entity://<DID>/<type>/<key>' or 'at://<DID>/<type>/<key>', with no handle, query or fragment. The schema accepts other URIs, so a reader MUST also check the uri with the rule function isItemUri of the types package. A public record MUST NOT carry an 'entity://' address; public records use com.atproto.repo.strongRef. */
 const itemRef = /*#__PURE__*/ l.typedObject($nsid, "itemRef", /*#__PURE__*/ l.object({ "uri": /*#__PURE__*/ l.string({ "format": "uri", "maxLength": 3072 }), "cid": /*#__PURE__*/ l.string({ "format": "cid" }) }));
 export { itemRef };
+/** The grant that a share request proposes. The item is the one that the request names. */
+const proposedGrant = /*#__PURE__*/ l.typedObject($nsid, "proposedGrant", /*#__PURE__*/ l.object({ "audience": /*#__PURE__*/ l.string({ "format": "did" }), "access": /*#__PURE__*/ l.literal("read"), "copy": /*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({ "maxLength": 64 })), "expiresAt": /*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({ "format": "datetime" })) }));
+export { proposedGrant };
+/** The signature of a change request by its author. It signs a short summary of the request, never the patch or other content. */
+const signature = /*#__PURE__*/ l.typedObject($nsid, "signature", /*#__PURE__*/ l.object({ "key": /*#__PURE__*/ l.string({ "format": "did" }), "value": /*#__PURE__*/ l.string({ "maxLength": 1024 }) }));
+export { signature };

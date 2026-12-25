@@ -1,0 +1,42 @@
+{
+  "lexicon": 1,
+  "id": "org.example.task",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "A private task: a small type of our own for sharing and changing items.",
+      "record": {
+        "type": "object",
+        "required": ["title", "createdAt"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 300
+          },
+          "status": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["open", "done"],
+            "description": "If missing, 'open'."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 20000,
+            "maxGraphemes": 3000
+          },
+          "file": {
+            "type": "blob",
+            "accept": ["*/*"],
+            "description": "A file of the task."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

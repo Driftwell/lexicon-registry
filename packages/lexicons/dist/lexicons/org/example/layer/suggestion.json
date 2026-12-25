@@ -1,0 +1,118 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.suggestion",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Private item of a layer: a change request that waits for the owner, or what became of it. While 'status' is pending it holds the full request. When it is accepted, rejected or out of date, or its item is deleted, 'status' is replaced by the outcome, which holds no patch, record or message. The schema accepts unknown fields, so a reader MUST use the rule function isSuggestion of the types package.",
+      "record": {
+        "type": "object",
+        "required": ["requester", "requestId", "operation", "createdAt", "status"],
+        "properties": {
+          "requester": {
+            "type": "string",
+            "format": "did",
+            "description": "Who sent the request."
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The caller's ID of the request."
+          },
+          "operation": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["create", "update", "delete", "share"],
+            "description": "What the request does."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the request arrived."
+          },
+          "status": {
+            "type": "union",
+            "refs": ["#pending", "#outcome"]
+          },
+          "item": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "Address of the item. A create has none until it is accepted."
+          },
+          "collection": {
+            "type": "string",
+            "format": "nsid",
+            "description": "For create: the type of the new item."
+          },
+          "baseCid": {
+            "type": "string",
+            "format": "cid",
+            "description": "CID that the request is based on."
+          },
+          "resultCid": {
+            "type": "string",
+            "format": "cid",
+            "description": "CID of the version that the request gave or would give."
+          }
+        }
+      }
+    },
+    "pending": {
+      "type": "object",
+      "description": "Waiting for the owner. It holds what the owner must see.",
+      "required": [],
+      "properties": {
+        "patch": {
+          "type": "string",
+          "maxLength": 1048576,
+          "description": "For update: the JSON Patch (RFC 6902), as JSON text."
+        },
+        "record": {
+          "type": "unknown",
+          "description": "For create: the new record."
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 3000,
+          "maxGraphemes": 300,
+          "description": "Free text of the requester."
+        },
+        "grant": {
+          "type": "ref",
+          "ref": "org.example.layer.defs#proposedGrant",
+          "description": "For share: the proposed grant."
+        },
+        "sig": {
+          "type": "ref",
+          "ref": "org.example.layer.defs#signature",
+          "description": "The requester's signature, if there is one."
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "description": "What became of a request. It holds no content.",
+      "required": ["state", "decidedAt"],
+      "properties": {
+        "state": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["accepted", "rejected", "stale"],
+          "description": "What became of the request. 'stale': the item changed or was deleted."
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "datetime"
+        },
+        "grant": {
+          "type": "ref",
+          "ref": "org.example.layer.defs#proposedGrant",
+          "description": "For share: the proposed grant, also after a refusal."
+        }
+      }
+    }
+  }
+}

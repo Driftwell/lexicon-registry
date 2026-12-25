@@ -1,0 +1,10 @@
+{
+  "$type": "org.example.layer.grant",
+  "audience": "ben.example",
+  "items": ["entity://did:plc:ana/org.example.task/3lab2c"],
+  "access": "write",
+  "operations": ["update"],
+  "fields": ["/status"],
+  "copy": "cached",
+  "createdAt": "2026-12-23T10:05:00Z"
+}

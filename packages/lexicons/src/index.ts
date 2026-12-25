@@ -18,3 +18,4 @@ export {
 } from './entity-uri.js';
 export * from './item-uri.js';
 export * from './record-cid.js';
+export * from './layer-records.js';

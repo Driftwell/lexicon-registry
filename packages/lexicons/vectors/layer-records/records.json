@@ -1,0 +1,776 @@
+{
+  "cases": [
+    {
+      "kind": "history",
+      "name": "update",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "valid": true
+    },
+    {
+      "kind": "history",
+      "name": "create",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "create",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "title"
+        ]
+      },
+      "valid": true
+    },
+    {
+      "kind": "history",
+      "name": "delete",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "delete",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se"
+      },
+      "valid": true
+    },
+    {
+      "kind": "history",
+      "name": "share",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "share",
+        "grantUri": "entity://did:plc:ana/org.example.layer.grant/3lab2c",
+        "grant": {
+          "audience": "did:plc:ben",
+          "access": "read",
+          "copy": "delivered",
+          "expiresAt": "2027-03-01T00:00:00Z"
+        },
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "valid": true
+    },
+    {
+      "kind": "history",
+      "name": "history with a patch",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "patch": "[]"
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "history with a record",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "record": {
+          "title": "x"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "history with a message",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "message": "Venue confirmed"
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "content under another name",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "before": "x"
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "content in the signature",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+          "p": "x"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "content in the grant",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "share",
+        "grantUri": "entity://did:plc:ana/org.example.layer.grant/3lab2c",
+        "grant": {
+          "audience": "did:plc:ben",
+          "access": "read",
+          "copy": "delivered",
+          "expiresAt": "2027-03-01T00:00:00Z",
+          "p": "x"
+        },
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "content as a $type",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "$type": "x",
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "create with an earlier CID",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "create",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "title"
+        ],
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se"
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "delete with a new CID",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "delete",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q"
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "share with a CID",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "share",
+        "grantUri": "entity://did:plc:ana/org.example.layer.grant/3lab2c",
+        "grant": {
+          "audience": "did:plc:ben",
+          "access": "read",
+          "copy": "delivered",
+          "expiresAt": "2027-03-01T00:00:00Z"
+        },
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        },
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se"
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "share without its grant",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "share",
+        "grantUri": "entity://did:plc:ana/org.example.layer.grant/3lab2c",
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "history",
+      "name": "unknown operation",
+      "record": {
+        "$type": "org.example.layer.change",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "author": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "purge",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "suggestion",
+      "name": "pending update",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "status": {
+          "$type": "org.example.layer.suggestion#pending",
+          "patch": "[{\"op\":\"replace\",\"path\":\"/status\",\"value\":\"done\"}]",
+          "message": "Venue confirmed",
+          "sig": {
+            "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }
+        }
+      },
+      "valid": true,
+      "cid": "bafyreigh5hzjiysok7trcrt6yswblfdeoxtzd6ponqghg2rvqhembkkjua"
+    },
+    {
+      "kind": "suggestion",
+      "name": "pending share",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "status": {
+          "$type": "org.example.layer.suggestion#pending",
+          "grant": {
+            "audience": "did:plc:ben",
+            "access": "read",
+            "copy": "delivered",
+            "expiresAt": "2027-03-01T00:00:00Z"
+          },
+          "sig": {
+            "key": "did:key:zDnaekoxj2Bp1rWJZjmvaFs2gMc6M89xDT9LpGqXUHeiWKiEw",
+            "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+          }
+        }
+      },
+      "valid": true,
+      "cid": "bafyreibctgyhzqnbc3cpizbvnncyud4e6dvvvptnvqvld5cfl4o3a45bb4"
+    },
+    {
+      "kind": "suggestion",
+      "name": "pending create",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "create",
+        "collection": "org.example.task",
+        "status": {
+          "$type": "org.example.layer.suggestion#pending",
+          "record": {
+            "$type": "org.example.task",
+            "title": "x",
+            "createdAt": "2026-12-23T10:00:00Z"
+          }
+        }
+      },
+      "valid": true,
+      "cid": "bafyreig27ckfjaj72taicyoj53ix2volbqkykz7n4sass4wb63kn33qh4u"
+    },
+    {
+      "kind": "suggestion",
+      "name": "pending delete",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "delete",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "status": {
+          "$type": "org.example.layer.suggestion#pending"
+        }
+      },
+      "valid": true,
+      "cid": "bafyreifmzci5vzw4joht6nwrog4oa7l6pzdhkfxolk6i2drgwllzakhfxi"
+    },
+    {
+      "kind": "suggestion",
+      "name": "accepted update",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "status": {
+          "$type": "org.example.layer.suggestion#outcome",
+          "state": "accepted",
+          "decidedAt": "2027-03-01T00:00:00Z"
+        }
+      },
+      "valid": true
+    },
+    {
+      "kind": "suggestion",
+      "name": "rejected share",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "status": {
+          "$type": "org.example.layer.suggestion#outcome",
+          "state": "rejected",
+          "decidedAt": "2027-03-01T00:00:00Z",
+          "grant": {
+            "audience": "did:plc:ben",
+            "access": "read",
+            "copy": "delivered",
+            "expiresAt": "2027-03-01T00:00:00Z"
+          }
+        }
+      },
+      "valid": true
+    },
+    {
+      "kind": "suggestion",
+      "name": "refused create",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "create",
+        "collection": "org.example.task",
+        "status": {
+          "$type": "org.example.layer.suggestion#outcome",
+          "state": "rejected",
+          "decidedAt": "2027-03-01T00:00:00Z"
+        }
+      },
+      "valid": true
+    },
+    {
+      "kind": "suggestion",
+      "name": "stale delete",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "delete",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "status": {
+          "$type": "org.example.layer.suggestion#outcome",
+          "state": "stale",
+          "decidedAt": "2027-03-01T00:00:00Z"
+        }
+      },
+      "valid": true
+    },
+    {
+      "kind": "suggestion",
+      "name": "outcome with a patch",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "status": {
+          "$type": "org.example.layer.suggestion#outcome",
+          "state": "accepted",
+          "decidedAt": "2027-03-01T00:00:00Z",
+          "patch": "[]"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "suggestion",
+      "name": "outcome with a record",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "status": {
+          "$type": "org.example.layer.suggestion#outcome",
+          "state": "accepted",
+          "decidedAt": "2027-03-01T00:00:00Z",
+          "record": {
+            "title": "x"
+          }
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "suggestion",
+      "name": "outcome with a message",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "status": {
+          "$type": "org.example.layer.suggestion#outcome",
+          "state": "accepted",
+          "decidedAt": "2027-03-01T00:00:00Z",
+          "message": "Venue confirmed"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "suggestion",
+      "name": "content beside the outcome",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "status": {
+          "$type": "org.example.layer.suggestion#outcome",
+          "state": "accepted",
+          "decidedAt": "2027-03-01T00:00:00Z"
+        },
+        "patch": "[{\"op\":\"replace\",\"path\":\"/status\",\"value\":\"done\"}]"
+      },
+      "valid": false
+    },
+    {
+      "kind": "suggestion",
+      "name": "unknown form",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "status": {
+          "$type": "net.sample.form",
+          "patch": "[{\"op\":\"replace\",\"path\":\"/status\",\"value\":\"done\"}]"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "suggestion",
+      "name": "rejected share without its grant",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "status": {
+          "$type": "org.example.layer.suggestion#outcome",
+          "state": "rejected",
+          "decidedAt": "2027-03-01T00:00:00Z"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "suggestion",
+      "name": "accepted create without its item",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "create",
+        "collection": "org.example.task",
+        "status": {
+          "$type": "org.example.layer.suggestion#outcome",
+          "state": "accepted",
+          "decidedAt": "2027-03-01T00:00:00Z"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "suggestion",
+      "name": "pending update without its patch",
+      "record": {
+        "$type": "org.example.layer.suggestion",
+        "requester": "did:plc:ben",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreiek2yh4gxvw7gn2wx2jb3kn3c6yj2cvezvzoprzqi6knw5acdo7se",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "status": {
+          "$type": "org.example.layer.suggestion#pending"
+        }
+      },
+      "valid": false
+    },
+    {
+      "kind": "publication",
+      "name": "link",
+      "record": {
+        "$type": "org.example.layer.publication",
+        "draft": "entity://did:plc:ana/site.standard.document/3lab2c",
+        "record": {
+          "uri": "at://did:plc:ana/site.standard.document/3lab2d",
+          "cid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q"
+        },
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "valid": true
+    },
+    {
+      "kind": "publication",
+      "name": "link with a patch",
+      "record": {
+        "$type": "org.example.layer.publication",
+        "draft": "entity://did:plc:ana/site.standard.document/3lab2c",
+        "record": {
+          "uri": "at://did:plc:ana/site.standard.document/3lab2d",
+          "cid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q"
+        },
+        "createdAt": "2026-12-23T10:00:00Z",
+        "patch": "[]"
+      },
+      "valid": false
+    },
+    {
+      "kind": "publication",
+      "name": "link with a record",
+      "record": {
+        "$type": "org.example.layer.publication",
+        "draft": "entity://did:plc:ana/site.standard.document/3lab2c",
+        "record": {
+          "title": "x"
+        },
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "valid": false
+    },
+    {
+      "kind": "publication",
+      "name": "link with a message",
+      "record": {
+        "$type": "org.example.layer.publication",
+        "draft": "entity://did:plc:ana/site.standard.document/3lab2c",
+        "record": {
+          "uri": "at://did:plc:ana/site.standard.document/3lab2d",
+          "cid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q"
+        },
+        "createdAt": "2026-12-23T10:00:00Z",
+        "message": "Venue confirmed"
+      },
+      "valid": false
+    },
+    {
+      "kind": "publication",
+      "name": "content in the reference",
+      "record": {
+        "$type": "org.example.layer.publication",
+        "draft": "entity://did:plc:ana/site.standard.document/3lab2c",
+        "record": {
+          "uri": "at://did:plc:ana/site.standard.document/3lab2d",
+          "cid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+          "value": "x"
+        },
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "valid": false
+    },
+    {
+      "kind": "publication",
+      "name": "draft that is public",
+      "record": {
+        "$type": "org.example.layer.publication",
+        "draft": "at://did:plc:ana/site.standard.document/3lab2d",
+        "record": {
+          "uri": "at://did:plc:ana/site.standard.document/3lab2d",
+          "cid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q"
+        },
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "valid": false
+    },
+    {
+      "kind": "publication",
+      "name": "published record that is private",
+      "record": {
+        "$type": "org.example.layer.publication",
+        "draft": "entity://did:plc:ana/site.standard.document/3lab2c",
+        "record": {
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q"
+        },
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "valid": false
+    }
+  ]
+}

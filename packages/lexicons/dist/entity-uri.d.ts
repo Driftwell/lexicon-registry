@@ -9,6 +9,8 @@ export interface EntityUriParts {
 export declare class InvalidEntityUriError extends Error {
     name: string;
 }
+/** Whether a DID is one of an owner, in normal form. The package does not export it. */
+export declare function isOwner(did: string): boolean;
 /**
  * Why the three parts are not those of an item, or nothing if they are. Shared
  * with `isItemUri`; the package does not export it.

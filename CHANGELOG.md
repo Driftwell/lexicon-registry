@@ -4,6 +4,16 @@ Changes to published paths and types.
 
 ## Unreleased
 
+## 0.5.0 - 2026-12-25
+
+### Added
+
+- The public record `org.example.layer.declaration` and the private records `org.example.layer.grant`, `org.example.layer.change`, `org.example.layer.suggestion`, `org.example.layer.publication` and `org.example.task` (group `stage-4`, state `ready`).
+- The definitions `proposedGrant` and `signature` in `org.example.layer.defs`.
+- The exports `readDeclaration`, `findDeclaredKey`, `checkGrant`, `grantTerms`, `PROTECTED_TYPES`, `isProtectedType`, `isHistoryRecord`, `isSuggestion`, `isPublication`, `DeclarationReading`, `GrantCheck`, `GrantTerms`, `GrantOperation` and `CopyMode` of `@driftwell/lexicons`, and the exports `task` and those of the new types under `org.example` and `layer`.
+- Test vectors in `packages/lexicons/vectors/layer-records/`.
+- `docs/layer-records.md`, served by the registry site at `/docs/layer-records`.
+
 ## 0.4.0 - 2026-12-25
 
 ### Added

@@ -11,12 +11,32 @@
     "group": "stage-1",
     "state": "ready"
   },
+  "org.example.layer.change": {
+    "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.declaration": {
+    "group": "stage-4",
+    "state": "ready"
+  },
   "org.example.layer.defs": {
     "group": "stage-4",
     "state": "ready"
   },
   "org.example.layer.editor": {
     "group": "stage-1",
+    "state": "ready"
+  },
+  "org.example.layer.grant": {
+    "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.publication": {
+    "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.suggestion": {
+    "group": "stage-4",
     "state": "ready"
   },
   "org.example.license.copy": {
@@ -41,6 +61,10 @@
   },
   "org.example.registry.searchEditors": {
     "group": "registry",
+    "state": "ready"
+  },
+  "org.example.task": {
+    "group": "stage-4",
     "state": "ready"
   },
   "org.example.vouch.accept": {

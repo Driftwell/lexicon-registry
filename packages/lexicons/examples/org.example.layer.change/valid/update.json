@@ -1,0 +1,15 @@
+{
+  "$type": "org.example.layer.change",
+  "item": "entity://did:plc:ana/org.example.task/3lab2c",
+  "author": "did:plc:ben",
+  "operation": "update",
+  "requestId": "01JFTB3K5D",
+  "createdAt": "2026-12-23T10:00:00Z",
+  "baseCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+  "resultCid": "bafyreiewetasitknzuxzms47yukcszscorshgybgpznpd4bwfuigexyexe",
+  "changedFields": ["status"],
+  "sig": {
+    "key": "did:key:zDnaeRQo1TwyKSVwQHU2DvUo2dyoRAcgmiQRMHyZM24jPFwu7",
+    "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  }
+}

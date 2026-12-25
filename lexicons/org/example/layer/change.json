@@ -1,0 +1,80 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.change",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Private history of a layer: one accepted change request. It shows who changed which fields and when, but not the values. It cannot rebuild an old version. For a very small item, someone who reads the history could confirm a guess of its content from its CID. It MUST NOT hold a patch, a record, a field value or the message of the request. The schema accepts unknown fields, so a reader MUST use the rule function isHistoryRecord of the types package.",
+      "record": {
+        "type": "object",
+        "required": ["item", "author", "operation", "requestId", "createdAt"],
+        "properties": {
+          "item": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "Address of the item."
+          },
+          "author": {
+            "type": "string",
+            "format": "did",
+            "description": "Who asked for the change."
+          },
+          "operation": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["create", "update", "delete", "share"],
+            "description": "What the request does."
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The caller's ID of the request."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the change was saved."
+          },
+          "baseCid": {
+            "type": "string",
+            "format": "cid",
+            "description": "CID of the version before. Missing for create and share."
+          },
+          "resultCid": {
+            "type": "string",
+            "format": "cid",
+            "description": "CID of the new version. Missing for delete and share."
+          },
+          "changedFields": {
+            "type": "array",
+            "maxLength": 1000,
+            "items": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "description": "Names of the top-level fields that changed, never their values."
+          },
+          "grantUri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "For share: address of the grant that was made."
+          },
+          "grant": {
+            "type": "ref",
+            "ref": "org.example.layer.defs#proposedGrant",
+            "description": "For share: the proposed grant, exactly as it was sent."
+          },
+          "sig": {
+            "type": "ref",
+            "ref": "org.example.layer.defs#signature",
+            "description": "The author's signature of the request, if there is one. Without it, the history is only the owner's word about who made the change."
+          }
+        }
+      }
+    }
+  }
+}

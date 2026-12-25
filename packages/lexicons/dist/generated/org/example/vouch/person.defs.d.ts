@@ -33,72 +33,72 @@ export declare const $build: {
     (input: Omit<Omit<Main, "$type">, "$type">): {
         subject: l.DidString;
         createdAt: l.DatetimeString;
-        basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
         expiresAt: l.DatetimeString;
+        basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
         $type: "org.example.vouch.person";
     };
     (input: Omit<Omit<Main, "$type">, "$type">): {
         subject: l.DidString;
         createdAt: l.DatetimeString;
-        basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
         expiresAt: l.DatetimeString;
+        basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
         $type: "org.example.vouch.person";
     };
 };
 export declare const $assert: (input: unknown, options?: l.ValidateOptions) => asserts input is {
     subject: l.DidString;
     createdAt: l.DatetimeString;
-    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     expiresAt: l.DatetimeString;
+    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     $type: "org.example.vouch.person";
 };
 export declare const $check: (input: unknown, options?: l.ValidateOptions) => void;
 export declare const $cast: <I>(input: I, options?: l.ValidateOptions) => I & {
     subject: l.DidString;
     createdAt: l.DatetimeString;
-    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     expiresAt: l.DatetimeString;
+    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     $type: "org.example.vouch.person";
 };
 export declare const $ifMatches: <I>(input: I, options?: l.ValidateOptions) => (I & {
     subject: l.DidString;
     createdAt: l.DatetimeString;
-    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     expiresAt: l.DatetimeString;
+    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     $type: "org.example.vouch.person";
 }) | undefined;
 export declare const $matches: <I>(input: I, options?: l.ValidateOptions) => input is I & {
     subject: l.DidString;
     createdAt: l.DatetimeString;
-    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     expiresAt: l.DatetimeString;
+    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     $type: "org.example.vouch.person";
 };
 export declare const $parse: (input: unknown, options?: l.ParseOptions) => {
     subject: l.DidString;
     createdAt: l.DatetimeString;
-    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     expiresAt: l.DatetimeString;
+    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     $type: "org.example.vouch.person";
 };
 export declare const $safeParse: (input: unknown, options?: l.ParseOptions) => l.ValidationResult<{
     subject: l.DidString;
     createdAt: l.DatetimeString;
-    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     expiresAt: l.DatetimeString;
+    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     $type: "org.example.vouch.person";
 }>;
 export declare const $validate: <I>(input: I, options?: l.ValidateOptions) => I & {
     subject: l.DidString;
     createdAt: l.DatetimeString;
-    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     expiresAt: l.DatetimeString;
+    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     $type: "org.example.vouch.person";
 };
 export declare const $safeValidate: <I>(input: I, options?: l.ValidateOptions) => l.ValidationResult<I & {
     subject: l.DidString;
     createdAt: l.DatetimeString;
-    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     expiresAt: l.DatetimeString;
+    basis: "in-person" | "video-call" | "known-personally" | l.UnknownString;
     $type: "org.example.vouch.person";
 }>;

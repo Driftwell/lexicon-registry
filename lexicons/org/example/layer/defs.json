@@ -19,6 +19,51 @@
           "description": "CID of the version of the item."
         }
       }
+    },
+    "proposedGrant": {
+      "type": "object",
+      "description": "The grant that a share request proposes. The item is the one that the request names.",
+      "required": ["audience", "access"],
+      "properties": {
+        "audience": {
+          "type": "string",
+          "format": "did",
+          "description": "Who would get the access."
+        },
+        "access": {
+          "type": "string",
+          "const": "read",
+          "description": "A proposed grant can give only read access."
+        },
+        "copy": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["live", "cached", "delivered"],
+          "description": "What the reader may keep. If missing, 'cached'."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the access would end."
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "description": "The signature of a change request by its author. It signs a short summary of the request, never the patch or other content.",
+      "required": ["key", "value"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "format": "did",
+          "description": "The did:key of the key that signed."
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "The signature, in base64url without padding."
+        }
+      }
     }
   }
 }

@@ -1,0 +1,11 @@
+{
+  "$type": "org.example.layer.declaration",
+  "service": "did:web:layer.example#entity_layer",
+  "keys": [
+    {
+      "key": "did:key:zDnaeRQo1TwyKSVwQHU2DvUo2dyoRAcgmiQRMHyZM24jPFwu7",
+      "validFrom": "2026-12-23T10:00:00Z"
+    }
+  ],
+  "createdAt": "2026-12-23T10:00:00Z"
+}

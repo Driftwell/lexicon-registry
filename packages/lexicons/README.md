@@ -35,7 +35,7 @@ The type declarations of the `@atproto` packages need the DOM types. Set one of 
 
 ## Validate a record
 
-Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `vouch.person`, `vouch.accept` and `vouch.ignore`. Each gives the validator, the type name (`$type`) and the type (`Main`). The queries of an editor registry are under `registry`, and those of vouches under `vouch` (see below).
+Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `layer.declaration`, `layer.grant`, `layer.change`, `layer.suggestion`, `layer.publication`, `task`, `vouch.person`, `vouch.accept` and `vouch.ignore`. Each gives the validator, the type name (`$type`) and the type (`Main`). The queries of an editor registry are under `registry`, and those of vouches under `vouch` (see below).
 
 ```ts
 import { license } from '@driftwell/lexicons';
@@ -77,6 +77,12 @@ Rules that a schema cannot hold are functions. They take data and return a resul
 | `isEditorResultConsistent` | Does the content of a registry's editor result agree with its status? |
 | `checkVouch` | Is a vouch valid at a time, with these acceptances? If not, why? |
 | `vouchExpiryLimit` | What is the latest `expiresAt` of a vouch made at this time? |
+| `readDeclaration` | Does a declaration name a layer, no layer, or is it invalid? |
+| `findDeclaredKey` | Was this layer key declared and valid at a time? |
+| `checkGrant` | Does a grant follow the rules? If not, why? |
+| `grantTerms` | What does a grant allow at a time? |
+| `isProtectedType` | Is this a layer type that no grant or request may name? The list is `PROTECTED_TYPES` |
+| `isHistoryRecord`, `isSuggestion`, `isPublication` | Is this record well formed, with no content where none may be? |
 | `isProofAddress`, `readAddressProof`, `signAddressProof`, `checkAddressProof` | Address proofs. You pass in the signing key, or the list of accepted public keys |
 
 ```ts
@@ -196,6 +202,43 @@ if (!reference.success || !isItemUri(reference.value.uri)) throw new Error('no i
 
 The rules are in [`docs/entity-uri.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/entity-uri.md).
 
+## Layer records
+
+`layer.declaration` is public. `layer.grant`, `layer.change`, `layer.suggestion`, `layer.publication` and `task` are private items and MUST NOT be written to a public repository. Read a declaration with `readDeclaration`, and take what a grant allows from `grantTerms`, not from its fields. The schemas accept unknown fields, so check history, suggestions and draft links with their functions, which refuse content.
+
+```ts
+import { grantTerms, isHistoryRecord, layer, readDeclaration, task } from '@driftwell/lexicons';
+
+// No declaration: contact no layer server.
+if (readDeclaration(undefined).result !== 'no-layer') throw new Error('no layer expected');
+
+const item = `entity://did:plc:ana/${task.$type}/3lab2c`;
+const grant = {
+  $type: layer.grant.$type,
+  audience: 'did:plc:ben',
+  items: [item],
+  access: 'write',
+  fields: ['/status'],
+  createdAt: '2026-12-23T10:05:00Z',
+};
+const terms = grantTerms(grant, 'did:plc:ana', new Date('2027-01-01T00:00:00Z'));
+if (terms.access !== 'write' || terms.operations.join() !== 'update') throw new Error('terms');
+
+const change = {
+  $type: layer.change.$type,
+  item,
+  author: 'did:plc:ben',
+  operation: 'delete',
+  requestId: '01JFTB3K5D',
+  baseCid: 'bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4',
+  createdAt: '2026-12-23T10:06:00Z',
+};
+if (!isHistoryRecord(change)) throw new Error('not a history record');
+if (isHistoryRecord({ ...change, record: { title: 'x' } })) throw new Error('content in history');
+```
+
+The rules are in [`docs/layer-records.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/layer-records.md).
+
 ## Lexicons and test vectors
 
 The package holds the Lexicon JSON of our types, in the path of each type name, and test vectors that any implementation can run. Import either by package path, where `<namespace folders>` is the namespace with `/` for `.`:
@@ -206,6 +249,9 @@ The package holds the Lexicon JSON of our types, in the path of each type name, 
 @driftwell/lexicons/vectors/cid/cases.json
 @driftwell/lexicons/vectors/entity-uri/cases.json
 @driftwell/lexicons/vectors/entity-uri/item-uri.json
+@driftwell/lexicons/vectors/layer-records/declaration.json
+@driftwell/lexicons/vectors/layer-records/grant.json
+@driftwell/lexicons/vectors/layer-records/records.json
 @driftwell/lexicons/vectors/registry-editors/cases.json
 @driftwell/lexicons/vectors/vouch/cases.json
 ```

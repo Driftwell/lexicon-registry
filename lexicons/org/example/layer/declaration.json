@@ -1,0 +1,63 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.declaration",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "literal:self",
+      "description": "Names the layer server of an account and every layer key the account has had. It is public, and the owner's repository signature proves it. Without 'service', the account has no layer now: callers send no calls or notices and use no server that they remember, but still check old copies with the keys. Read it with the rule function readDeclaration of the types package: a 'service' that is present but not valid is an error, not 'no layer'.",
+      "record": {
+        "type": "object",
+        "required": ["keys", "createdAt"],
+        "properties": {
+          "service": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The DID of the layer server, '#' and a service ID, such as 'did:web:layer.example#entity_layer'. A server that lets the owner leave removes it, only if it still names that server, and with swapRecord."
+          },
+          "keys": {
+            "type": "array",
+            "minLength": 1,
+            "maxLength": 1000,
+            "items": {
+              "type": "ref",
+              "ref": "#key"
+            },
+            "description": "The layer keys, old ones included. Never remove a key."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the declaration was last written. Writing a new value makes a late write with swapRecord by another server fail."
+          }
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "description": "One layer key and the period in which it is valid.",
+      "required": ["key", "validFrom"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "format": "did",
+          "description": "A did:key."
+        },
+        "validFrom": {
+          "type": "string",
+          "format": "datetime",
+          "description": "The first time at which the key is valid."
+        },
+        "validUntil": {
+          "type": "string",
+          "format": "datetime",
+          "description": "The time from which the key is no longer valid. Missing while the key is current."
+        }
+      }
+    }
+  }
+}

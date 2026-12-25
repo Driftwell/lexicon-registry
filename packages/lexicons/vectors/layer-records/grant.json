@@ -1,0 +1,532 @@
+{
+  "cases": [
+    {
+      "name": "the grant of the spec",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "copy": "cached",
+        "fields": [
+          "/status"
+        ]
+      }
+    },
+    {
+      "name": "missing operations, copy and fields",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "copy": "cached"
+      }
+    },
+    {
+      "name": "every future task",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "access": "write",
+        "operations": [
+          "create"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z",
+        "collections": [
+          "org.example.task"
+        ]
+      },
+      "check": "valid",
+      "terms": {
+        "access": "write",
+        "operations": [
+          "create"
+        ],
+        "copy": "cached"
+      }
+    },
+    {
+      "name": "a public record",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "at://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "copy": "cached"
+      }
+    },
+    {
+      "name": "both items and collections",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z",
+        "collections": [
+          "org.example.task"
+        ]
+      },
+      "check": "target",
+      "terms": {
+        "access": "none",
+        "operations": [],
+        "copy": "live",
+        "fields": []
+      }
+    },
+    {
+      "name": "neither items nor collections",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "target",
+      "terms": {
+        "access": "none",
+        "operations": [],
+        "copy": "live",
+        "fields": []
+      }
+    },
+    {
+      "name": "create without collections",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "operations": [
+          "create"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "create-without-collections",
+      "terms": {
+        "access": "none",
+        "operations": [],
+        "copy": "live",
+        "fields": []
+      }
+    },
+    {
+      "name": "a grant on the grant type",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z",
+        "collections": [
+          "org.example.layer.grant"
+        ]
+      },
+      "check": "layer-type",
+      "terms": {
+        "access": "none",
+        "operations": [],
+        "copy": "live",
+        "fields": []
+      }
+    },
+    {
+      "name": "an item that is a grant",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.layer.grant/3lab2c"
+        ],
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "layer-type",
+      "terms": {
+        "access": "none",
+        "operations": [],
+        "copy": "live",
+        "fields": []
+      }
+    },
+    {
+      "name": "an item of another owner",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c",
+          "entity://did:plc:ben/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "other-owner",
+      "terms": {
+        "access": "none",
+        "operations": [],
+        "copy": "live",
+        "fields": []
+      }
+    },
+    {
+      "name": "an item that is no address",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity:x"
+        ],
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "malformed",
+      "terms": {
+        "access": "none",
+        "operations": [],
+        "copy": "live",
+        "fields": []
+      }
+    },
+    {
+      "name": "unknown access",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "admin",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "none",
+        "operations": [],
+        "copy": "live",
+        "fields": []
+      }
+    },
+    {
+      "name": "read has no operations",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "read",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "read",
+        "operations": [],
+        "copy": "cached",
+        "fields": [
+          "/status"
+        ]
+      }
+    },
+    {
+      "name": "suggest is narrowed too",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "suggest",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "suggest",
+        "operations": [
+          "update"
+        ],
+        "copy": "cached"
+      }
+    },
+    {
+      "name": "only unknown operations",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "operations": [
+          "purge"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "write",
+        "operations": [],
+        "copy": "cached",
+        "fields": [
+          "/status"
+        ]
+      }
+    },
+    {
+      "name": "unknown copy mode",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "forever",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "copy": "live",
+        "fields": [
+          "/status"
+        ]
+      }
+    },
+    {
+      "name": "an empty list of fields",
+      "owner": "did:plc:ana",
+      "now": "2027-01-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "fields": [],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "copy": "cached",
+        "fields": []
+      }
+    },
+    {
+      "name": "a millisecond before it expires",
+      "owner": "did:plc:ana",
+      "now": "2027-02-28T23:59:59.999Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z",
+        "expiresAt": "2027-03-01T00:00:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "copy": "cached",
+        "fields": [
+          "/status"
+        ]
+      }
+    },
+    {
+      "name": "expired",
+      "owner": "did:plc:ana",
+      "now": "2027-03-01T00:00:00Z",
+      "grant": {
+        "$type": "org.example.layer.grant",
+        "audience": "did:plc:ben",
+        "items": [
+          "entity://did:plc:ana/org.example.task/3lab2c"
+        ],
+        "access": "write",
+        "operations": [
+          "update"
+        ],
+        "fields": [
+          "/status"
+        ],
+        "copy": "cached",
+        "createdAt": "2026-12-23T10:05:00Z",
+        "expiresAt": "2027-03-01T00:00:00Z"
+      },
+      "check": "valid",
+      "terms": {
+        "access": "none",
+        "operations": [],
+        "copy": "live",
+        "fields": []
+      }
+    }
+  ]
+}

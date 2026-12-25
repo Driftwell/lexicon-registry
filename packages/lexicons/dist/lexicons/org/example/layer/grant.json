@@ -1,0 +1,84 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.grant",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Private item of a layer that gives one person or service access to items. Exactly one of 'items' and 'collections' is set, and 'create' needs 'collections'. No grant may name a type of the layer itself. The schema cannot say this: use the rule functions checkGrant and grantTerms of the types package. An unknown value never widens access. Whether an imported grant waits for the owner's confirmation is kept by the layer beside the record, not in it.",
+      "record": {
+        "type": "object",
+        "required": ["audience", "access", "createdAt"],
+        "properties": {
+          "audience": {
+            "type": "string",
+            "format": "did",
+            "description": "The one account or service that gets the access."
+          },
+          "items": {
+            "type": "array",
+            "minLength": 1,
+            "maxLength": 1000,
+            "items": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 3072,
+              "description": "'entity://' address of a private item, or 'at://' address of a public record."
+            },
+            "description": "The items covered. Set this or 'collections'."
+          },
+          "collections": {
+            "type": "array",
+            "minLength": 1,
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "nsid"
+            },
+            "description": "Types of which every current and future private item is covered. Set this or 'items'."
+          },
+          "access": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["read", "suggest", "write"],
+            "description": "Each level includes the ones before it. With suggest, changes wait for the owner. An unknown value gives no access."
+          },
+          "operations": {
+            "type": "array",
+            "maxLength": 16,
+            "items": {
+              "type": "string",
+              "maxLength": 64,
+              "knownValues": ["create", "update", "delete", "share"]
+            },
+            "description": "What a suggest or write grant allows. If missing, only 'update'. Unknown values are ignored."
+          },
+          "fields": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "maxLength": 1024
+            },
+            "description": "JSON Pointers of the fields that can change. If missing, all can. It does not limit reading. '/a' covers '/a/b', and a move or copy in a patch counts for both paths."
+          },
+          "copy": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["live", "cached", "delivered"],
+            "description": "What the reader may keep. If missing, 'cached'; an unknown value counts as 'live'."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          },
+          "expiresAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "From this time on the grant gives no access."
+          }
+        }
+      }
+    }
+  }
+}

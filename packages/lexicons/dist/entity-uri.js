@@ -12,7 +12,8 @@ const DID_PLC = /^did:plc:[a-z2-7]+$/;
 const LABEL = '[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?';
 const LAST_LABEL = '[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?';
 const DID_WEB = new RegExp(`^did:web:((?:${LABEL}\\.)*${LAST_LABEL})(?:%3A([1-9][0-9]{0,4}))?$`);
-function isOwner(did) {
+/** Whether a DID is one of an owner, in normal form. The package does not export it. */
+export function isOwner(did) {
     // The AT Protocol syntax first, which also limits the length.
     if (!isValidDid(did))
         return false;

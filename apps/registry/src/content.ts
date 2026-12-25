@@ -19,6 +19,21 @@ const RULES: Record<string, { document: DocumentName; sections?: string[] }> = {
   'layer.editor': { document: 'public-records', sections: ['Editor listing'] },
   'content.images': { document: 'images' },
   'layer.defs': { document: 'entity-uri' },
+  'layer.declaration': { document: 'layer-records', sections: ['Layer declaration'] },
+  'layer.grant': { document: 'layer-records', sections: ['Grant', 'Protected types'] },
+  'layer.change': {
+    document: 'layer-records',
+    sections: ['History', 'Records that hold no content'],
+  },
+  'layer.suggestion': {
+    document: 'layer-records',
+    sections: ['Suggestion', 'Records that hold no content'],
+  },
+  'layer.publication': {
+    document: 'layer-records',
+    sections: ['Draft link', 'Records that hold no content'],
+  },
+  task: { document: 'layer-records', sections: ['Task'] },
   'content.addressProof': { document: 'address-proof' },
   'registry.defs': {
     document: 'registry-queries',

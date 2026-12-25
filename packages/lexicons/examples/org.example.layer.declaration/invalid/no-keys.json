@@ -1,0 +1,6 @@
+{
+  "$type": "org.example.layer.declaration",
+  "service": "did:web:layer.example#entity_layer",
+  "keys": [],
+  "createdAt": "2026-12-23T10:00:00Z"
+}

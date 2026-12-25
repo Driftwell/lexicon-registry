@@ -88,6 +88,17 @@ describe('pages of our Lexicons', () => {
     expect(document.text).toContain('Count each voucher once');
   });
 
+  it('shows a grant with the rules of layer records', async () => {
+    const { status, text } = await get(`/lexicons/${ourType('layer.grant')}`);
+    expect(status).toBe(200);
+    for (const part of ['What a grant allows', 'Waiting for confirmation', 'Protected types']) {
+      expect(text).toContain(part);
+    }
+    const document = await get('/docs/layer-records');
+    expect(document.status).toBe(200);
+    expect(document.text).toContain('Records that hold no content');
+  });
+
   it('answers 404 for an unknown type', async () => {
     expect((await get('/lexicons/com.other.thing')).status).toBe(404);
   });

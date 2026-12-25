@@ -10,6 +10,7 @@ export const DOCUMENTS = [
   'entity-uri',
   'registry-queries',
   'vouches',
+  'layer-records',
   'conventions',
   'reuse',
 ] as const;

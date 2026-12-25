@@ -1,0 +1,12 @@
+{
+  "$type": "org.example.layer.declaration",
+  "keys": [
+    {
+      "key": "did:key:zDnaeRQo1TwyKSVwQHU2DvUo2dyoRAcgmiQRMHyZM24jPFwu7",
+      "validFrom": "2026-12-23T10:00:00Z",
+      "validUntil": "2027-03-01T00:00:00Z"
+    }
+  ],
+  "createdAt": "2026-12-23T10:00:00Z",
+  "updatedAt": "2027-03-01T00:00:00Z"
+}
