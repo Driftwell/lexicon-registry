@@ -2,7 +2,12 @@
 // layer keeps of them. After an item is gone, nothing may hold its content.
 import { P256Keypair } from '@atproto/crypto';
 import { describe, expect, it } from 'vitest';
-import { checkChangeRequest, type ChangeRequest } from '../src/change-requests.js';
+import {
+  checkChangeRequest,
+  compareRequests,
+  type ChangeRequest,
+  type RequestFacts,
+} from '../src/change-requests.js';
 import {
   changeSummary,
   changeSummaryFromHistory,
@@ -59,10 +64,35 @@ function layer() {
     } as change.Main);
   }
 
-  /** Holds a request for the owner. The function that it returns accepts it. */
-  function suggest(request: ChangeRequest) {
-    const { requestId, operation, collection, baseCid, resultCid, patch, record, message, sig } =
-      request;
+  /**
+   * The CID that a request would give. An update can only be computed while the
+   * version that it is based on is current.
+   */
+  async function resultOf(request: ChangeRequest) {
+    const { operation, baseCid, resultCid, record, patch } = request;
+    if (resultCid !== undefined) return resultCid;
+    if (operation === 'create') return recordCid(record);
+    const before = items.get(request.item ?? item);
+    if (operation !== 'update' || before === undefined) return undefined;
+    if ((await recordCid(before)) !== baseCid) return undefined;
+    return recordCid(applyPatch(before, readPatch(patch ?? '')));
+  }
+
+  /** Compares a request with the suggestion that has its `requestId`. */
+  async function repeat(request: ChangeRequest) {
+    const stored = suggestions.find((entry) => entry['requestId'] === request.requestId);
+    const resultCid = await resultOf(request);
+    return compareRequests(stored as unknown as RequestFacts, {
+      ...request,
+      ...(resultCid !== undefined && { resultCid }),
+    });
+  }
+
+  /** Holds a request for the owner, who then accepts or refuses it. */
+  async function suggest(request: ChangeRequest) {
+    const { requestId, operation, collection, baseCid, patch, record, message, sig } = request;
+    // Kept also when the request had none: it is what remains to compare with.
+    const resultCid = await resultOf(request);
     const kept = {
       $type: SUGGESTION,
       requester: author,
@@ -82,15 +112,17 @@ function layer() {
       status: { $type: `${SUGGESTION}#pending`, ...content },
     };
     suggestions.push(suggestion);
-    return async () => {
-      expect(isSuggestion(suggestion)).toBe(true);
-      await save(request);
-      if (operation === 'create') suggestion['item'] = item;
-      suggestion['status'] = {
-        $type: `${SUGGESTION}#outcome`,
-        state: 'accepted',
-        decidedAt: at,
-      };
+    function decide(state: 'accepted' | 'rejected' | 'stale') {
+      suggestion['status'] = { $type: `${SUGGESTION}#outcome`, state, decidedAt: at };
+    }
+    return {
+      async accept() {
+        expect(isSuggestion(suggestion)).toBe(true);
+        await save(request);
+        if (operation === 'create') suggestion['item'] = item;
+        decide('accepted');
+      },
+      decide,
     };
   }
 
@@ -103,7 +135,7 @@ function layer() {
     });
   }
 
-  return { items, history, suggestions, publications, save, suggest, publish };
+  return { items, history, suggestions, publications, save, suggest, repeat, publish };
 }
 
 describe.each(['directly', 'through a suggestion'])('a change %s', (way) => {
@@ -118,7 +150,7 @@ describe.each(['directly', 'through a suggestion'])('a change %s', (way) => {
       const request = { ...unsigned, sig } as ChangeRequest;
       expect(checkChangeRequest(request)).toBe('valid');
       if (way === 'directly') return model.save(request);
-      const accept = model.suggest(request);
+      const { accept } = await model.suggest(request);
       // While it waits, the owner sees all of it.
       if (request.operation !== 'delete') {
         expect(JSON.stringify(model.suggestions.at(-1))).toContain(TEXT);
@@ -159,5 +191,53 @@ describe.each(['directly', 'through a suggestion'])('a change %s', (way) => {
         ),
       ).toBe(true);
     }
+  });
+});
+
+describe.each(['rejected', 'stale'] as const)('a %s request sent without resultCid', (state) => {
+  const record = { $type: TASK, title: 'Buy bread', createdAt: at };
+  const uri = item as `entity:${string}`;
+  const titled = (value: string) => writePatch([{ op: 'replace', path: '/title', value }]);
+
+  it('of a create is compared by the CID that the layer kept', async () => {
+    const model = layer();
+    const request: ChangeRequest = {
+      requestId: 'r1',
+      operation: 'create',
+      collection: TASK,
+      record,
+    };
+    (await model.suggest(request)).decide(state);
+    expect(model.suggestions.every(isSuggestion)).toBe(true);
+    expect(await model.repeat(request)).toBe('same');
+    expect(await model.repeat({ ...request, record: { ...record, title: 'Buy milk' } })).toBe(
+      'different',
+    );
+  });
+
+  it('of an update is compared by the CID that the layer kept', async () => {
+    const model = layer();
+    model.items.set(item, record);
+    const request: ChangeRequest = {
+      requestId: 'r1',
+      operation: 'update',
+      item: uri,
+      baseCid: await recordCid(record),
+      patch: titled('Buy milk'),
+    };
+    const held = await model.suggest(request);
+    // It is stale because the item changed before the owner decided.
+    if (state === 'stale') model.items.set(item, { ...record, title: 'Buy rice' });
+    held.decide(state);
+    expect(model.suggestions.every(isSuggestion)).toBe(true);
+    expect(await model.repeat(request)).toBe('same');
+
+    const otherPatch = titled('Buy eggs');
+    const resultCid = await recordCid(applyPatch(record, readPatch(otherPatch)));
+    expect(await model.repeat({ ...request, patch: otherPatch, resultCid })).toBe('different');
+    // Without resultCid, another patch shows only while the base is current.
+    expect(await model.repeat({ ...request, patch: otherPatch })).toBe(
+      state === 'rejected' ? 'different' : 'same',
+    );
   });
 });

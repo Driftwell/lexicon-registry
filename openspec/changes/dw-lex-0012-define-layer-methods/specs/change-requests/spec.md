@@ -90,9 +90,20 @@ A `StaleBase` answer SHALL have status 400 with `error`, `message` and `currentC
 - **WHEN** a request was refused with `StaleBase` and is sent again with the right `baseCid`
 - **THEN** it is handled as new
 
+#### Scenario: Repeat of an accepted share
+- **WHEN** an accepted `share` is sent again
+- **THEN** the answer is `accepted` with the item address, and may leave out `cid`
+
 #### Scenario: Update that cannot be recomputed
-- **WHEN** an accepted `update` is repeated with the same item and `baseCid`, without `resultCid`
+- **WHEN** an `update` whose base version is gone is repeated with the same item and `baseCid`, without `resultCid`
 - **THEN** the first answer is returned
+
+### Requirement: A held request keeps its resulting CID
+A layer MUST keep the computed `resultCid` in the suggestion of a held `create` or `update`, also when the request had none, and after the outcome.
+
+#### Scenario: Rejected or stale request sent without resultCid
+- **WHEN** a held `create` or `update` that had no `resultCid` was rejected or is stale, and is sent again unchanged
+- **THEN** it counts as the same content and gets the first answer
 
 ### Requirement: getRequest gives status without content
 `getRequest` SHALL take `owner` and `requestId` and return `status` (`accepted`, `pending`, `rejected`, `stale`) and, where known, the item address, CID and a reason token. It MUST NOT return the content of the request. Errors: `ItemNotFound` for no such request of this caller, `AccountUnavailable`.

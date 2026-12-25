@@ -148,7 +148,7 @@ A request that waits for the owner: a change with `suggest` access, or a `share`
 | `item` | not for a new `create` | Address of the item |
 | `collection` | `create` | Type of the new item |
 | `baseCid` | `update`, `delete` | CID that the request is based on |
-| `resultCid` | no | CID of the version that the request gave or would give. Not for `delete` or `share` |
+| `resultCid` | no | CID of the version that the request gave or would give. Not for `delete` or `share`. A layer MUST set it for a `create` and an `update` |
 
 While **pending**, `status` holds the full request, because the owner must see it: `patch` (the JSON Patch as text, `update`), `record` (`create`), the proposed `grant` (`share`), and `message` and `sig` if the request has them.
 
@@ -160,7 +160,7 @@ When the request is accepted, rejected or out of date, or its item is deleted, `
 | `decidedAt` | yes | When it was decided |
 | `grant` | `share` | The proposed grant, also after a refusal, so that a reused `requestId` can be detected |
 
-The other fields stay, so a repeated request gets its original result, also after a move. An accepted `create` has `item` and `resultCid`, and an accepted `update` has `resultCid`. The outcome has no free-text reason, which could quote content. An outcome with a patch, record or message is invalid, and so is a form of `status` that is not one of these two.
+The other fields stay, so a repeated request gets its original result, also after a move. For this, a layer MUST keep the `resultCid` that it computes in the suggestion of a held `create` or `update`, also when the request had none, and after the outcome ([repeats](layer-methods.md#request-ids-and-repeats)). An accepted `create` has `item` and `resultCid`, and an accepted `update` has `resultCid`. The outcome has no free-text reason, which could quote content. An outcome with a patch, record or message is invalid, and so is a form of `status` that is not one of these two.
 
 Check a record with `isSuggestion`.
 

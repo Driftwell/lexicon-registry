@@ -35,7 +35,7 @@ Shape (`InvalidRequest`), authentication, `AccountUnavailable`, repeat of `reque
 
 ### Repeats
 
-`compareRequests(stored, repeated)` works on the facts that history or a suggestion keeps: operation, item or collection, `baseCid`, `resultCid`; for `share` item, audience, copy (missing = `cached`), expiry (as text). `message` and `sig` do not count. A held request has a suggestion, so its first answer was `pending`; others were `accepted`: a repeat can rebuild the first answer, also after a move. For `create` the layer recomputes the CID from `record`. For `update` it compares `resultCid` when the repeat carries one, or computes it while the base is still current or the suggestion still holds the patch. `resultCid` is therefore allowed without `sig` (callers SHOULD send it), and required with it.
+`compareRequests(stored, repeated)` works on the facts that history or a suggestion keeps: operation, item or collection, `baseCid`, `resultCid`; for `share` item, audience, copy (missing = `cached`), expiry (as text). `message` and `sig` do not count. A layer MUST keep the computed `resultCid` in the suggestion of a held `create` or `update`, also when the request had none, and after the outcome. A held request has a suggestion, so its first answer was `pending`; others were `accepted`: a repeat gets the first answer from what is kept, also after a move. The exception is the `cid` of an accepted `share`: history keeps none, so the repeat may leave it out (no new stored field). For `create` the layer recomputes the CID from `record`. For `update` it compares `resultCid` when the repeat carries one, or computes it from the repeated patch while the base is still current. `resultCid` is therefore allowed without `sig` (callers SHOULD send it), and required with it.
 
 ### Patch
 
@@ -55,7 +55,7 @@ The in-memory model and mock server live in `test/`, not in the package. Vectors
 
 ## Risks / Trade-offs
 
-- An unsigned `update` without `resultCid`, repeated after it was saved, cannot be compared: a different patch with the same ID and `baseCid` gets the first answer and is not applied. → Document it, have callers send `resultCid`. Keeping a digest of the patch was rejected: it is not a field history may hold.
+- An unsigned `update` without `resultCid`, repeated after its base version is gone (it was saved, or the item changed or was deleted), cannot be compared: a different patch with the same ID and `baseCid` gets the first answer and is not applied. → Document it, have callers send `resultCid`. Keeping a digest of the patch was rejected: it is not a field history may hold.
 - A signer must apply the patch exactly as the layer does. → The package offers both, and vectors fix the result.
 - A `getRequest` reason may be lost after a move. → It is optional.
 

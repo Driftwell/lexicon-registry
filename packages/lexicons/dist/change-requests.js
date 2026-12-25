@@ -73,11 +73,13 @@ const collectionOf = (facts) => facts.collection ?? facts.item?.split('/')[3];
  * content as the first one. If it has, give the first answer again; if not,
  * answer `RequestIdReused`. `message` and `sig` do not count.
  *
- * For a `create`, set `resultCid` of the repeated request to
+ * A layer MUST keep the `resultCid` that it computes in the suggestion of a
+ * held `create` or `update`, also when the request had none, and after the
+ * outcome. For a `create`, set `resultCid` of the repeated request to
  * `recordCid(record)` first: without it, the two count as different. For an
- * `update`, the CIDs count when both sides have one. Add it where you can: to
- * the repeated request while its `baseCid` is current, and to a pending
- * suggestion from its patch.
+ * `update`, the CIDs count when both sides have one, so set it on the repeated
+ * request while its `baseCid` is current. After that version is gone, a repeat
+ * without `resultCid` counts as `same` whatever its patch is.
  */
 export function compareRequests(stored, repeated) {
     const { operation } = stored;

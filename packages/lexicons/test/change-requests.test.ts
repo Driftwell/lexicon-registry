@@ -6,8 +6,10 @@ import {
   readCurrentCid,
   type RequestFacts,
 } from '../src/change-requests.js';
+import { isHistoryRecord } from '../src/layer-records.js';
 import { $type as CHANGE } from '../src/generated/org/example/layer/change.defs.js';
 import { $type as GRANT } from '../src/generated/org/example/layer/grant.defs.js';
+import * as requestChange from '../src/generated/org/example/layer/requestChange.defs.js';
 import { $type as SUGGESTION } from '../src/generated/org/example/layer/suggestion.defs.js';
 import { $type as TASK } from '../src/generated/org/example/task.defs.js';
 
@@ -143,6 +145,26 @@ describe('repeats of a request', () => {
       different(stored, requests.create);
       different(stored, { ...requests.create, collection: 'net.sample.note', resultCid: cid });
     }
+  });
+
+  it('compares a share with its history record, which keeps no CID', () => {
+    const history = {
+      $type: CHANGE,
+      item,
+      author: 'did:plc:ben',
+      operation: 'share',
+      requestId,
+      createdAt: '2026-12-23T10:00:00Z',
+      grantUri: `entity://did:plc:ana/${GRANT}/3lab2e`,
+      grant,
+    };
+    expect(isHistoryRecord(history)).toBe(true);
+    expect(isHistoryRecord({ ...history, resultCid: cid })).toBe(false);
+    same(history, requests.share);
+    // So the answer to a repeat has no `cid`.
+    expect(requestChange.$output.schema.safeParse({ status: 'accepted', uri: item }).success).toBe(
+      true,
+    );
   });
 
   it('compares a share by item, audience, copy and expiry', () => {

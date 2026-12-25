@@ -75,7 +75,7 @@ The answer has `status`, `accepted` or `pending`, and where they apply `uri` and
 | `create` pending | none yet | none |
 | `update` accepted | the item | the new version |
 | `delete` accepted | the item | none |
-| `share` accepted | the item | the current version of the item |
+| `share` accepted | the item | the current version of the item; a [repeat](#request-ids-and-repeats) may leave it out |
 | `update`, `delete`, `share` pending | the item | none |
 
 A `create` whose record has another `$type` than `collection` gives `InvalidRecord`.
@@ -169,11 +169,15 @@ The content of a request is compared after the patch and record are gone, so it 
 
 `message` and `sig` do not count. `compareRequests` does this with a history record or a suggestion.
 
-The first answer can be rebuilt from what is kept, also after a move. A request that was held has a suggestion, so its answer is `pending` even after the owner decided: `getRequest` gives the current state. Every other one was `accepted`.
+**A layer MUST keep the `resultCid` that it computes in the suggestion of a held `create` or `update`**, also when the request had none, and keep it there after the outcome. The record and the patch are removed then, and the CID is what remains to compare with.
 
-For an `update`, the layer compares `resultCid` when the repeat carries one. Without it, the layer computes it while `baseCid` is still current, or from the patch of a suggestion that still waits.
+The first answer is given from what is kept, also after a move. A request that was held has a suggestion, so its answer is `pending` even after the owner decided: `getRequest` gives the current state. Every other one was `accepted`.
 
-**The limit of this:** after an `update` without `resultCid` was saved, the old version is gone. A *different* patch with the same `requestId`, `item` and `baseCid`, again without `resultCid`, cannot be told from a repeat: it gets the first answer and **is not applied**. So callers SHOULD send `resultCid` with every `update`, and SHOULD never use a `requestId` for a second change.
+A repeat of an accepted `share` answers `accepted` with the item address and **may leave out `cid`**: history keeps no CID for a `share`, and the item may have changed since.
+
+For an `update`, the repeat needs a `resultCid` to compare. It is the one it carries, or else the layer computes it from its patch while `baseCid` is still current.
+
+**The limit of this:** when the version of `baseCid` is gone, because the `update` was saved or the item changed or was deleted for another reason, a *different* patch with the same `requestId`, `item` and `baseCid`, without `resultCid`, cannot be told from a repeat: it gets the first answer and **is not applied**. So callers SHOULD send `resultCid` with every `update`, and SHOULD never use a `requestId` for a second change.
 
 ## Check a request: `layer.getRequest`
 
