@@ -15,10 +15,14 @@
     "format:check": "prettier --check .",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "release": "node scripts/release.mjs"
+    "release": "node scripts/release.mjs",
+    "publish-lexicons": "node scripts/publish-lexicons.mjs",
+    "check-published": "node scripts/check-published.mjs",
+    "check-records": "node scripts/check-records.mjs"
   },
   "devDependencies": {
     "@atproto/crypto": "0.5.9",
+    "@atproto/dev-env": "0.7.28",
     "@atproto/lex": "0.8.5",
     "@atproto/lex-cbor": "0.1.13",
     "@atproto/syntax": "0.8.0",

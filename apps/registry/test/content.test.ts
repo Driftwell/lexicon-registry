@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadContent, rulesMapped } from '../src/content.ts';
 import { searchOurs } from '../src/search.ts';
-import { contentWithPublishedType, namespace, ourType, root } from './helpers.ts';
+import { contentWithPublishedType, namespace, ourType, root, unpublishedRoot } from './helpers.ts';
 
 const repository = 'https://example.invalid/repository';
 const content = loadContent(root, repository);
@@ -26,7 +26,7 @@ describe('the content of the repository', () => {
   });
 
   it('gives a type its state, examples and history', () => {
-    const type = content.types.get(ourType('license.statement'));
+    const type = loadContent(unpublishedRoot, repository).types.get(ourType('license.statement'));
     expect(type?.state).toBe('ready');
     expect(type?.published).toBeUndefined();
     expect(type?.examples.map((example) => example.valid)).toContain(false);

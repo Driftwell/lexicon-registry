@@ -15,18 +15,48 @@ export const namespace: string = JSON.parse(
 
 export const ourType = (short: string): string => `${namespace}.${short}`;
 
+/** A copy of the content files, removed after the tests of the file. */
+function copyContent(): string {
+  const folder = mkdtempSync(join(tmpdir(), 'registry-content-'));
+  afterAll(() => rmSync(folder, { recursive: true, force: true }));
+  for (const path of ['namespace.json', 'lexicons', 'docs', 'packages/lexicons/examples']) {
+    cpSync(join(root, path), join(folder, path), { recursive: true });
+  }
+  cpSync(join(root, 'CHANGELOG.md'), join(folder, 'CHANGELOG.md'));
+  return folder;
+}
+
+/**
+ * The content of the repository as before any publication, so that the tests
+ * hold after one too.
+ */
+export const unpublishedRoot = copyContent();
+const statusPath = join(unpublishedRoot, 'lexicons/status.json');
+const entries: [string, { group: string; state: string }][] = Object.entries(
+  JSON.parse(readFileSync(statusPath, 'utf8')),
+);
+writeFileSync(
+  statusPath,
+  JSON.stringify(
+    Object.fromEntries(
+      entries.map(([type, { group, state }]) => [
+        type,
+        { group, state: state === 'published' ? 'ready' : state },
+      ]),
+    ),
+  ),
+);
+
 export const app = (env: Record<string, string> = {}) =>
-  createApp(loadSettings({ RATE_LIMIT_PER_MINUTE: '100000', ...env }));
+  createApp(
+    loadSettings({ RATE_LIMIT_PER_MINUTE: '100000', CONTENT_ROOT: unpublishedRoot, ...env }),
+  );
 
 export const HOSTILE = '<script>alert("x")</script><img src=x onerror=alert(1)>';
 
 /** A copy of the content files with one more type, published, with HTML in its text. */
 export function contentWithPublishedType() {
-  const folder = mkdtempSync(join(tmpdir(), 'registry-content-'));
-  afterAll(() => rmSync(folder, { recursive: true, force: true }));
-  for (const path of ['namespace.json', 'lexicons', 'docs', 'CHANGELOG.md']) {
-    cpSync(join(root, path), join(folder, path), { recursive: true });
-  }
+  const folder = copyContent();
   const nsid = ourType('sample.published');
   const write = (path: string, value: unknown) => {
     mkdirSync(dirname(join(folder, path)), { recursive: true });

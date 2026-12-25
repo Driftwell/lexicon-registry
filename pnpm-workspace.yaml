@@ -1,3 +1,11 @@
 packages:
   - packages/*
   - apps/*
+# Only these packages may run their install scripts.
+onlyBuiltDependencies:
+  # The database of the local PDS in the network tests.
+  - better-sqlite3
+ignoredBuiltDependencies:
+  - core-js
+  - protobufjs
+  - sharp

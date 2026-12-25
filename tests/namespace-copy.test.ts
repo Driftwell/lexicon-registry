@@ -1,6 +1,7 @@
-// Changes the namespace of a copy of this repository, then runs the checks in it.
+// Changes the namespace of a copy of this repository, then runs the checks in
+// it, and again as after a publication.
 import { execFileSync } from 'node:child_process';
-import { cpSync, lstatSync, mkdirSync, readFileSync, symlinkSync } from 'node:fs';
+import { cpSync, lstatSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { readNamespace } from '../scripts/lib/namespace.mjs';
@@ -18,10 +19,28 @@ const files = (cwd: string) =>
     .split('\0')
     .filter(Boolean);
 
+type Status = Record<string, { group: string; state: string; uri?: string; cid?: string }>;
+
+/** Changes every entry of a status file of the copy. */
+function editStatus(path: string, edit: (type: string, entry: Status[string]) => Status[string]) {
+  const status = JSON.parse(readFileSync(path, 'utf8')) as Status;
+  const entries = Object.entries(status).map(([type, entry]) => [type, edit(type, entry)]);
+  writeFileSync(path, `${JSON.stringify(Object.fromEntries(entries), null, 2)}\n`);
+}
+
+function runChecks(options: { cwd: string; env: NodeJS.ProcessEnv; stdio: 'pipe' }, when: string) {
+  try {
+    execFileSync('bash', ['scripts/checks.sh'], { ...options, maxBuffer: 64 * 1024 * 1024 });
+  } catch (error) {
+    const { stdout, stderr } = error as { stdout: Buffer; stderr: Buffer };
+    throw new Error(`checks.sh failed in the copy ${when}:\n${stdout}${stderr}`, { cause: error });
+  }
+}
+
 describe.skipIf(process.env[SKIP])('a second namespace on a copy of the repository', () => {
   const sample = sampleFolder();
 
-  it('leaves no old name behind, and the checks pass', { timeout: 600_000 }, () => {
+  it('leaves no old name behind, and the checks pass', { timeout: 1_200_000 }, () => {
     const copy = sample.path;
     const previous = readNamespace(root);
     const next = previous === 'net.second.space' ? 'net.third.space' : 'net.second.space';
@@ -60,7 +79,14 @@ describe.skipIf(process.env[SKIP])('a second namespace on a copy of the reposito
         },
       },
     });
-    const statusFile = JSON.parse(readFileSync(join(root, 'lexicons/status.json'), 'utf8'));
+    // A published name cannot change, so the copy starts as before any publication.
+    for (const folder of ['lexicons', 'lexicons-released']) {
+      editStatus(join(copy, folder, 'status.json'), (_, { group, state }) => ({
+        group,
+        state: state === 'published' ? 'ready' : state,
+      }));
+    }
+    const statusFile = JSON.parse(readFileSync(join(copy, 'lexicons/status.json'), 'utf8'));
     sample.write('lexicons/status.json', {
       ...statusFile,
       [type]: { group: 'stage-1', state: 'draft' },
@@ -98,11 +124,18 @@ export function generate() {
       });
     expect(leftovers).toEqual([]);
 
-    try {
-      execFileSync('bash', ['scripts/checks.sh'], options);
-    } catch (error) {
-      const { stdout, stderr } = error as { stdout: Buffer; stderr: Buffer };
-      throw new Error(`checks.sh failed in the copy:\n${stdout}${stderr}`, { cause: error });
-    }
+    runChecks(options, 'after the namespace change');
+
+    editStatus(join(copy, 'lexicons/status.json'), (name, entry) =>
+      entry.state === 'draft'
+        ? entry
+        : {
+            ...entry,
+            state: 'published',
+            uri: `at://did:plc:sample/com.atproto.lexicon.schema/${name}`,
+            cid: 'bafyreiac547jcgdr2w5la2wzs3ex2raczsbiaasde3mbxe2t5kwirkljvq',
+          },
+    );
+    runChecks(options, 'after a publication');
   });
 });

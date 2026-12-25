@@ -146,6 +146,8 @@ It refuses, and changes nothing, when:
 
 `assertPublishable` in `scripts/lib/publish-guard.mjs` refuses while the namespace is the placeholder, and refuses a type that is `draft`, has no status entry or is outside the namespace. Every publishing command must call it first.
 
+`scripts/publish-lexicons.mjs` publishes; it also refuses content that fails lint, differs from the last release or breaks a published record, and DNS that does not name the account. `scripts/check-published.mjs` checks the result. The steps for a person are in [`publishing.md`](publishing.md).
+
 ## The namespace
 
 The namespace is a placeholder until the project has a domain. `namespace.json` holds it, and one command changes it:

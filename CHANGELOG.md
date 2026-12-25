@@ -4,6 +4,11 @@ Changes to published paths and types.
 
 ## Unreleased
 
+### Added
+
+- The commands `pnpm run publish-lexicons`, `pnpm run check-published` and `pnpm run check-records`. Publishing sets types in `lexicons/status.json` to `published`, with `uri` and `cid`. Nothing has been published.
+- `docs/publishing.md` and `docs/check-template.md`.
+
 ## 0.5.0 - 2026-12-25
 
 ### Added
