@@ -43,7 +43,7 @@ A published type SHALL show its URI, its CID and the command `lex install <type 
 - **THEN** its page says "not published yet" and shows the package install command
 
 ### Requirement: Pages for rules and format documents
-The site SHALL render the documents in `docs/` that describe rules and formats (public records, images, address proof, registry queries, vouches, layer records, connect requests, conventions and reuse review). It SHALL NOT serve `docs/spec.md`. Links between served documents SHALL stay on the site, and links to other repository files SHALL point to the repository.
+The site SHALL render the documents in `docs/` that describe rules and formats (public records, images, address proof, registry queries, vouches, layer records, connect requests, layer methods, conventions and reuse review). It SHALL NOT serve `docs/spec.md`. Links between served documents SHALL stay on the site, and links to other repository files SHALL point to the repository.
 
 #### Scenario: Read a document
 - **WHEN** a person opens the images document
