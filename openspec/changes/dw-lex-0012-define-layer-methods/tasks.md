@@ -28,3 +28,8 @@
 - [x] 5.2 Add `layer-methods` to `DOCUMENTS` and the five types to `RULES` in `apps/registry/src/`, rows in `docs/reuse.md`, links from `docs/layer-records.md` (signature encoding, patch function) and the root README, and describe the functions in the package README (a `ts` block must run alone); verify with the registry tests and `bash scripts/test-install.sh`
 - [x] 5.3 Add the changelog entries under `## 0.7.0`, run `corepack pnpm run release 0.7.0`; verify the package version, the new exports in `dist/` and the five files in `lexicons-released/`
 - [x] 5.4 Run `corepack pnpm run format`, then verify `bash scripts/validate.sh` passes
+
+## Verification fixes
+
+- [ ] 6.1 State that a layer MUST keep the computed `resultCid` in the suggestion of a held `create` or `update`, also when the request had none and after the outcome: in `docs/layer-methods.md`, `docs/layer-records.md`, the docstring of `compareRequests`, design.md and the change-requests spec delta; add tests that a rejected and a stale `create` and `update` sent without `resultCid` compare as `same` when repeated and as `different` with other content, with a model that stores `resultCid` this way; rebuild `dist/`
+- [ ] 6.2 State that a repeat of an accepted `share` answers `accepted` with the item address and may leave out `cid`, because history keeps none: correct "The first answer can be rebuilt from what is kept" in `docs/layer-methods.md` and design.md, add the scenario to the change-requests spec delta, and add a test with a history record of a `share`
