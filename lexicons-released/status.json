@@ -15,6 +15,10 @@
     "group": "stage-4",
     "state": "ready"
   },
+  "org.example.layer.confirmMove": {
+    "group": "stage-4",
+    "state": "ready"
+  },
   "org.example.layer.declaration": {
     "group": "stage-4",
     "state": "ready"

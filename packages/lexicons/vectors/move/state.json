@@ -1,0 +1,540 @@
+{
+  "service": "did:web:old.example#entity_layer",
+  "move": {
+    "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+    "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+    "state": "open",
+    "changed": false
+  },
+  "cases": [
+    {
+      "name": "open",
+      "steps": [
+        {
+          "do": "change",
+          "expected": true
+        },
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:00:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": true,
+            "heldUntil": "2026-12-25T10:05:00.000Z",
+            "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+          }
+        },
+        {
+          "do": "change",
+          "expected": false
+        },
+        {
+          "do": "change",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "name": "cancelled before any answer",
+      "steps": [
+        {
+          "do": "cancel",
+          "now": "2026-12-25T10:00:00.000Z",
+          "expected": "cancel"
+        },
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:00:01.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "cancelled after an answer",
+      "steps": [
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:00:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": true,
+            "heldUntil": "2026-12-25T10:05:00.000Z",
+            "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+          }
+        },
+        {
+          "do": "cancel",
+          "now": "2026-12-25T10:04:59.000Z",
+          "expected": "refused"
+        },
+        {
+          "do": "cancel",
+          "now": "2026-12-25T10:05:00.000Z",
+          "expected": "write"
+        },
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:05:01.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": false
+          }
+        },
+        {
+          "do": "change",
+          "expected": false
+        },
+        {
+          "do": "cancel-written"
+        },
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:05:02.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": false
+          }
+        },
+        {
+          "do": "change",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "name": "another manifestCid",
+      "steps": [
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:00:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreidfayvfuwqa7qlnopdjiqrxzs6blmoeu4rujcjtnci5beludirz2a",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": false
+          }
+        },
+        {
+          "do": "change",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "name": "changed data",
+      "steps": [
+        {
+          "do": "edit"
+        },
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:00:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": false
+          }
+        },
+        {
+          "do": "change",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "name": "repeated call",
+      "steps": [
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:00:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": true,
+            "heldUntil": "2026-12-25T10:05:00.000Z",
+            "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+          }
+        },
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:02:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": true,
+            "heldUntil": "2026-12-25T10:07:00.000Z",
+            "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+          }
+        },
+        {
+          "do": "cancel",
+          "now": "2026-12-25T10:06:59.000Z",
+          "expected": "refused"
+        },
+        {
+          "do": "cancel",
+          "now": "2026-12-25T10:07:00.000Z",
+          "expected": "write"
+        }
+      ]
+    },
+    {
+      "name": "second newService during a hold",
+      "steps": [
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:00:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": true,
+            "heldUntil": "2026-12-25T10:05:00.000Z",
+            "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+          }
+        },
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:04:59.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:other.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": false
+          }
+        },
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:05:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:other.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": true,
+            "heldUntil": "2026-12-25T10:10:00.000Z",
+            "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "no change after the hold ran out",
+      "steps": [
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:00:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:old.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": true,
+            "heldUntil": "2026-12-25T10:05:00.000Z",
+            "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+          }
+        },
+        {
+          "do": "change",
+          "expected": false
+        },
+        {
+          "do": "change",
+          "expected": false,
+          "now": "2026-12-25T11:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "name": "declaration already changed",
+      "steps": [
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:00:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreidfayvfuwqa7qlnopdjiqrxzs6blmoeu4rujcjtnci5beludirz2a",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "service": "did:web:new.example#entity_layer",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": false
+          }
+        },
+        {
+          "do": "change",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "name": "declaration without service",
+      "steps": [
+        {
+          "do": "ask",
+          "now": "2026-12-25T10:00:00.000Z",
+          "request": {
+            "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+            "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "newService": "did:web:new.example#entity_layer"
+          },
+          "declaration": {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "record": {
+              "$type": "org.example.layer.declaration",
+              "keys": [
+                {
+                  "key": "did:key:zOld",
+                  "validFrom": "2026-01-01T00:00:00Z"
+                }
+              ],
+              "createdAt": "2026-01-01T00:00:00Z"
+            }
+          },
+          "expected": {
+            "open": false
+          }
+        },
+        {
+          "do": "change",
+          "expected": true
+        }
+      ]
+    }
+  ]
+}

@@ -91,6 +91,7 @@ Rules that a schema cannot hold are functions. They take data and return a resul
 | `patchAllowedByFields` | Does a patch change only the fields that a grant covers? |
 | `readCurrentCid` | What is the current CID in a `StaleBase` error? |
 | `changeSummary`, `changeSummaryFromHistory`, `changeSummaryBytes`, `signChange`, `verifyChange` | The signed summary of a change request, and its check from history. You pass in the signing key |
+| `checkMoveRequest`, `checkMoveToken`, `answerMove`, `findMoveSource`, `readMoveAnswer` and the other move functions | A planned move between two layer servers (see below) |
 | `findConnectPage`, `createConnectRequest`, `checkConnectRequest`, `readConnectResponse` and the other connect functions | A service's request for access, and a layer's checks of it (see below) |
 | `isProofAddress`, `readAddressProof`, `signAddressProof`, `checkAddressProof` | Address proofs. You pass in the signing key, or the list of accepted public keys |
 
@@ -329,6 +330,53 @@ if (!result.success) {
 
 The rules are in [`docs/layer-methods.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/layer-methods.md).
 
+## Planned moves
+
+`layer.confirmMove` is the procedure by which the new layer server of a planned move asks the old one. The new server uses `findMoveSource`, `readMoveAnswer` and `takeOverDeclaration`, and needs the OAuth scope `MOVE_SCOPE`. The old server uses `checkMoveToken`, `checkMoveRequest`, `answerMove`, `cancelMove`, `renewDeclaration` and `acceptsChangesDuringMove`. Only `open: true` allows a planned move. Never log the `moveId`.
+
+```ts
+import {
+  answerMove,
+  createMoveId,
+  layer,
+  readMoveAnswer,
+  recordCid,
+  type StoredMove,
+} from '@driftwell/lexicons';
+
+const service = 'did:web:old.example#entity_layer';
+const declaration = {
+  $type: layer.declaration.$type,
+  service,
+  keys: [{ key: 'did:key:zExample', validFrom: '2026-01-01T00:00:00Z' }],
+  createdAt: '2026-01-01T00:00:00Z',
+};
+const move: StoredMove = {
+  moveId: createMoveId(),
+  manifestCid: await recordCid({ items: [] }),
+  state: 'open',
+  changed: false,
+};
+
+const { answer, hold } = answerMove({
+  request: {
+    moveId: move.moveId,
+    manifestCid: await recordCid({ items: [] }),
+    newService: 'did:web:new.example#entity_layer',
+  },
+  moves: [move],
+  declaration: { record: declaration, cid: await recordCid(declaration) },
+  service,
+  now: new Date(),
+});
+// The old server stores the hold before it sends the answer.
+if (hold) move.hold = hold;
+if (!readMoveAnswer(answer).open) throw new Error('not confirmed');
+if (readMoveAnswer(undefined).open) throw new Error('no answer allows nothing');
+```
+
+The rules are in [`docs/move.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/move.md).
+
 ## Connect requests
 
 A service asks for access to private data by sending the person to their layer's `/connect` page with a signed request. The service uses `findConnectPage`, `createConnectRequest`, `connectUrl` and `readConnectResponse`; the layer uses `readConnectIssuer`, `checkConnectRequest` and `buildConnectResponse`. You pass in the DID documents and a store of used IDs.
@@ -408,6 +456,9 @@ The package holds the Lexicon JSON of our types, in the path of each type name, 
 @driftwell/lexicons/vectors/layer-records/declaration.json
 @driftwell/lexicons/vectors/layer-records/grant.json
 @driftwell/lexicons/vectors/layer-records/records.json
+@driftwell/lexicons/vectors/move/auth.json
+@driftwell/lexicons/vectors/move/requests.json
+@driftwell/lexicons/vectors/move/state.json
 @driftwell/lexicons/vectors/registry-editors/cases.json
 @driftwell/lexicons/vectors/registry-services/cases.json
 @driftwell/lexicons/vectors/vouch/cases.json

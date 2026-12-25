@@ -1,4 +1,5 @@
 export * as change from "./layer/change.js";
+export * as confirmMove from "./layer/confirmMove.js";
 export * as declaration from "./layer/declaration.js";
 export * as defs from "./layer/defs.js";
 export * as editor from "./layer/editor.js";

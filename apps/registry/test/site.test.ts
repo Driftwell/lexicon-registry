@@ -110,6 +110,17 @@ describe('pages of our Lexicons', () => {
     expect(document.text).toContain('Layer services');
   });
 
+  it('shows the move method with its rules', async () => {
+    const { status, text } = await get(`/lexicons/${ourType('layer.confirmMove')}`);
+    expect(status).toBe(200);
+    for (const part of ['The hold', 'Finding the old server', 'MOVE_SCOPE']) {
+      expect(text).toContain(part);
+    }
+    const document = await get('/docs/move');
+    expect(document.status).toBe(200);
+    expect(document.text).toContain('Never log');
+  });
+
   it('answers 404 for an unknown type', async () => {
     expect((await get('/lexicons/com.other.thing')).status).toBe(404);
   });

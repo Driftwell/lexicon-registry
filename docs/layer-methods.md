@@ -2,7 +2,7 @@
 
 The methods by which others read an owner's shared items and ask for changes to them: `layer.getItem`, `layer.listShared`, `layer.requestChange`, `layer.getRequest` and `layer.listGrants`. Names are given without the prefix of our namespace (see `namespace.json`). The background is in [the spec](spec.md#api), and the records that these methods work with are in [layer records](layer-records.md). These rules were chosen on 2026-12-24 and can change until the types are published to the network.
 
-The spec has ten public methods. The other five are defined separately.
+The spec has ten public methods. The other five are defined separately; `confirmMove` is in [planned moves](move.md).
 
 The types package has a function for each rule that code can check. None of them uses the network.
 
@@ -24,7 +24,7 @@ Errors have HTTP status 400, with `error` and `message`. A request that does not
 | `AccountUnavailable` | yes | yes | yes | yes | yes |
 | `RequestIdReused` | | | yes | | |
 
-`AccountUnavailable`: the owner's account is not on this server, its PDS cannot be reached for a public record, or the caller's imported access still waits for the owner's confirmation.
+`AccountUnavailable`: the owner's account is not on this server, its PDS cannot be reached for a public record, or the caller's imported access still waits for the owner's confirmation. `requestChange` also answers it while a [confirmed move](move.md#no-changes-after-confirming) stops changes.
 
 `limit` is 1 to 100, and 50 when missing. A `cursor` is opaque.
 

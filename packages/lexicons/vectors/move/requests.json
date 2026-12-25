@@ -1,0 +1,169 @@
+{
+  "inputs": [
+    {
+      "name": "complete",
+      "input": {
+        "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+        "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "newService": "did:web:new.example#entity_layer"
+      },
+      "expected": "valid"
+    },
+    {
+      "name": "longest move ID",
+      "input": {
+        "moveId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "newService": "did:web:new.example#entity_layer"
+      },
+      "expected": "valid"
+    },
+    {
+      "name": "short move ID",
+      "input": {
+        "moveId": "3J9fH2kLmN8pQrS5tUvWx",
+        "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "newService": "did:web:new.example#entity_layer"
+      },
+      "expected": "malformed"
+    },
+    {
+      "name": "long move ID",
+      "input": {
+        "moveId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "newService": "did:web:new.example#entity_layer"
+      },
+      "expected": "malformed"
+    },
+    {
+      "name": "move ID that is not base64url",
+      "input": {
+        "moveId": "q3J9fH2kLmN8pQrS5tUvWx=",
+        "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "newService": "did:web:new.example#entity_layer"
+      },
+      "expected": "malformed"
+    },
+    {
+      "name": "newService without service ID",
+      "input": {
+        "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+        "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "newService": "did:web:new.example"
+      },
+      "expected": "malformed"
+    },
+    {
+      "name": "manifestCid that is no CID",
+      "input": {
+        "moveId": "q3J9fH2kLmN8pQrS5tUvWx",
+        "manifestCid": "export-1",
+        "newService": "did:web:new.example#entity_layer"
+      },
+      "expected": "malformed"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "open",
+      "body": {
+        "open": true,
+        "heldUntil": "2026-12-25T10:05:00.000Z",
+        "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+      },
+      "expected": {
+        "open": true,
+        "heldUntil": "2026-12-25T10:05:00.000Z",
+        "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+      }
+    },
+    {
+      "name": "not open",
+      "body": {
+        "open": false
+      },
+      "expected": {
+        "open": false
+      }
+    },
+    {
+      "name": "open without declarationCid",
+      "body": {
+        "open": true,
+        "heldUntil": "2026-12-25T10:05:00.000Z"
+      },
+      "expected": {
+        "open": false
+      }
+    },
+    {
+      "name": "open without heldUntil",
+      "body": {
+        "open": true,
+        "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+      },
+      "expected": {
+        "open": false
+      }
+    },
+    {
+      "name": "open as a string",
+      "body": {
+        "open": "true",
+        "heldUntil": "2026-12-25T10:05:00.000Z",
+        "declarationCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+      },
+      "expected": {
+        "open": false
+      }
+    }
+  ],
+  "errors": [
+    {
+      "status": 400,
+      "body": {
+        "error": "AccountUnavailable"
+      },
+      "expected": {
+        "open": false
+      }
+    },
+    {
+      "status": 400,
+      "body": {
+        "error": "InvalidRequest"
+      },
+      "expected": {
+        "open": false
+      }
+    },
+    {
+      "status": 401,
+      "body": {
+        "error": "AuthenticationRequired"
+      },
+      "expected": {
+        "open": false
+      }
+    },
+    {
+      "status": 429,
+      "body": {
+        "error": "RateLimitExceeded"
+      },
+      "expected": {
+        "open": false
+      }
+    },
+    {
+      "status": 500,
+      "body": {
+        "error": "InternalServerError"
+      },
+      "expected": {
+        "open": false
+      }
+    }
+  ]
+}

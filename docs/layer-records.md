@@ -42,9 +42,9 @@ Old keys stay listed. A key is valid from `validFrom` up to, but not including, 
 
 ### Leaving a server
 
-When an owner deletes their data and leaves a server, the server removes `service`, sets `validUntil` on the current key and keeps all keys. It does this only if `service` still names this server, and writes with `swapRecord`, so it never undoes a move to another server.
+When an owner deletes their data and leaves a server, the server removes `service`, sets `validUntil` on the current key and keeps all keys. It does this only if `service` still names this server, and writes with `swapRecord`, so it never undoes a move to another server. During an open move the owner MUST [cancel the move](move.md#cancelling) first. After a finished move the old server deletes the data without changing the declaration.
 
-A server that changes the declaration for another reason, such as cancelling a move, writes a new `updatedAt`. The record then has another CID, so a late write by the other server with `swapRecord` fails.
+A server that changes the declaration for another reason, such as cancelling a move, writes a new `updatedAt`. The record then has another CID, so a late write by the other server with `swapRecord` fails ([planned moves](move.md#cancelling)).
 
 ## Grant: `layer.grant`
 
@@ -102,7 +102,7 @@ A grant gives one person or service access to items. Sharing with a team makes o
 
 ### Waiting for confirmation
 
-Grants from an imported export stay off until the owner confirms them, except in a planned move. A grant has **no field** for this state: a server that did not know an optional field would ignore it and treat the grant as active. The layer keeps the state beside the record, and the export manifest MUST carry it.
+Grants from an imported export stay off until the owner confirms them, except in a [planned move](move.md) that the old server confirmed. A grant has **no field** for this state: a server that did not know an optional field would ignore it and treat the grant as active. The layer keeps the state beside the record, and the export manifest MUST carry it.
 
 ## History: `layer.change`
 

@@ -2,6 +2,15 @@
 
 Changes to published paths and types.
 
+## 0.9.0 - 2026-12-25
+
+### Added
+
+- The procedure `org.example.layer.confirmMove` (group `stage-4`, state `ready`), by which the new layer server of a planned move asks the old one.
+- The exports `MOVE_LIMITS`, `MOVE_SCOPE`, `createMoveId`, `isMoveId`, `checkMoveRequest`, `MoveRequest`, `readMoveAnswer`, `MoveAnswer`, `answerMove`, `StoredMove`, `MoveHold`, `cancelMove`, `acceptsChangesDuringMove`, `checkMoveToken`, `MoveTokenCheck`, `MoveTokenFailure`, `findMoveSource`, `MoveSource`, `takeOverDeclaration` and `renewDeclaration` of `@driftwell/lexicons`, and the exports of the new type under `org.example` and `layer`.
+- Test vectors in `packages/lexicons/vectors/move/`.
+- `docs/move.md`, served by the registry site at `/docs/move`.
+
 ## 0.8.0 - 2026-12-25
 
 ### Added

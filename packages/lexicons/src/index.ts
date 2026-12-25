@@ -23,3 +23,4 @@ export * from './connect.js';
 export * from './json-patch.js';
 export * from './change-requests.js';
 export * from './change-signature.js';
+export * from './move.js';

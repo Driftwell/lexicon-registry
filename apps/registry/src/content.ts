@@ -34,6 +34,7 @@ const RULES: Record<string, { document: DocumentName; sections?: string[] }> = {
     sections: ['Draft link', 'Records that hold no content'],
   },
   task: { document: 'layer-records', sections: ['Task'] },
+  'layer.confirmMove': { document: 'move' },
   'layer.getItem': {
     document: 'layer-methods',
     sections: ['Calls and authentication', 'Get an item'],

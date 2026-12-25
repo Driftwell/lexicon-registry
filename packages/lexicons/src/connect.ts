@@ -1,11 +1,12 @@
 // The signed request with which a service asks the owner of a layer server for
 // access, the checks of the layer and the response. The rules are in
 // docs/connect.md. The functions take data and make no network calls.
-import { parseMultikey, verifySignature } from '@atproto/crypto';
-import { fromBase64, toBase64 } from '@atproto/lex';
+import { toBase64 } from '@atproto/lex';
 import { isValidNsid } from '@atproto/syntax';
 import { isOwner } from './entity-uri.js';
+import { entries, layerEndpoint } from './did-document.js';
 import { isHttpsUrl } from './https.js';
+import { decodeToken, isAlgorithm, signingKey, verifies } from './jwt.js';
 import {
   isProtectedType,
   readDeclaration,
@@ -81,20 +82,6 @@ export type ConnectPage =
   | { result: 'invalid' };
 
 const encoder = new TextEncoder();
-const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true });
-
-/** The entries of one list of a DID document, such as `service`. */
-function entries(didDocument: unknown, list: string): Fields[] {
-  const value = isFields(didDocument) ? didDocument[list] : undefined;
-  return Array.isArray(value) ? value.filter(isFields) : [];
-}
-
-/** The entry with an ID, written with or without the DID before the `#`. */
-function entry(didDocument: unknown, list: string, did: string, id: string): Fields | undefined {
-  return entries(didDocument, list).find(
-    (found) => found['id'] === `#${id}` || found['id'] === `${did}#${id}`,
-  );
-}
 
 /**
  * Where to send the person. Read their declaration, then resolve the DID that
@@ -110,15 +97,9 @@ export function findConnectPage(options: {
   if (reading.result !== 'layer') return reading;
   const { service, did, serviceId } = reading;
   const { didDocument } = options;
-  if (!isFields(didDocument) || didDocument['id'] !== did) return { result: 'invalid' };
-  const endpoint = entry(didDocument, 'service', did, serviceId)?.['serviceEndpoint'];
-  if (typeof endpoint !== 'string' || !isHttpsUrl(endpoint) || /[?#\\]/.test(endpoint)) {
-    return { result: 'invalid' };
-  }
-  const url = new URL(endpoint);
-  if (url.username !== '' || url.password !== '') return { result: 'invalid' };
-  const path = url.pathname.replace(/\/$/, '');
-  return { result: 'page', url: `${url.origin}${path}/connect`, audience: service, did };
+  const endpoint = layerEndpoint(didDocument, did, serviceId);
+  if (endpoint === undefined) return { result: 'invalid' };
+  return { result: 'page', url: `${endpoint}/connect`, audience: service, did };
 }
 
 /** The address of the page with a request, to send the person to. */
@@ -265,9 +246,6 @@ function readContent(claims: Fields): Content | ContentProblem {
   };
 }
 
-const isAlgorithm = (value: unknown): value is 'ES256K' | 'ES256' =>
-  value === 'ES256K' || value === 'ES256';
-
 const isAudience = (value: string): boolean => {
   const [did = '', id = '', ...rest] = value.split('#');
   return rest.length === 0 && isOwner(did) && /^[A-Za-z0-9._-]+$/.test(id);
@@ -346,39 +324,6 @@ export async function createConnectRequest(
   return token;
 }
 
-/** The bytes of a part, only if it is the one way of writing them. */
-function decodePart(part: string): Uint8Array | undefined {
-  try {
-    const bytes = fromBase64(part, 'base64url');
-    return toBase64(bytes, 'base64url') === part ? bytes : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function decodeObject(part: string): Fields | undefined {
-  const bytes = decodePart(part);
-  if (!bytes) return undefined;
-  try {
-    const value: unknown = JSON.parse(decoder.decode(bytes));
-    return isFields(value) ? value : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-/** The parts of a token within the limit, not checked. */
-function decodeToken(token: string) {
-  const parts = token.split('.');
-  if (parts.length !== 3) return undefined;
-  const [first = '', second = '', third = ''] = parts;
-  const header = decodeObject(first);
-  const claims = decodeObject(second);
-  const signature = decodePart(third);
-  if (!header || !claims || !signature) return undefined;
-  return { header, claims, signature, signed: encoder.encode(`${first}.${second}`) };
-}
-
 /**
  * The DID that a request says it is from, so that the layer can resolve it and
  * pass the document to `checkConnectRequest`. **Nothing is checked**: trust
@@ -430,34 +375,6 @@ export type ConnectCheck =
        */
       returnTo?: { returnUri: string; state: string };
     };
-
-/** The `#atproto` key of a DID document, as a did:key. */
-function signingKey(didDocument: unknown, did: string): string | undefined {
-  if (!isFields(didDocument) || didDocument['id'] !== did) return undefined;
-  const method = entry(didDocument, 'verificationMethod', did, 'atproto');
-  const multibase = method?.['publicKeyMultibase'];
-  if (method?.['type'] !== 'Multikey' || typeof multibase !== 'string') return undefined;
-  try {
-    parseMultikey(multibase);
-  } catch {
-    return undefined;
-  }
-  return `did:key:${multibase}`;
-}
-
-async function verifies(
-  key: string,
-  alg: string,
-  bytes: Uint8Array,
-  signature: Uint8Array,
-): Promise<boolean> {
-  try {
-    // Refuses a key of another curve, a high S and the DER form.
-    return await verifySignature(key, bytes, signature, { jwtAlg: alg });
-  } catch {
-    return false;
-  }
-}
 
 /**
  * Checks a request for the signed-in owner of a layer. The first failure wins.

@@ -1,0 +1,7 @@
+{
+  "input": {
+    "moveId": "3J9fH2kLmN8pQrS5tUvWx",
+    "manifestCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+    "newService": "did:web:new.example#entity_layer"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.confirmMove",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Called by the new layer server of a planned move on the old one: is the move still open and the imported export current? A positive answer holds the move for 5 minutes, until heldUntil, and the old server accepts no changes until the move is cancelled. Only 'open: true' allows a planned move: every error, timeout, unknown answer and 'open: false' leaves access rights off. Needs AT Protocol service authentication with a token signed by the owner's account: the issuer is the owner, not the calling server, and the audience is the old server's DID and service ID. Find the old server only through the owner's current declaration, over HTTPS, never through an address in the export, and refuse private network addresses. Never log moveId.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          }
+        }
+      },
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["moveId", "manifestCid", "newService"],
+          "properties": {
+            "moveId": {
+              "type": "string",
+              "minLength": 22,
+              "maxLength": 128,
+              "description": "The ID of the move, from the manifest of the export: base64url characters, made from at least 128 random bits. Never log it."
+            },
+            "manifestCid": {
+              "type": "string",
+              "format": "cid",
+              "description": "CID of the manifest of exactly the export that was imported and checked."
+            },
+            "newService": {
+              "type": "string",
+              "maxLength": 2048,
+              "description": "The new server: its DID, '#' and a service ID."
+            }
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["open"],
+          "properties": {
+            "open": {
+              "type": "boolean",
+              "description": "Whether the move is open and the export current. 'false' comes with no reason and no other field."
+            },
+            "heldUntil": {
+              "type": "string",
+              "format": "datetime",
+              "description": "Only with 'open: true', and always then. Until this time the old server does not cancel the move."
+            },
+            "declarationCid": {
+              "type": "string",
+              "format": "cid",
+              "description": "Only with 'open: true', and always then. The version of the owner's declaration that the old server sees now: write the new one with this as swapRecord."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "AccountUnavailable",
+          "description": "The old server cannot check now, for example because the owner's PDS cannot be reached. The caller may try again."
+        }
+      ]
+    }
+  }
+}

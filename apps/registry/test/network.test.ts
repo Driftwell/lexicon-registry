@@ -29,6 +29,8 @@ const unreadable = await fakeServer((_request, _body, response) =>
   sendJson(response, 200, { result: { content: [{ type: 'text', text: 'Hello' }] } }),
 );
 const recorded = await startFakeSource();
+// A source that answers gets the default time, so that a busy machine is no failure.
+const onRecorded = () => on(recorded.url, { NETWORK_TIMEOUT_MS: '3000' });
 
 const search = async (site: ReturnType<typeof app>, q = 'license') => {
   const response = await site.request(`/api/search?q=${encodeURIComponent(q)}`);
@@ -127,7 +129,7 @@ describe('network search on', () => {
 
   it('gives a network type a page, with its HTML as text', async () => {
     const found = sample('resolve-found').body;
-    const site = on(recorded.url);
+    const site = onRecorded();
     const { status, text } = await page(site, `/lexicons/${found.schema.id}`);
     expect(status).toBe(200);
     expect(text).toContain(found.cid);
@@ -253,7 +255,7 @@ describe('the API', () => {
 
   it('returns a network type, or 404 when there is none', async () => {
     const found = sample('resolve-found').body;
-    const site = on(recorded.url);
+    const site = onRecorded();
     expect(await lookup(site, found.schema.id)).toEqual({ status: 200, body: found });
     expect(await lookup(site, 'test.invalid.nothing')).toMatchObject({
       status: 404,
