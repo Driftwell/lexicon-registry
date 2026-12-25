@@ -43,7 +43,7 @@ A published type SHALL show its URI, its CID and the command `lex install <type 
 - **THEN** its page says "not published yet" and shows the package install command
 
 ### Requirement: Pages for rules and format documents
-The site SHALL render the documents in `docs/` that describe rules and formats (public records, images, address proof, registry queries, service listing, vouches, layer records, connect requests, layer methods, conventions and reuse review). It SHALL NOT serve `docs/spec.md`. Links between served documents SHALL stay on the site, and links to other repository files SHALL point to the repository.
+The site SHALL render the documents in `docs/` that describe rules and formats (public records, images, address proof, registry queries, service listing, vouches, layer records, connect requests, layer methods, planned moves, conventions and reuse review). It SHALL NOT serve `docs/spec.md`. Links between served documents SHALL stay on the site, and links to other repository files SHALL point to the repository.
 
 #### Scenario: Read a document
 - **WHEN** a person opens the images document
@@ -56,6 +56,10 @@ The site SHALL render the documents in `docs/` that describe rules and formats (
 #### Scenario: Service listing rules
 - **WHEN** a person opens the page of the service record
 - **THEN** it shows the proof rules, and the service listing document is served
+
+#### Scenario: Move protocol
+- **WHEN** a person opens the page of `layer.confirmMove`
+- **THEN** it shows the rules of the call, and the move document is served
 
 ### Requirement: Before you create
 The site SHALL have a "Before you create" page with a search box that tells the reader to search, to prefer reuse, to extend an existing Lexicon with optional fields only if they own it, and else to define a new one and publish it.
