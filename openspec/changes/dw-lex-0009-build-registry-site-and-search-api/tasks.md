@@ -38,3 +38,8 @@
 
 - [x] 7.1 Write `docs/registry-site.md` (settings, running, a local demo with recorded results, privacy, the difference from `resolveLexicon`, the Docker script), update `README.md` (layout, validation needs, slow scripts) and add the new paths to `CHANGELOG.md` under Unreleased; verify the documented run and demo commands work as written
 - [x] 7.2 Run `bash scripts/validate.sh` from a clean clone of the working files, without `.tools/` or `node_modules/`; verify it exits 0 and `packages/lexicons/dist/` is unchanged
+
+## Verification fixes
+
+- [ ] V.1 Make a hostile network schema harmless: in `gardenSource.resolve`, treat a schema nested deeper than a fixed limit (such as 32, checked without recursion) as `Unavailable`, so the page and the API answer 502; verify tests with 100,000 nested arrays and with a wide array inside 3,000 nested ones, both under `NETWORK_MAX_BYTES`, that each answers quickly and our search still works
+- [ ] V.2 Make `limitsOf` in `src/lexicon.ts` show only strings, numbers and booleans from `accept`, `enum` and `knownValues`; verify a test that a network schema with `{"toString": 1, "valueOf": 1}` in such a list gets a page with status 200
