@@ -37,7 +37,12 @@ export function startFakeSource(port = 0) {
     request.on('data', (chunk) => (body += chunk));
     request.on('end', () => {
       const recorded = answer(request.url ?? '/', body);
-      response.writeHead(recorded.status, { 'content-type': 'application/json' });
+      // No connection is kept open: a client can reuse one just as the server
+      // closes it for being idle, and then its request fails.
+      response.writeHead(recorded.status, {
+        'content-type': 'application/json',
+        connection: 'close',
+      });
       response.end(JSON.stringify(recorded.body));
     });
   });

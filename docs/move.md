@@ -118,7 +118,7 @@ From its first positive answer, the old server **accepts no changes** until the 
 | Confirmed, and the hold is over | Cancels by writing the declaration, as below |
 
 1. It stores that the move is being cancelled. From now on it answers `open: false`.
-2. It reads the declaration. If `service` names a `newService` that got a positive answer, **the move has happened**: it stops.
+2. It reads the declaration. If `service` names a `newService` that got a positive answer, **the move has happened**: the cancel ends without a write, and the old server does what follows [a finished move](#after-a-finished-move).
 3. If `service` names itself, it writes `renewDeclaration`, the same declaration with a later `updatedAt`, with `swapRecord` set to the CID that it read.
 4. If the write succeeds, the move is cancelled and changes are accepted again. A late write of the new server must now fail.
 5. If the write fails, or its result is unknown, it goes back to step 2.
@@ -126,6 +126,14 @@ From its first positive answer, the old server **accepts no changes** until the 
 Until this is settled it accepts no changes. If the declaration names neither itself nor a confirmed new server, it stays stopped.
 
 The old server SHOULD also read the declaration from time to time while a move is confirmed, to learn that it has happened.
+
+### After a finished move
+
+Once the old server reads that the declaration names a `newService` that got a positive answer, **the move has happened**, whether it reads this during a cancel or at another time. Then it:
+
+1. **Stops serving the account**: reads as well as changes. Its copy is out of date from now on.
+2. Deletes the account's data after 30 days, or earlier when the owner asks.
+3. Leaves the declaration **unchanged**, because `service` names the new server.
 
 ## The write of the new server
 
@@ -148,7 +156,7 @@ If the owner chooses a recovery after a planned move did not finish, the new ser
 ## Leaving and finishing
 
 - An owner who wants to delete their data and leave during an open move MUST cancel the move first.
-- After a finished move, the old server deletes its data **without changing the declaration**, because `service` names the new server.
+- [After a finished move](#after-a-finished-move), the old server deletes its data **without changing the declaration**.
 
 ## Logging
 

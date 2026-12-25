@@ -20,7 +20,9 @@ import {
 
 const SCHEMA = 'com.atproto.lexicon.schema';
 
-describe('publishing to a local PDS', () => {
+// The long timeouts are for a busy machine, as when the namespace copy test runs
+// this file beside the other tests.
+describe('publishing to a local PDS', { timeout: 120_000 }, () => {
   const sample = publishingSample();
   let network: Network;
   let account: Account;
@@ -39,7 +41,7 @@ describe('publishing to a local PDS', () => {
       if (name.startsWith('_lexicon.')) Reflect.deleteProperty(network.dns, name);
     }
     Object.assign(network.dns, sample.dnsFor(account.did));
-  });
+  }, 60_000);
 
   const env = () => ({
     LEXICON_ACCOUNT: account.handle,

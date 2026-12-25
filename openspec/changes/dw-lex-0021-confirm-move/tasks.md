@@ -29,4 +29,4 @@
 
 ## Verification fixes
 
-- [ ] 6.1 In `docs/move.md`, say what the old server does once it reads that the declaration names a new server it confirmed: the move has happened, it stops serving the account (not only changes), and it deletes the data after 30 days or when the owner asks (`docs/spec.md`, "Planned move"), without changing the declaration; reword "it stops" in step 2 of "Cancelling"; verify against the `planned-move` spec and with `bash scripts/validate.sh`
+- [x] 6.1 In `docs/move.md`, say what the old server does once it reads that the declaration names a new server it confirmed: the move has happened, it stops serving the account (not only changes), and it deletes the data after 30 days or when the owner asks (`docs/spec.md`, "Planned move"), without changing the declaration; reword "it stops" in step 2 of "Cancelling"; verify against the `planned-move` spec and with `bash scripts/validate.sh`
