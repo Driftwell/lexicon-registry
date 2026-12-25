@@ -12,7 +12,7 @@ Schemas and searches were read from [Lexicon Garden](https://lexicon.garden) on 
 
 Names below are without the prefix of our namespace (see `namespace.json`).
 
-## Planned types (50)
+## Planned types (51)
 
 ### Licenses, origin tags, editors and blog objects (`stage-1`)
 
@@ -40,6 +40,7 @@ Names below are without the prefix of our namespace (see `namespace.json`).
 | Type | Verdict | Candidates read | Reason |
 | --- | --- | --- | --- |
 | `registry.service` | define our own | [`tech.tokimeki.atmosphere.service`](https://lexicon.garden/lexicon/did:plc:4tr5dqti7nmu6g2czpthntak/tech.tokimeki.atmosphere.service)<br>URI `at://did:plc:4tr5dqti7nmu6g2czpthntak/com.atproto.lexicon.schema/tech.tokimeki.atmosphere.service`<br>CID `bafyreiawytsue4aomcg65ra6s4jvoltfcte6cdrijq7u36vjswfjjmuipq`<br><br>[`garden.lexicon.service`](https://lexicon.garden/lexicon/did:plc:akhgi4ekkeaupiqsis6g2gqg/garden.lexicon.service)<br>URI `at://did:plc:akhgi4ekkeaupiqsis6g2gqg/com.atproto.lexicon.schema/garden.lexicon.service`<br>CID `bafyreid6otopg4gw4l255xudgopbka47snzpafizh26lmutitgxvbo6gji` | Ours points to the operator’s app record and adds the kind, the website and, for a layer, the DID service. The first repeats the name and description and has neither the app reference nor the DID service. The second declares the XRPC methods of a DID service. Inside ours: an `at-uri` of a `community.lexicon.app.profile` or `entry` record. |
+| `registry.defs` | define our own | None: no separate search was made. | Holds the editor result that `registry.searchEditors` and `registry.getEditors` share. It only has the shapes of their answers, which are reviewed in the rows below. |
 | `registry.searchEditors` | define our own | [`at.happyproto.registry.searchPackages`](https://lexicon.garden/lexicon/did:plc:mo7vq4jbioxwafy5zkcc3eux/at.happyproto.registry.searchPackages)<br>URI `at://did:plc:mo7vq4jbioxwafy5zkcc3eux/com.atproto.lexicon.schema/at.happyproto.registry.searchPackages`<br>CID `bafyreiekkvzm4qvvmmgwyffaloyvqtk2tkmowje7qnvh4pwxx22qp3weuq` | Ours filters editors by record type, body format and text, and returns a status for each. The candidate searches server plugins by name. |
 | `registry.getEditors` | define our own | [`at.happyproto.registry.getProject`](https://lexicon.garden/lexicon/did:plc:mo7vq4jbioxwafy5zkcc3eux/at.happyproto.registry.getProject)<br>URI `at://did:plc:mo7vq4jbioxwafy5zkcc3eux/com.atproto.lexicon.schema/at.happyproto.registry.getProject`<br>CID `bafyreiegk4kqb4alqjib47v3wct6jxqh7f4hcotwprg53g6oycxgocypmm` | Ours takes up to 50 editor addresses and answers for each, also when hidden, deleted or not found. The candidate reads one plugin project. |
 | `registry.listEditorVersions` | define our own | [`at.happyproto.registry.listVersions`](https://lexicon.garden/lexicon/did:plc:mo7vq4jbioxwafy5zkcc3eux/at.happyproto.registry.listVersions)<br>URI `at://did:plc:mo7vq4jbioxwafy5zkcc3eux/com.atproto.lexicon.schema/at.happyproto.registry.listVersions`<br>CID `bafyreibmucbrsr7ncxwgmkzrf5kfre4iccjvosnfba7fwcmi64yzo2sq4u` | Ours lists the versions a registry has seen at one record address, with bundle CIDs and change marks. The candidate lists plugin releases, one record per version. |

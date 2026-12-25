@@ -1,0 +1,23 @@
+{
+  "params": {
+    "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+    "limit": 1,
+    "cursor": "abc"
+  },
+  "output": {
+    "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+    "versions": [
+      {
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "version": "1.2.0",
+        "bundleCid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+        "bundleSize": 204800,
+        "collections": ["site.standard.document"],
+        "seenAt": "2026-12-25T10:00:00Z",
+        "bundleChangedWithoutVersion": true,
+        "collectionsChanged": false
+      }
+    ],
+    "cursor": "def"
+  }
+}

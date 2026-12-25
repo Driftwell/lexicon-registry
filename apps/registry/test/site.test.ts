@@ -55,6 +55,17 @@ describe('pages of our Lexicons', () => {
     expect(text).not.toContain('<img');
   });
 
+  it('shows a query with its fields and rules', async () => {
+    const { status, text } = await get(`/lexicons/${ourType('registry.getEditors')}`);
+    expect(status).toBe(200);
+    for (const part of ['Parameters', 'uris', 'Output', 'Rules for callers']) {
+      expect(text).toContain(part);
+    }
+    const document = await get('/docs/registry-queries');
+    expect(document.status).toBe(200);
+    expect(document.text).toContain('compare bundle CIDs');
+  });
+
   it('answers 404 for an unknown type', async () => {
     expect((await get('/lexicons/com.other.thing')).status).toBe(404);
   });

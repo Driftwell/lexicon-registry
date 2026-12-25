@@ -35,7 +35,7 @@ The type declarations of the `@atproto` packages need the DOM types. Set one of 
 
 ## Validate a record
 
-Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof` and `layer.editor`. Each gives the validator, the type name (`$type`) and the type (`Main`).
+Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof` and `layer.editor`. Each gives the validator, the type name (`$type`) and the type (`Main`). The queries of an editor registry are under `registry` (see below).
 
 ```ts
 import { license } from '@driftwell/lexicons';
@@ -74,6 +74,7 @@ Rules that a schema cannot hold are functions. They take data and return a resul
 | `isArticleModified` | Does a copy differ from the original? |
 | `matchImages` | Which images of a Markdown body have which item? |
 | `isHomepageUrl` | May an app link to this editor homepage? |
+| `isEditorResultConsistent` | Does the content of a registry's editor result agree with its status? |
 | `isProofAddress`, `readAddressProof`, `signAddressProof`, `checkAddressProof` | Address proofs. You pass in the signing key, or the list of accepted public keys |
 
 ```ts
@@ -95,6 +96,35 @@ if (!applies) throw new Error('the statement does not apply');
 
 The rules and formats behind them are in [`docs/`](https://github.com/Driftwell/lexicon-registry/tree/main/docs).
 
+## Call an editor registry
+
+`registry.searchEditors`, `registry.getEditors` and `registry.listEditorVersions` are public queries without authentication. Each gives the method (`main`), its name (`$lxm`) and the schemas `$params` and `$output`. The result that the first two share is `registry.defs.editorResult`. Give `main` to the `Client` of `@atproto/lex`:
+
+```js
+const client = new Client({ service: registryUrl });
+const { body } = await client.xrpc(registry.getEditors.main, { params: { uris: [address] } });
+```
+
+The schema cannot refuse a result whose content does not agree with its status, such as a hidden editor with a name, so check each result with `isEditorResultConsistent` too:
+
+```ts
+import { isEditorResultConsistent, registry } from '@driftwell/lexicons';
+
+const answer: unknown = {
+  editors: [
+    { uri: 'at://did:plc:ana/net.sample.editor/3lab2c', status: 'hidden', reason: 'spam' },
+  ],
+};
+
+const result = registry.getEditors.$output.schema.safeParse(answer);
+if (!result.success) throw new Error(result.reason.message);
+
+const editors = result.value.editors.filter(isEditorResultConsistent);
+console.log(editors.map((editor) => editor.status));
+```
+
+`active` means valid and not hidden, not reviewed, and apps SHOULD say so. Check the hash of a bundle yourself. The other rules for callers are in [`docs/registry-queries.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/registry-queries.md).
+
 ## Lexicons and test vectors
 
 The package holds the Lexicon JSON of our types, in the path of each type name, and test vectors that any implementation can run. Import either by package path, where `<namespace folders>` is the namespace with `/` for `.`:
@@ -102,6 +132,7 @@ The package holds the Lexicon JSON of our types, in the path of each type name, 
 ```text
 @driftwell/lexicons/lexicons/<namespace folders>/license/statement.json
 @driftwell/lexicons/vectors/address-proof/cases.json
+@driftwell/lexicons/vectors/registry-editors/cases.json
 ```
 
 ```js

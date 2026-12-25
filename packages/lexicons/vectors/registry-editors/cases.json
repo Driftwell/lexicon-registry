@@ -1,0 +1,798 @@
+{
+  "cases": [
+    {
+      "name": "defs: invalid/activeEditor/no-bundle",
+      "type": "org.example.registry.defs",
+      "part": "activeEditor",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "publisher": "did:plc:ana",
+        "handle": "ana.example.com",
+        "name": "Plain editor",
+        "version": "1.2.0",
+        "collections": [
+          "site.standard.document"
+        ],
+        "bodyFormats": [
+          "at.markpub.markdown"
+        ],
+        "description": "Writes articles in Markdown.",
+        "homepage": "https://editor.example.com/",
+        "bundleCheck": "ok",
+        "firstSeenAt": "2026-12-24T10:00:00Z",
+        "updatedAt": "2026-12-25T10:00:00Z"
+      }
+    },
+    {
+      "name": "defs: invalid/editorBundle/no-size",
+      "type": "org.example.registry.defs",
+      "part": "editorBundle",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+        "mimeType": "application/zip"
+      }
+    },
+    {
+      "name": "defs: invalid/editorResult/no-address",
+      "type": "org.example.registry.defs",
+      "part": "editorResult",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "status": "deleted"
+      }
+    },
+    {
+      "name": "defs: invalid/editorResult/no-status",
+      "type": "org.example.registry.defs",
+      "part": "editorResult",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c"
+      }
+    },
+    {
+      "name": "defs: valid/activeEditor/all-fields",
+      "type": "org.example.registry.defs",
+      "part": "activeEditor",
+      "valid": true,
+      "value": {
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "publisher": "did:plc:ana",
+        "handle": "ana.example.com",
+        "name": "Plain editor",
+        "version": "1.2.0",
+        "collections": [
+          "site.standard.document"
+        ],
+        "bodyFormats": [
+          "at.markpub.markdown"
+        ],
+        "description": "Writes articles in Markdown.",
+        "homepage": "https://editor.example.com/",
+        "bundle": {
+          "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+          "mimeType": "application/zip",
+          "size": 204800
+        },
+        "bundleCheck": "ok",
+        "firstSeenAt": "2026-12-24T10:00:00Z",
+        "updatedAt": "2026-12-25T10:00:00Z"
+      }
+    },
+    {
+      "name": "defs: valid/activeEditor/required-only",
+      "type": "org.example.registry.defs",
+      "part": "activeEditor",
+      "valid": true,
+      "value": {
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "publisher": "did:plc:ana",
+        "name": "Plain editor",
+        "version": "1.2.0",
+        "collections": [
+          "site.standard.document"
+        ],
+        "bundle": {
+          "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+          "mimeType": "application/zip",
+          "size": 204800
+        },
+        "bundleCheck": "ok",
+        "firstSeenAt": "2026-12-24T10:00:00Z",
+        "updatedAt": "2026-12-25T10:00:00Z"
+      }
+    },
+    {
+      "name": "defs: valid/editorBundle/bundle",
+      "type": "org.example.registry.defs",
+      "part": "editorBundle",
+      "valid": true,
+      "value": {
+        "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+        "mimeType": "application/zip",
+        "size": 204800
+      }
+    },
+    {
+      "name": "defs: valid/editorResult/active",
+      "type": "org.example.registry.defs",
+      "part": "editorResult",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "status": "active",
+        "active": {
+          "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "publisher": "did:plc:ana",
+          "handle": "ana.example.com",
+          "name": "Plain editor",
+          "version": "1.2.0",
+          "collections": [
+            "site.standard.document"
+          ],
+          "bodyFormats": [
+            "at.markpub.markdown"
+          ],
+          "description": "Writes articles in Markdown.",
+          "homepage": "https://editor.example.com/",
+          "bundle": {
+            "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+            "mimeType": "application/zip",
+            "size": 204800
+          },
+          "bundleCheck": "ok",
+          "firstSeenAt": "2026-12-24T10:00:00Z",
+          "updatedAt": "2026-12-25T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "defs: valid/editorResult/hidden-with-reason",
+      "type": "org.example.registry.defs",
+      "part": "editorResult",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "status": "hidden",
+        "reason": "spam"
+      }
+    },
+    {
+      "name": "defs: valid/editorResult/status-only",
+      "type": "org.example.registry.defs",
+      "part": "editorResult",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "status": "deleted"
+      }
+    },
+    {
+      "name": "getEditors: invalid/no-address",
+      "type": "org.example.registry.getEditors",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "uris": []
+      }
+    },
+    {
+      "name": "getEditors: invalid/not-an-at-address",
+      "type": "org.example.registry.getEditors",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "uris": [
+          "https://example.com/editor"
+        ]
+      }
+    },
+    {
+      "name": "getEditors: invalid/result-without-status",
+      "type": "org.example.registry.getEditors",
+      "part": "output",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "editors": [
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c"
+          }
+        ]
+      }
+    },
+    {
+      "name": "getEditors: invalid/too-many-addresses",
+      "type": "org.example.registry.getEditors",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "uris": [
+          "at://did:plc:ana/org.example.layer.editor/3lab0",
+          "at://did:plc:ana/org.example.layer.editor/3lab1",
+          "at://did:plc:ana/org.example.layer.editor/3lab2",
+          "at://did:plc:ana/org.example.layer.editor/3lab3",
+          "at://did:plc:ana/org.example.layer.editor/3lab4",
+          "at://did:plc:ana/org.example.layer.editor/3lab5",
+          "at://did:plc:ana/org.example.layer.editor/3lab6",
+          "at://did:plc:ana/org.example.layer.editor/3lab7",
+          "at://did:plc:ana/org.example.layer.editor/3lab8",
+          "at://did:plc:ana/org.example.layer.editor/3lab9",
+          "at://did:plc:ana/org.example.layer.editor/3lab10",
+          "at://did:plc:ana/org.example.layer.editor/3lab11",
+          "at://did:plc:ana/org.example.layer.editor/3lab12",
+          "at://did:plc:ana/org.example.layer.editor/3lab13",
+          "at://did:plc:ana/org.example.layer.editor/3lab14",
+          "at://did:plc:ana/org.example.layer.editor/3lab15",
+          "at://did:plc:ana/org.example.layer.editor/3lab16",
+          "at://did:plc:ana/org.example.layer.editor/3lab17",
+          "at://did:plc:ana/org.example.layer.editor/3lab18",
+          "at://did:plc:ana/org.example.layer.editor/3lab19",
+          "at://did:plc:ana/org.example.layer.editor/3lab20",
+          "at://did:plc:ana/org.example.layer.editor/3lab21",
+          "at://did:plc:ana/org.example.layer.editor/3lab22",
+          "at://did:plc:ana/org.example.layer.editor/3lab23",
+          "at://did:plc:ana/org.example.layer.editor/3lab24",
+          "at://did:plc:ana/org.example.layer.editor/3lab25",
+          "at://did:plc:ana/org.example.layer.editor/3lab26",
+          "at://did:plc:ana/org.example.layer.editor/3lab27",
+          "at://did:plc:ana/org.example.layer.editor/3lab28",
+          "at://did:plc:ana/org.example.layer.editor/3lab29",
+          "at://did:plc:ana/org.example.layer.editor/3lab30",
+          "at://did:plc:ana/org.example.layer.editor/3lab31",
+          "at://did:plc:ana/org.example.layer.editor/3lab32",
+          "at://did:plc:ana/org.example.layer.editor/3lab33",
+          "at://did:plc:ana/org.example.layer.editor/3lab34",
+          "at://did:plc:ana/org.example.layer.editor/3lab35",
+          "at://did:plc:ana/org.example.layer.editor/3lab36",
+          "at://did:plc:ana/org.example.layer.editor/3lab37",
+          "at://did:plc:ana/org.example.layer.editor/3lab38",
+          "at://did:plc:ana/org.example.layer.editor/3lab39",
+          "at://did:plc:ana/org.example.layer.editor/3lab40",
+          "at://did:plc:ana/org.example.layer.editor/3lab41",
+          "at://did:plc:ana/org.example.layer.editor/3lab42",
+          "at://did:plc:ana/org.example.layer.editor/3lab43",
+          "at://did:plc:ana/org.example.layer.editor/3lab44",
+          "at://did:plc:ana/org.example.layer.editor/3lab45",
+          "at://did:plc:ana/org.example.layer.editor/3lab46",
+          "at://did:plc:ana/org.example.layer.editor/3lab47",
+          "at://did:plc:ana/org.example.layer.editor/3lab48",
+          "at://did:plc:ana/org.example.layer.editor/3lab49",
+          "at://did:plc:ana/org.example.layer.editor/3lab50"
+        ]
+      }
+    },
+    {
+      "name": "getEditors: valid/every-status",
+      "type": "org.example.registry.getEditors",
+      "part": "output",
+      "valid": true,
+      "value": {
+        "editors": [
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+            "status": "active",
+            "active": {
+              "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+              "publisher": "did:plc:ana",
+              "handle": "ana.example.com",
+              "name": "Plain editor",
+              "version": "1.2.0",
+              "collections": [
+                "site.standard.document"
+              ],
+              "bodyFormats": [
+                "at.markpub.markdown"
+              ],
+              "description": "Writes articles in Markdown.",
+              "homepage": "https://editor.example.com/",
+              "bundle": {
+                "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+                "mimeType": "application/zip",
+                "size": 204800
+              },
+              "bundleCheck": "ok",
+              "firstSeenAt": "2026-12-24T10:00:00Z",
+              "updatedAt": "2026-12-25T10:00:00Z"
+            }
+          },
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+            "status": "invalid"
+          },
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+            "status": "unavailable"
+          },
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+            "status": "deleted"
+          },
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+            "status": "hidden",
+            "reason": "spam"
+          },
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+            "status": "not-found"
+          }
+        ]
+      }
+    },
+    {
+      "name": "getEditors: valid/fifty-addresses",
+      "type": "org.example.registry.getEditors",
+      "part": "params",
+      "valid": true,
+      "value": {
+        "uris": [
+          "at://did:plc:ana/org.example.layer.editor/3lab0",
+          "at://did:plc:ana/org.example.layer.editor/3lab1",
+          "at://did:plc:ana/org.example.layer.editor/3lab2",
+          "at://did:plc:ana/org.example.layer.editor/3lab3",
+          "at://did:plc:ana/org.example.layer.editor/3lab4",
+          "at://did:plc:ana/org.example.layer.editor/3lab5",
+          "at://did:plc:ana/org.example.layer.editor/3lab6",
+          "at://did:plc:ana/org.example.layer.editor/3lab7",
+          "at://did:plc:ana/org.example.layer.editor/3lab8",
+          "at://did:plc:ana/org.example.layer.editor/3lab9",
+          "at://did:plc:ana/org.example.layer.editor/3lab10",
+          "at://did:plc:ana/org.example.layer.editor/3lab11",
+          "at://did:plc:ana/org.example.layer.editor/3lab12",
+          "at://did:plc:ana/org.example.layer.editor/3lab13",
+          "at://did:plc:ana/org.example.layer.editor/3lab14",
+          "at://did:plc:ana/org.example.layer.editor/3lab15",
+          "at://did:plc:ana/org.example.layer.editor/3lab16",
+          "at://did:plc:ana/org.example.layer.editor/3lab17",
+          "at://did:plc:ana/org.example.layer.editor/3lab18",
+          "at://did:plc:ana/org.example.layer.editor/3lab19",
+          "at://did:plc:ana/org.example.layer.editor/3lab20",
+          "at://did:plc:ana/org.example.layer.editor/3lab21",
+          "at://did:plc:ana/org.example.layer.editor/3lab22",
+          "at://did:plc:ana/org.example.layer.editor/3lab23",
+          "at://did:plc:ana/org.example.layer.editor/3lab24",
+          "at://did:plc:ana/org.example.layer.editor/3lab25",
+          "at://did:plc:ana/org.example.layer.editor/3lab26",
+          "at://did:plc:ana/org.example.layer.editor/3lab27",
+          "at://did:plc:ana/org.example.layer.editor/3lab28",
+          "at://did:plc:ana/org.example.layer.editor/3lab29",
+          "at://did:plc:ana/org.example.layer.editor/3lab30",
+          "at://did:plc:ana/org.example.layer.editor/3lab31",
+          "at://did:plc:ana/org.example.layer.editor/3lab32",
+          "at://did:plc:ana/org.example.layer.editor/3lab33",
+          "at://did:plc:ana/org.example.layer.editor/3lab34",
+          "at://did:plc:ana/org.example.layer.editor/3lab35",
+          "at://did:plc:ana/org.example.layer.editor/3lab36",
+          "at://did:plc:ana/org.example.layer.editor/3lab37",
+          "at://did:plc:ana/org.example.layer.editor/3lab38",
+          "at://did:plc:ana/org.example.layer.editor/3lab39",
+          "at://did:plc:ana/org.example.layer.editor/3lab40",
+          "at://did:plc:ana/org.example.layer.editor/3lab41",
+          "at://did:plc:ana/org.example.layer.editor/3lab42",
+          "at://did:plc:ana/org.example.layer.editor/3lab43",
+          "at://did:plc:ana/org.example.layer.editor/3lab44",
+          "at://did:plc:ana/org.example.layer.editor/3lab45",
+          "at://did:plc:ana/org.example.layer.editor/3lab46",
+          "at://did:plc:ana/org.example.layer.editor/3lab47",
+          "at://did:plc:ana/org.example.layer.editor/3lab48",
+          "at://did:plc:ana/org.example.layer.editor/3lab49"
+        ]
+      }
+    },
+    {
+      "name": "getEditors: valid/not-found-in-order (params)",
+      "type": "org.example.registry.getEditors",
+      "part": "params",
+      "valid": true,
+      "value": {
+        "uris": [
+          "at://did:plc:ana/org.example.layer.editor/3lab2c",
+          "at://did:plc:ana/org.example.layer.editor/3lab9d",
+          "at://did:plc:ana/org.example.layer.editor/3labzz"
+        ]
+      }
+    },
+    {
+      "name": "getEditors: valid/not-found-in-order (output)",
+      "type": "org.example.registry.getEditors",
+      "part": "output",
+      "valid": true,
+      "value": {
+        "editors": [
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+            "status": "active",
+            "active": {
+              "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+              "publisher": "did:plc:ana",
+              "handle": "ana.example.com",
+              "name": "Plain editor",
+              "version": "1.2.0",
+              "collections": [
+                "site.standard.document"
+              ],
+              "bodyFormats": [
+                "at.markpub.markdown"
+              ],
+              "description": "Writes articles in Markdown.",
+              "homepage": "https://editor.example.com/",
+              "bundle": {
+                "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+                "mimeType": "application/zip",
+                "size": 204800
+              },
+              "bundleCheck": "ok",
+              "firstSeenAt": "2026-12-24T10:00:00Z",
+              "updatedAt": "2026-12-25T10:00:00Z"
+            }
+          },
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab9d",
+            "status": "not-found"
+          },
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3labzz",
+            "status": "hidden",
+            "reason": "code-mismatch"
+          }
+        ]
+      }
+    },
+    {
+      "name": "getEditors: valid/one-address",
+      "type": "org.example.registry.getEditors",
+      "part": "params",
+      "valid": true,
+      "value": {
+        "uris": [
+          "at://did:plc:ana/org.example.layer.editor/3lab0"
+        ]
+      }
+    },
+    {
+      "name": "listEditorVersions: invalid/limit-too-high",
+      "type": "org.example.registry.listEditorVersions",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "limit": 101
+      }
+    },
+    {
+      "name": "listEditorVersions: invalid/limit-zero",
+      "type": "org.example.registry.listEditorVersions",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "limit": 0
+      }
+    },
+    {
+      "name": "listEditorVersions: invalid/no-address",
+      "type": "org.example.registry.listEditorVersions",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {}
+    },
+    {
+      "name": "listEditorVersions: invalid/version-without-mark",
+      "type": "org.example.registry.listEditorVersions",
+      "part": "output",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "versions": [
+          {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "version": "1.2.0",
+            "bundleCid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+            "bundleSize": 204800,
+            "collections": [
+              "site.standard.document"
+            ],
+            "seenAt": "2026-12-25T10:00:00Z",
+            "bundleChangedWithoutVersion": true
+          }
+        ]
+      }
+    },
+    {
+      "name": "listEditorVersions: valid/first-page",
+      "type": "org.example.registry.listEditorVersions",
+      "part": "params",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c"
+      }
+    },
+    {
+      "name": "listEditorVersions: valid/one-version (params)",
+      "type": "org.example.registry.listEditorVersions",
+      "part": "params",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "limit": 1,
+        "cursor": "abc"
+      }
+    },
+    {
+      "name": "listEditorVersions: valid/one-version (output)",
+      "type": "org.example.registry.listEditorVersions",
+      "part": "output",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "versions": [
+          {
+            "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+            "version": "1.2.0",
+            "bundleCid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+            "bundleSize": 204800,
+            "collections": [
+              "site.standard.document"
+            ],
+            "seenAt": "2026-12-25T10:00:00Z",
+            "bundleChangedWithoutVersion": true,
+            "collectionsChanged": false
+          }
+        ],
+        "cursor": "def"
+      }
+    },
+    {
+      "name": "searchEditors: invalid/collection-not-a-type-name",
+      "type": "org.example.registry.searchEditors",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "collection": "articles"
+      }
+    },
+    {
+      "name": "searchEditors: invalid/limit-too-high",
+      "type": "org.example.registry.searchEditors",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "limit": 101
+      }
+    },
+    {
+      "name": "searchEditors: invalid/limit-zero",
+      "type": "org.example.registry.searchEditors",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "limit": 0
+      }
+    },
+    {
+      "name": "searchEditors: invalid/no-editors",
+      "type": "org.example.registry.searchEditors",
+      "part": "output",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "cursor": "abc"
+      }
+    },
+    {
+      "name": "searchEditors: valid/all-filters",
+      "type": "org.example.registry.searchEditors",
+      "part": "params",
+      "valid": true,
+      "value": {
+        "collection": "site.standard.document",
+        "bodyFormat": "at.markpub.markdown",
+        "q": "markdown",
+        "limit": 100,
+        "cursor": "abc"
+      }
+    },
+    {
+      "name": "searchEditors: valid/no-parameter",
+      "type": "org.example.registry.searchEditors",
+      "part": "params",
+      "valid": true,
+      "value": {}
+    },
+    {
+      "name": "searchEditors: valid/results",
+      "type": "org.example.registry.searchEditors",
+      "part": "output",
+      "valid": true,
+      "value": {
+        "editors": [
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+            "status": "active",
+            "active": {
+              "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+              "publisher": "did:plc:ana",
+              "handle": "ana.example.com",
+              "name": "Plain editor",
+              "version": "1.2.0",
+              "collections": [
+                "site.standard.document"
+              ],
+              "bodyFormats": [
+                "at.markpub.markdown"
+              ],
+              "description": "Writes articles in Markdown.",
+              "homepage": "https://editor.example.com/",
+              "bundle": {
+                "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+                "mimeType": "application/zip",
+                "size": 204800
+              },
+              "bundleCheck": "ok",
+              "firstSeenAt": "2026-12-24T10:00:00Z",
+              "updatedAt": "2026-12-25T10:00:00Z"
+            }
+          },
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab9d",
+            "status": "active",
+            "active": {
+              "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+              "publisher": "did:plc:ana",
+              "name": "Plain editor",
+              "version": "1.2.0",
+              "collections": [
+                "site.standard.document"
+              ],
+              "bundle": {
+                "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+                "mimeType": "application/zip",
+                "size": 204800
+              },
+              "bundleCheck": "ok",
+              "firstSeenAt": "2026-12-24T10:00:00Z",
+              "updatedAt": "2026-12-25T10:00:00Z"
+            }
+          }
+        ],
+        "cursor": "abc"
+      }
+    },
+    {
+      "name": "rule: unknown extra field",
+      "type": "org.example.registry.defs",
+      "part": "editorResult",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "status": "hidden",
+        "checkedAt": "2026-12-25T10:00:00Z"
+      }
+    },
+    {
+      "name": "rule: hidden with a name",
+      "type": "org.example.registry.defs",
+      "part": "editorResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "status": "hidden",
+        "name": "Plain editor"
+      }
+    },
+    {
+      "name": "rule: hidden with the active part",
+      "type": "org.example.registry.defs",
+      "part": "editorResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "status": "hidden",
+        "active": {
+          "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "publisher": "did:plc:ana",
+          "handle": "ana.example.com",
+          "name": "Plain editor",
+          "version": "1.2.0",
+          "collections": [
+            "site.standard.document"
+          ],
+          "bodyFormats": [
+            "at.markpub.markdown"
+          ],
+          "description": "Writes articles in Markdown.",
+          "homepage": "https://editor.example.com/",
+          "bundle": {
+            "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+            "mimeType": "application/zip",
+            "size": 204800
+          },
+          "bundleCheck": "ok",
+          "firstSeenAt": "2026-12-24T10:00:00Z",
+          "updatedAt": "2026-12-25T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "rule: active without the active part",
+      "type": "org.example.registry.defs",
+      "part": "editorResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "status": "active"
+      }
+    },
+    {
+      "name": "rule: active with a reason",
+      "type": "org.example.registry.defs",
+      "part": "editorResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+        "status": "active",
+        "active": {
+          "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "publisher": "did:plc:ana",
+          "handle": "ana.example.com",
+          "name": "Plain editor",
+          "version": "1.2.0",
+          "collections": [
+            "site.standard.document"
+          ],
+          "bodyFormats": [
+            "at.markpub.markdown"
+          ],
+          "description": "Writes articles in Markdown.",
+          "homepage": "https://editor.example.com/",
+          "bundle": {
+            "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+            "mimeType": "application/zip",
+            "size": 204800
+          },
+          "bundleCheck": "ok",
+          "firstSeenAt": "2026-12-24T10:00:00Z",
+          "updatedAt": "2026-12-25T10:00:00Z"
+        },
+        "reason": "spam"
+      }
+    },
+    {
+      "name": "rule: hidden with a name in a response",
+      "type": "org.example.registry.getEditors",
+      "part": "output",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "editors": [
+          {
+            "uri": "at://did:plc:ana/org.example.layer.editor/3lab2c",
+            "status": "hidden",
+            "name": "Plain editor"
+          }
+        ]
+      }
+    }
+  ]
+}

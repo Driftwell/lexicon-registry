@@ -6,3 +6,4 @@ export * from './editor.js';
 export * from './images.js';
 export * from './license.js';
 export * from './origin.js';
+export * from './registry.js';

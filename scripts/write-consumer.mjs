@@ -48,6 +48,57 @@ function setup() {
   });
 }
 
+/** The validator of each part of a query, as a consumer writes it after the name. */
+const QUERY_PARTS = { params: '$params', output: '$output.schema' };
+
+/**
+ * The lines that check one type: its name constant and its examples. Records and
+ * objects are validated by their main definition, queries part by part, and
+ * Lexicons with only definitions by each definition.
+ *
+ * @param {any} doc
+ * @param {string} name
+ */
+function typeAssertions(doc, name) {
+  const main = doc.defs.main?.type;
+  const folder = join(root, 'packages/lexicons/examples', doc.id);
+  const lines = [];
+  let valid = 0;
+
+  for (const kind of ['valid', 'invalid']) {
+    for (const file of listFiles(join(folder, kind))) {
+      const parts = file.split('/');
+      // Files in folders are examples of other definitions than main.
+      if (parts.length !== (main === undefined ? 2 : 1)) continue;
+      const json = readJson(join(folder, kind, file));
+      /** @type {[string, unknown][]} Validator and value. */
+      const checks =
+        main === 'query'
+          ? Object.entries(json).map(([part, value]) => {
+              const validator = QUERY_PARTS[/** @type {keyof typeof QUERY_PARTS} */ (part)];
+              if (!validator) throw new Error(`${doc.id}: no validator for "${part}"`);
+              return [`${name}.${validator}`, value];
+            })
+          : main === undefined
+            ? [[`${name}.${parts[0]}`, json]]
+            : [[name, json]];
+      // Schemas that are not a main definition have no "$" helpers.
+      const method = main === 'record' || main === 'object' ? '$safeValidate' : 'safeValidate';
+      for (const [validator, value] of checks) {
+        lines.push(
+          `assert.equal(accepts((value) => ${validator}.${method}(value), ${JSON.stringify(value)}), ` +
+            `${kind === 'valid'}, ${JSON.stringify(`${doc.id} ${kind}/${file}`)});`,
+        );
+      }
+      if (kind === 'valid') valid += 1;
+    }
+  }
+  if (valid === 0) throw new Error(`${doc.id} has no valid example`);
+
+  const constant = main === 'query' ? '$lxm' : main === undefined ? '$nsid' : '$type';
+  return [`assert.equal(${name}.${constant}, ${JSON.stringify(doc.id)});`, ...lines];
+}
+
 /** One program that validates the examples of every type in the package. */
 function typeChecks() {
   const installed = join(folder ?? '', 'node_modules/@driftwell/lexicons');
@@ -61,24 +112,7 @@ function typeChecks() {
     // The name as a consumer writes it, such as "license.statement".
     const name = doc.id.slice(namespace.length + 1);
     groups.add(name.split('.')[0]);
-    const examples = join(root, 'packages/lexicons/examples', doc.id);
-    const cases = ['valid', 'invalid'].flatMap((kind) =>
-      listFiles(join(examples, kind))
-        // Files in folders are examples of other definitions than main.
-        .filter((file) => !file.includes('/'))
-        .map((file) => ({ kind, file, json: readJson(join(examples, kind, file)) })),
-    );
-    if (!cases.some(({ kind }) => kind === 'valid')) {
-      throw new Error(`${doc.id} has no valid example`);
-    }
-    return [
-      `assert.equal(${name}.$type, ${JSON.stringify(doc.id)});`,
-      ...cases.map(
-        ({ kind, file, json }) =>
-          `assert.equal(accepts((value) => ${name}.$safeValidate(value), ${JSON.stringify(json)}), ` +
-          `${kind === 'valid'}, ${JSON.stringify(`${doc.id} ${kind}/${file}`)});`,
-      ),
-    ];
+    return typeAssertions(doc, name);
   });
 
   const [first] = lexicons;

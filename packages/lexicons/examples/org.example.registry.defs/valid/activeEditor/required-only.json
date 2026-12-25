@@ -1,0 +1,15 @@
+{
+  "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+  "publisher": "did:plc:ana",
+  "name": "Plain editor",
+  "version": "1.2.0",
+  "collections": ["site.standard.document"],
+  "bundle": {
+    "cid": "bafkreifjjcie6lypi6ny7amxnfftagclbuxndqonfipmb64f2km2devei4",
+    "mimeType": "application/zip",
+    "size": 204800
+  },
+  "bundleCheck": "ok",
+  "firstSeenAt": "2026-12-24T10:00:00Z",
+  "updatedAt": "2026-12-25T10:00:00Z"
+}

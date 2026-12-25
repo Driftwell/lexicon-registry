@@ -4,8 +4,14 @@ Changes to published paths and types.
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-25
+
 ### Added
 
+- The public queries `org.example.registry.searchEditors`, `org.example.registry.getEditors` and `org.example.registry.listEditorVersions` of an editor registry, and the editor result that they share in `org.example.registry.defs` (group `registry`, state `ready`).
+- The export `isEditorResultConsistent` of `@driftwell/lexicons`, and the exports of the four types under `org.example` and `registry`.
+- Test vectors in `packages/lexicons/vectors/registry-editors/`.
+- `docs/registry-queries.md`, served by the registry site at `/docs/registry-queries`.
 - The registry site and API in `apps/registry/`, with the paths `/lexicons/<type name>`, `/docs/<name>`, `/search`, `/before-you-create`, `/api/search` and `/xrpc/com.atproto.lexicon.resolveLexicon`.
 - `docs/registry-site.md` and `scripts/test-docker.sh`.
 

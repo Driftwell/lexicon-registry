@@ -1,0 +1,118 @@
+{
+  "lexicon": 1,
+  "id": "org.example.registry.listEditorVersions",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Lists the versions of one editor that this registry has seen, newest first. Public: needs no authentication. The history starts when this registry first saw the editor, so earlier versions are missing. Only an active editor has a history here. 'active' means valid and not hidden. It does not mean reviewed, and apps SHOULD say so. The caller MUST check the bundle hash itself, and SHOULD read the record from the publisher's PDS before the first use. An editor has one record, and a new version replaces it at the same address. The PDS may then delete the old bundle, so an app keeps its own copy of the bundle that the owner approved. To notice an update, compare bundle CIDs, not version texts.",
+      "parameters": {
+        "type": "params",
+        "required": ["uri"],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Address of the editor record."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["uri", "versions"],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "versions": {
+              "type": "array",
+              "maxLength": 100,
+              "items": {
+                "type": "ref",
+                "ref": "#version"
+              }
+            },
+            "cursor": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "EditorNotAvailable",
+          "description": "The editor is not 'active', or the registry does not know it. getEditors gives its status."
+        }
+      ]
+    },
+    "version": {
+      "type": "object",
+      "description": "One version that the registry has seen. The two marks compare it with the version seen before it, and are false for the first one seen.",
+      "required": [
+        "cid",
+        "version",
+        "bundleCid",
+        "bundleSize",
+        "collections",
+        "seenAt",
+        "bundleChangedWithoutVersion",
+        "collectionsChanged"
+      ],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the record."
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "bundleCid": {
+          "type": "string",
+          "format": "cid"
+        },
+        "bundleSize": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "In bytes."
+        },
+        "collections": {
+          "type": "array",
+          "minLength": 1,
+          "maxLength": 100,
+          "items": {
+            "type": "string",
+            "format": "nsid"
+          }
+        },
+        "seenAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When this registry saw the version."
+        },
+        "bundleChangedWithoutVersion": {
+          "type": "boolean",
+          "description": "The bundle CID changed but the version text did not."
+        },
+        "collectionsChanged": {
+          "type": "boolean",
+          "description": "The collections changed."
+        }
+      }
+    }
+  }
+}

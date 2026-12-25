@@ -22,5 +22,21 @@
   "org.example.license.statement": {
     "group": "stage-1",
     "state": "ready"
+  },
+  "org.example.registry.defs": {
+    "group": "registry",
+    "state": "ready"
+  },
+  "org.example.registry.getEditors": {
+    "group": "registry",
+    "state": "ready"
+  },
+  "org.example.registry.listEditorVersions": {
+    "group": "registry",
+    "state": "ready"
+  },
+  "org.example.registry.searchEditors": {
+    "group": "registry",
+    "state": "ready"
   }
 }

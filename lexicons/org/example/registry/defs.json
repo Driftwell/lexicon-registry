@@ -1,0 +1,152 @@
+{
+  "lexicon": 1,
+  "id": "org.example.registry.defs",
+  "defs": {
+    "editorResult": {
+      "type": "object",
+      "description": "What a registry answers about one editor. Only an 'active' result has 'active'; a result with another status MUST NOT carry it or any of its fields. The types package has the rule function isEditorResultConsistent, because the schema cannot say this. 'active' means valid and not hidden. It does not mean reviewed, and apps SHOULD say so. The caller MUST check the bundle hash itself, and SHOULD read the record from the publisher's PDS before the first use.",
+      "required": ["uri", "status"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "Address of the editor record."
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["active", "invalid", "unavailable", "deleted", "hidden", "not-found"],
+          "description": "'active' means valid and not hidden, not reviewed. 'unavailable' means that the account is not active. A caller MUST treat an unknown value as not active."
+        },
+        "active": {
+          "type": "ref",
+          "ref": "#activeEditor",
+          "description": "Present if and only if the status is 'active'."
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": [
+            "malware-or-phishing",
+            "impersonation",
+            "spam",
+            "illegal-content",
+            "code-mismatch"
+          ],
+          "description": "A public reason for a status other than 'active'. An 'active' result MUST NOT have one. The known values are those for 'hidden'."
+        }
+      }
+    },
+    "activeEditor": {
+      "type": "object",
+      "description": "The content of an active editor, from its record and from the registry. 'active' means valid and not hidden. It does not mean reviewed, and apps SHOULD say so. The caller MUST check the bundle hash itself, and SHOULD read the record from the publisher's PDS before the first use. An editor has one record, and a new version replaces it at the same address. The PDS may then delete the old bundle, so an app keeps its own copy of the bundle that the owner approved. To notice an update, compare bundle CIDs, not version texts.",
+      "required": [
+        "cid",
+        "publisher",
+        "name",
+        "version",
+        "collections",
+        "bundle",
+        "bundleCheck",
+        "firstSeenAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the record."
+        },
+        "publisher": {
+          "type": "string",
+          "format": "did",
+          "description": "The account that holds the record."
+        },
+        "handle": {
+          "type": "string",
+          "format": "handle",
+          "description": "Handle of the publisher. Absent when the registry cannot verify it."
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 640,
+          "maxGraphemes": 64
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "collections": {
+          "type": "array",
+          "minLength": 1,
+          "maxLength": 100,
+          "items": {
+            "type": "string",
+            "format": "nsid"
+          },
+          "description": "The record types that the editor creates or changes."
+        },
+        "bodyFormats": {
+          "type": "array",
+          "maxLength": 100,
+          "items": {
+            "type": "string",
+            "format": "nsid"
+          },
+          "description": "The body formats that the editor supports."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 3000,
+          "maxGraphemes": 300
+        },
+        "homepage": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048,
+          "description": "A web page about the editor. An app MUST link to it only if it is an 'https:' URL."
+        },
+        "bundle": {
+          "type": "ref",
+          "ref": "#editorBundle"
+        },
+        "bundleCheck": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["pending", "ok", "mismatch", "missing"],
+          "description": "The registry's own check of the bundle. It does not replace the check of the caller."
+        },
+        "firstSeenAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When this registry first saw the editor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When this registry last saw the editor change."
+        }
+      }
+    },
+    "editorBundle": {
+      "type": "object",
+      "description": "The web app as a file in the account of the publisher. The caller MUST check that its hash matches the CID.",
+      "required": ["cid", "mimeType", "size"],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid"
+        },
+        "mimeType": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "In bytes."
+        }
+      }
+    }
+  }
+}

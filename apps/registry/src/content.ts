@@ -19,6 +19,22 @@ const RULES: Record<string, { document: DocumentName; sections?: string[] }> = {
   'layer.editor': { document: 'public-records', sections: ['Editor listing'] },
   'content.images': { document: 'images' },
   'content.addressProof': { document: 'address-proof' },
+  'registry.defs': {
+    document: 'registry-queries',
+    sections: ['Editor result', 'Rules for callers'],
+  },
+  'registry.searchEditors': {
+    document: 'registry-queries',
+    sections: ['Search editors', 'Rules for callers'],
+  },
+  'registry.getEditors': {
+    document: 'registry-queries',
+    sections: ['Get editors', 'Rules for callers'],
+  },
+  'registry.listEditorVersions': {
+    document: 'registry-queries',
+    sections: ['List editor versions', 'Rules for callers'],
+  },
 };
 
 export interface Example {

@@ -7,6 +7,7 @@ export const DOCUMENTS = [
   'public-records',
   'images',
   'address-proof',
+  'registry-queries',
   'conventions',
   'reuse',
 ] as const;
