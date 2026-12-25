@@ -8,6 +8,7 @@ export * from './images.js';
 export * from './license.js';
 export * from './origin.js';
 export * from './registry.js';
+export * from './vouch.js';
 export {
   formatEntityUri,
   InvalidEntityUriError,

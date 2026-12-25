@@ -1,0 +1,64 @@
+{
+  "lexicon": 1,
+  "id": "org.example.vouch.getCounts",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Gets the number of vouches that accounts have received. Public: needs no authentication. The number counts valid vouches (accepted, unexpired, at most one year long, not about their own author), one per voucher. It is the same for everyone and MUST NOT depend on anyone's ignore list. It does not prove that the account is a real person, because accounts can vouch for each other. Returns no names.",
+      "parameters": {
+        "type": "params",
+        "required": ["accounts"],
+        "properties": {
+          "accounts": {
+            "type": "array",
+            "minLength": 1,
+            "maxLength": 50,
+            "items": {
+              "type": "string",
+              "format": "did"
+            }
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["counts"],
+          "properties": {
+            "counts": {
+              "type": "array",
+              "maxLength": 50,
+              "items": {
+                "type": "ref",
+                "ref": "#accountCount"
+              },
+              "description": "One for each requested account, in the order asked, repeats included."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "TemporarilyUnavailable",
+          "description": "The vouch index is being built or rebuilt. HTTP status 503, with a Retry-After header when the time can be estimated. The whole call fails: a service never returns zero, an empty result or a partial number while the index is incomplete. Apps MUST NOT show it as zero or 'no vouches'; they show nothing, or that vouches cannot be loaded now."
+        }
+      ]
+    },
+    "accountCount": {
+      "type": "object",
+      "required": ["account", "count"],
+      "properties": {
+        "account": {
+          "type": "string",
+          "format": "did"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Vouchers with a valid vouch for the account."
+        }
+      }
+    }
+  }
+}

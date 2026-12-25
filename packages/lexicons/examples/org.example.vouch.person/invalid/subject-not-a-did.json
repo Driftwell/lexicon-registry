@@ -1,0 +1,7 @@
+{
+  "$type": "org.example.vouch.person",
+  "subject": "ben.example.com",
+  "basis": "in-person",
+  "createdAt": "2026-12-23T10:00:00Z",
+  "expiresAt": "2027-12-23T10:00:00Z"
+}

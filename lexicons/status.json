@@ -42,5 +42,25 @@
   "org.example.registry.searchEditors": {
     "group": "registry",
     "state": "ready"
+  },
+  "org.example.vouch.accept": {
+    "group": "vouch",
+    "state": "ready"
+  },
+  "org.example.vouch.getCounts": {
+    "group": "vouch",
+    "state": "ready"
+  },
+  "org.example.vouch.getPaths": {
+    "group": "vouch",
+    "state": "ready"
+  },
+  "org.example.vouch.ignore": {
+    "group": "vouch",
+    "state": "ready"
+  },
+  "org.example.vouch.person": {
+    "group": "vouch",
+    "state": "ready"
   }
 }

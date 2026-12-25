@@ -9,6 +9,7 @@ export const DOCUMENTS = [
   'address-proof',
   'entity-uri',
   'registry-queries',
+  'vouches',
   'conventions',
   'reuse',
 ] as const;

@@ -1,0 +1,6 @@
+{
+  "$type": "org.example.vouch.person",
+  "subject": "did:plc:ben",
+  "basis": "in-person",
+  "createdAt": "2026-12-23T10:00:00Z"
+}

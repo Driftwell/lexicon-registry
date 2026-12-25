@@ -1,0 +1,8 @@
+{
+  "$type": "org.example.vouch.accept",
+  "vouch": {
+    "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+    "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y"
+  },
+  "createdAt": "2026-12-23T11:00:00Z"
+}

@@ -71,7 +71,9 @@ Each Lexicon needs both kinds under `packages/lexicons/examples/<type name>/`. T
 | `valid/<name>.json`, `invalid/<name>.json` | A value of `main`. A record includes its `$type` |
 | `valid/<def>/<name>.json`, `invalid/<def>/<name>.json` | A value of another definition |
 
-For a query, procedure or subscription, a `main` example is an object with one or more of `params`, `input`, `output` and `message`. An invalid one should be wrong in the way its file name says, and right otherwise, or it proves little.
+For a query, procedure or subscription, a `main` example is an object with one or more of `params`, `input`, `output`, `message` and `error`. An invalid one should be wrong in the way its file name says, and right otherwise, or it proves little. `bash scripts/test-install.sh` expects every part of an invalid example to be refused, so give an invalid example only the wrong part.
+
+An `error` part shows an error response, `{"error": <name>, "message"?: <text>}`. It is accepted only when the Lexicon declares that error name.
 
 A permission set has no value to validate, so the check fails on one. The first task that adds one has to decide how to check it.
 

@@ -77,6 +77,17 @@ describe('pages of our Lexicons', () => {
     expect(document.text).toContain('Address of a private item');
   });
 
+  it('shows a vouch query with the rules of vouches', async () => {
+    const { status, text } = await get(`/lexicons/${ourType('vouch.getPaths')}`);
+    expect(status).toBe(200);
+    for (const part of ['Who may ask', 'TemporarilyUnavailable', 'Which vouches count']) {
+      expect(text).toContain(part);
+    }
+    const document = await get('/docs/vouches');
+    expect(document.status).toBe(200);
+    expect(document.text).toContain('Count each voucher once');
+  });
+
   it('answers 404 for an unknown type', async () => {
     expect((await get('/lexicons/com.other.thing')).status).toBe(404);
   });

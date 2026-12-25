@@ -16,7 +16,30 @@ const PARTS = {
   input: (module) => module.$input?.schema,
   output: (module) => module.$output?.schema,
   message: (module) => module.$message,
+  error: (module) => errorSchema(module.main?.errors),
 };
+
+/**
+ * The validator of an error response that shows one of the errors that a method
+ * declares: `{"error": <name>, "message"?: <text>}` and nothing else.
+ *
+ * @param {readonly string[] | undefined} errors
+ */
+function errorSchema(errors) {
+  if (!errors?.length) return undefined;
+  return {
+    /** @param {any} value */
+    safeValidate: (value) => ({
+      success:
+        typeof value === 'object' &&
+        value !== null &&
+        errors.includes(value.error) &&
+        Object.entries(value).every(
+          ([key, item]) => key === 'error' || (key === 'message' && typeof item === 'string'),
+        ),
+    }),
+  };
+}
 
 /**
  * Whether the validators accept an example. Throws if nothing can validate it.

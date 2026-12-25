@@ -1,0 +1,34 @@
+{
+  "params": {
+    "viewer": "did:plc:ana",
+    "account": "did:plc:ben"
+  },
+  "output": {
+    "paths": [
+      {
+        "steps": [
+          {
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c3333333",
+              "cid": "bafyreie7jzhtbewlr36cseav74vbgvxswlwoylcvawc2rqqemz2bgskvs4"
+            },
+            "acceptance": {
+              "uri": "at://did:plc:cleo/org.example.vouch.accept/3lab2c3333333",
+              "cid": "bafyreia4ucchcxiv5l5acbcxsdy2qpcphdqf6pwju5xapziupiqptvmgze"
+            }
+          },
+          {
+            "vouch": {
+              "uri": "at://did:plc:cleo/org.example.vouch.person/3lab2c4444444",
+              "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y"
+            },
+            "acceptance": {
+              "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c4444444",
+              "cid": "bafyreiaqvlpwdpntxybbig7weakem2bgxqd7yh4kdmjmtvn2zcwuchermm"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "lexicon": 1,
+  "id": "org.example.vouch.getPaths",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Gets the valid, accepted vouches that connect a viewer to an account: the viewer vouched for it (one step), or someone the viewer vouched for did (two steps). Needs service authentication: the token's issuer MUST equal 'viewer'. Every other caller, with or without a token, gets the same 'Forbidden' error, checked before anything else about the data. Paths through a voucher that the viewer ignores are omitted without a sign; the viewer's own vouch for that account stays. No paths is a normal empty result. Returns the records, so that the caller can check them. It gives no score and does not verify that anyone is human.",
+      "parameters": {
+        "type": "params",
+        "required": ["viewer", "account"],
+        "properties": {
+          "viewer": {
+            "type": "string",
+            "format": "did",
+            "description": "The account that looks. The caller must be it, or act for it."
+          },
+          "account": {
+            "type": "string",
+            "format": "did",
+            "description": "The account that is looked at."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["paths"],
+          "properties": {
+            "paths": {
+              "type": "array",
+              "maxLength": 100,
+              "items": {
+                "type": "ref",
+                "ref": "#path"
+              }
+            },
+            "cursor": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "Forbidden",
+          "description": "HTTP status 403. The caller is not the viewer, or sent no valid token."
+        },
+        {
+          "name": "TemporarilyUnavailable",
+          "description": "The vouch index is being built or rebuilt. HTTP status 503, with a Retry-After header when the time can be estimated. The whole call fails: a service never returns zero, an empty result or a partial number while the index is incomplete. Apps MUST NOT show it as zero or 'no vouches'; they show nothing, or that vouches cannot be loaded now. Only an authorized caller gets it; others get 'Forbidden'."
+        }
+      ]
+    },
+    "path": {
+      "type": "object",
+      "description": "A chain of vouches from the viewer to the account.",
+      "required": ["steps"],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minLength": 1,
+          "maxLength": 2,
+          "items": {
+            "type": "ref",
+            "ref": "#step"
+          },
+          "description": "In order: the first vouch is by the viewer, the last one is for the account."
+        }
+      }
+    },
+    "step": {
+      "type": "object",
+      "description": "One vouch and its acceptance. The voucher is the account in 'vouch.uri'.",
+      "required": ["vouch", "acceptance"],
+      "properties": {
+        "vouch": {
+          "type": "ref",
+          "ref": "com.atproto.repo.strongRef",
+          "description": "The vouch.person record."
+        },
+        "acceptance": {
+          "type": "ref",
+          "ref": "com.atproto.repo.strongRef",
+          "description": "The vouch.accept record."
+        }
+      }
+    }
+  }
+}

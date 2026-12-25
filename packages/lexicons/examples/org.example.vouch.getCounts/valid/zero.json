@@ -1,0 +1,13 @@
+{
+  "params": {
+    "accounts": ["did:plc:ben"]
+  },
+  "output": {
+    "counts": [
+      {
+        "account": "did:plc:ben",
+        "count": 0
+      }
+    ]
+  }
+}

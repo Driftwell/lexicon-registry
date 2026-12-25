@@ -1,0 +1,7 @@
+{
+  "params": {
+    "viewer": "did:plc:ana",
+    "account": "did:plc:ben",
+    "limit": 101
+  }
+}

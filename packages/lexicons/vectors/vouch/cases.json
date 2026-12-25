@@ -1,0 +1,467 @@
+{
+  "cases": [
+    {
+      "name": "accepted vouch",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "valid"
+    },
+    {
+      "name": "a millisecond before it expires",
+      "now": "2027-12-23T09:59:59.999Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "valid"
+    },
+    {
+      "name": "at the time it expires",
+      "now": "2027-12-23T10:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "expired"
+    },
+    {
+      "name": "after it expired",
+      "now": "2028-06-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "expired"
+    },
+    {
+      "name": "13 months",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreiagwx52bewettmsaxehqsnc23d6h7fn4rwi6eodk2extg5hgdomaq",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2028-01-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreiagwx52bewettmsaxehqsnc23d6h7fn4rwi6eodk2extg5hgdomaq"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "too-long"
+    },
+    {
+      "name": "a second more than a year",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreiemfpfsfk5mkvaqhbbzkoogmm6w4rl3r6h54gv4q6o57olrrm7wvi",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2027-12-23T10:00:01Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreiemfpfsfk5mkvaqhbbzkoogmm6w4rl3r6h54gv4q6o57olrrm7wvi"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "too-long"
+    },
+    {
+      "name": "a year from 29 February",
+      "now": "2028-03-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreigre2td6fzb52eag43zsgn7v67zn5dxepdfunu2htqip3qypokvtq",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2028-02-29T10:00:00Z",
+          "expiresAt": "2029-02-28T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreigre2td6fzb52eag43zsgn7v67zn5dxepdfunu2htqip3qypokvtq"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "valid"
+    },
+    {
+      "name": "a second more than a year from 29 February",
+      "now": "2028-03-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreiay57alhn2r252tpajfgymahehqmuz6vd3wn6kikhr4nbvpbzhhtu",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2028-02-29T10:00:00Z",
+          "expiresAt": "2029-02-28T10:00:01Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreiay57alhn2r252tpajfgymahehqmuz6vd3wn6kikhr4nbvpbzhhtu"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "too-long"
+    },
+    {
+      "name": "created 5 minutes ahead",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreiewt3gak2uxhquayzl5hmsyrlhm7cgozc64hthwkwgaq5pacdxcv4",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2027-01-01T00:05:00Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreiewt3gak2uxhquayzl5hmsyrlhm7cgozc64hthwkwgaq5pacdxcv4"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "valid"
+    },
+    {
+      "name": "created more than 5 minutes ahead",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreidcrkedhcr64zueik5s5wr4iet6mxjcysyo2ijit3qxpjudhomze4",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2027-01-01T00:05:01Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreidcrkedhcr64zueik5s5wr4iet6mxjcysyo2ijit3qxpjudhomze4"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "not-yet-valid"
+    },
+    {
+      "name": "dated a year ahead",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreihsozu5dzk4vs72cl3dvazoyhpqsduoitbc4mdpnn54ny5aj7hhbq",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2028-01-01T00:00:00Z",
+          "expiresAt": "2029-01-01T00:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreihsozu5dzk4vs72cl3dvazoyhpqsduoitbc4mdpnn54ny5aj7hhbq"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "not-yet-valid"
+    },
+    {
+      "name": "no acceptance",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [],
+      "result": "not-accepted"
+    },
+    {
+      "name": "acceptance of an older version",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreid2pdqtlonc4t3vgjrhg2ovgrova3luhrlqh7fodl2twixoboosxa"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "not-accepted"
+    },
+    {
+      "name": "acceptance from another account",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:cleo/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "not-accepted"
+    },
+    {
+      "name": "the right acceptance after a wrong one",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ben",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:cleo/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        },
+        {
+          "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "valid"
+    },
+    {
+      "name": "vouch for its own author",
+      "now": "2027-01-01T00:00:00Z",
+      "vouch": {
+        "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+        "cid": "bafyreigse5onh46tk5gqzxjuojf7elpsdcuahndrn36cwdbyhwm47mqs2y",
+        "record": {
+          "$type": "org.example.vouch.person",
+          "subject": "did:plc:ana",
+          "basis": "in-person",
+          "createdAt": "2026-12-23T10:00:00Z",
+          "expiresAt": "2027-12-23T10:00:00Z"
+        }
+      },
+      "acceptances": [
+        {
+          "uri": "at://did:plc:ana/org.example.vouch.accept/3lab2c3333333",
+          "record": {
+            "$type": "org.example.vouch.accept",
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreigse5onh46tk5gqzxjuojf7elpsdcuahndrn36cwdbyhwm47mqs2y"
+            },
+            "createdAt": "2026-12-23T11:00:00Z"
+          }
+        }
+      ],
+      "result": "self-vouch"
+    }
+  ]
+}

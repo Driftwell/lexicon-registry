@@ -84,6 +84,7 @@ describe('checking examples', () => {
       $params: l.params({ limit: l.integer() }),
       $output: l.jsonPayload({ text: l.string() }),
       name: l.string({ maxLength: 3 }),
+      main: { errors: ['Forbidden'] },
     });
     const method = (kind: string, examples: Record<string, unknown>) => {
       sample.write('lexicons/net/sample/note/getPost.json', {
@@ -105,6 +106,24 @@ describe('checking examples', () => {
         'invalid/name/d.json': '"abcd"',
       });
       expect(problems).toEqual([]);
+    });
+
+    it('accepts an error that the method declares', async () => {
+      const problems = await method('query', {
+        'valid/a.json': { params: { limit: 1 }, error: { error: 'Forbidden' } },
+        'valid/b.json': { error: { error: 'Forbidden', message: 'No' } },
+        'invalid/c.json': { error: { error: 'Forbidden', message: 1 } },
+        'invalid/d.json': { error: { error: 'Forbidden', paths: [] } },
+      });
+      expect(problems).toEqual([]);
+    });
+
+    it.each(['Undeclared', undefined])('refuses the error %s', async (error) => {
+      const problems = await method('query', {
+        'valid/a.json': { error: { error } },
+        'invalid/b.json': { params: {} },
+      });
+      expect(problems).toEqual([`${nsid}/valid/a.json: rejected, but is under valid/`]);
     });
 
     it.each([

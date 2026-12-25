@@ -1,0 +1,24 @@
+{
+  "params": {
+    "viewer": "did:plc:ana",
+    "account": "did:plc:ben"
+  },
+  "output": {
+    "paths": [
+      {
+        "steps": [
+          {
+            "vouch": {
+              "uri": "at://did:plc:ana/org.example.vouch.person/3lab2c2222222",
+              "cid": "bafyreibsinuhcjqi73sff5j3xepobpzspi6yh66f5yd7eha6m3wvsakv2y"
+            },
+            "acceptance": {
+              "uri": "at://did:plc:ben/org.example.vouch.accept/3lab2c2222222",
+              "cid": "bafyreidnxn4xy36yd365kniwhndfaghuvj6dzwwzuvpszhkfxlgjpjsxbq"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

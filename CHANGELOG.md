@@ -4,6 +4,17 @@ Changes to published paths and types.
 
 ## Unreleased
 
+## 0.4.0 - 2026-12-25
+
+### Added
+
+- The records `org.example.vouch.person`, `org.example.vouch.accept` and the private item `org.example.vouch.ignore` (group `vouch`, state `ready`).
+- The queries `org.example.vouch.getPaths`, for the viewer only, and `org.example.vouch.getCounts`, public, both with the error `TemporarilyUnavailable` (group `vouch`, state `ready`).
+- The exports `checkVouch`, `vouchExpiryLimit`, `VouchCheck`, `VouchToCheck` and `AcceptanceToCheck` of `@driftwell/lexicons`, and the exports of the five types under `org.example` and `vouch`.
+- Test vectors in `packages/lexicons/vectors/vouch/`.
+- `docs/vouches.md`, served by the registry site at `/docs/vouches`.
+- Examples of a method can show one of its errors in an `error` part.
+
 ## 0.3.0 - 2026-12-25
 
 ### Added

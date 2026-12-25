@@ -1,0 +1,10 @@
+{
+  "params": {
+    "viewer": "did:plc:ana",
+    "account": "did:plc:ben"
+  },
+  "error": {
+    "error": "Forbidden",
+    "message": "Only the viewer may ask for these paths."
+  }
+}

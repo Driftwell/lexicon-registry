@@ -36,6 +36,17 @@ const RULES: Record<string, { document: DocumentName; sections?: string[] }> = {
     document: 'registry-queries',
     sections: ['List editor versions', 'Rules for callers'],
   },
+  'vouch.person': { document: 'vouches', sections: ['Vouch record', 'Which vouches count'] },
+  'vouch.accept': { document: 'vouches', sections: ['Acceptance', 'Which vouches count'] },
+  'vouch.ignore': { document: 'vouches', sections: ['Ignored vouchers'] },
+  'vouch.getPaths': {
+    document: 'vouches',
+    sections: ['Paths', 'While the index is not ready', 'Which vouches count'],
+  },
+  'vouch.getCounts': {
+    document: 'vouches',
+    sections: ['Counts', 'While the index is not ready', 'Which vouches count'],
+  },
 };
 
 export interface Example {

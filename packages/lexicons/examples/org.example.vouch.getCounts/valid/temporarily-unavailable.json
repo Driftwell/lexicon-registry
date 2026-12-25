@@ -1,0 +1,9 @@
+{
+  "params": {
+    "accounts": ["did:plc:ben", "did:plc:cleo", "did:plc:dana"]
+  },
+  "error": {
+    "error": "TemporarilyUnavailable",
+    "message": "The vouch index is being rebuilt."
+  }
+}

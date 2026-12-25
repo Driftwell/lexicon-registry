@@ -1,0 +1,26 @@
+{
+  "lexicon": 1,
+  "id": "org.example.vouch.accept",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "The acceptance of a vouch, in the account of the person vouched for. It names one version of the vouch, by URI and CID, so a vouch that was edited does not count until it is accepted again. A vouch counts only with an acceptance in the account of its 'subject'. An accepted vouch publicly links the two accounts. Deleting this record ends the vouch.",
+      "record": {
+        "type": "object",
+        "required": ["vouch", "createdAt"],
+        "properties": {
+          "vouch": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The accepted version of the vouch.person record."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "lexicon": 1,
+  "id": "org.example.vouch.ignore",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "A voucher that the owner ignores: that voucher's vouches stop counting for the owner only, and public counts do not change. This is a private item: its address starts with 'entity://', not 'at://', and it MUST NOT be written to a public repository. Readers treat two entries for one person as one.",
+      "record": {
+        "type": "object",
+        "required": ["subject", "createdAt"],
+        "properties": {
+          "subject": {
+            "type": "string",
+            "format": "did",
+            "description": "The ignored voucher."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

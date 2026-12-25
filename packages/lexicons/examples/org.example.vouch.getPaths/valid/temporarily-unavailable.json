@@ -1,0 +1,10 @@
+{
+  "params": {
+    "viewer": "did:plc:ana",
+    "account": "did:plc:ben"
+  },
+  "error": {
+    "error": "TemporarilyUnavailable",
+    "message": "The vouch index is being rebuilt."
+  }
+}

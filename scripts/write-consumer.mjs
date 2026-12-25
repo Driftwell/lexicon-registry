@@ -71,10 +71,19 @@ function typeAssertions(doc, name) {
       // Files in folders are examples of other definitions than main.
       if (parts.length !== (main === undefined ? 2 : 1)) continue;
       const json = readJson(join(folder, kind, file));
+      let schemaParts = main === 'query' ? Object.entries(json) : [];
+      if (main === 'query' && Object.hasOwn(json, 'error')) {
+        // An error has no schema: its name must be one that the query declares.
+        lines.push(
+          `assert.equal(declares(${name}.main.errors, ${JSON.stringify(json.error)}), ` +
+            `${kind === 'valid'}, ${JSON.stringify(`${doc.id} ${kind}/${file}`)});`,
+        );
+        schemaParts = schemaParts.filter(([part]) => part !== 'error');
+      }
       /** @type {[string, unknown][]} Validator and value. */
       const checks =
         main === 'query'
-          ? Object.entries(json).map(([part, value]) => {
+          ? schemaParts.map(([part, value]) => {
               const validator = QUERY_PARTS[/** @type {keyof typeof QUERY_PARTS} */ (part)];
               if (!validator) throw new Error(`${doc.id}: no validator for "${part}"`);
               return [`${name}.${validator}`, value];
@@ -133,6 +142,10 @@ function accepts(validate: (value: unknown) => { success: boolean }, json: unkno
     return false;
   }
   return validate(value).success;
+}
+
+function declares(errors: readonly string[] | undefined, value: { error: string; message?: string }): boolean {
+  return errors?.includes(value.error) ?? false;
 }
 
 assert.equal(lexicon.id, ${JSON.stringify(first.doc.id)});

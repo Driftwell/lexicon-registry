@@ -35,7 +35,7 @@ The type declarations of the `@atproto` packages need the DOM types. Set one of 
 
 ## Validate a record
 
-Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof` and `layer.editor`. Each gives the validator, the type name (`$type`) and the type (`Main`). The queries of an editor registry are under `registry` (see below).
+Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `vouch.person`, `vouch.accept` and `vouch.ignore`. Each gives the validator, the type name (`$type`) and the type (`Main`). The queries of an editor registry are under `registry`, and those of vouches under `vouch` (see below).
 
 ```ts
 import { license } from '@driftwell/lexicons';
@@ -75,6 +75,8 @@ Rules that a schema cannot hold are functions. They take data and return a resul
 | `matchImages` | Which images of a Markdown body have which item? |
 | `isHomepageUrl` | May an app link to this editor homepage? |
 | `isEditorResultConsistent` | Does the content of a registry's editor result agree with its status? |
+| `checkVouch` | Is a vouch valid at a time, with these acceptances? If not, why? |
+| `vouchExpiryLimit` | What is the latest `expiresAt` of a vouch made at this time? |
 | `isProofAddress`, `readAddressProof`, `signAddressProof`, `checkAddressProof` | Address proofs. You pass in the signing key, or the list of accepted public keys |
 
 ```ts
@@ -125,6 +127,55 @@ console.log(editors.map((editor) => editor.status));
 
 `active` means valid and not hidden, not reviewed, and apps SHOULD say so. Check the hash of a bundle yourself. The other rules for callers are in [`docs/registry-queries.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/registry-queries.md).
 
+## Vouches
+
+`vouch.person` is a public record in the account of the voucher, and `vouch.accept` its acceptance in the account of the person vouched for. A vouch counts only if `checkVouch` answers `valid`. Validate both records and compute the CID of the vouch with `recordCid` first: the function does neither. `vouch.ignore` is a private item and MUST NOT be written to a public repository.
+
+```ts
+import { checkVouch, recordCid, vouch, vouchExpiryLimit } from '@driftwell/lexicons';
+
+const createdAt = '2026-12-23T10:00:00Z';
+const record = vouch.person.$parse({
+  $type: vouch.person.$type,
+  subject: 'did:plc:ben',
+  basis: 'in-person',
+  createdAt,
+  expiresAt: vouchExpiryLimit(createdAt),
+});
+const found = {
+  uri: `at://did:plc:ana/${vouch.person.$type}/3lab2c2222222`,
+  cid: await recordCid(record),
+  record,
+};
+const acceptance = {
+  uri: `at://did:plc:ben/${vouch.accept.$type}/3lab2c3333333`,
+  record: vouch.accept.$parse({
+    $type: vouch.accept.$type,
+    vouch: { uri: found.uri, cid: found.cid },
+    createdAt,
+  }),
+};
+
+const result = checkVouch(found, [acceptance], new Date('2027-01-01T00:00:00Z'));
+if (result !== 'valid') throw new Error(result);
+```
+
+`vouch.getCounts` is public. `vouch.getPaths` needs service authentication, and only the viewer, or an app acting for them, may call it. Both answer `TemporarilyUnavailable` while the service builds its index. Never show that, or any other failed call, as zero or "no vouches":
+
+```ts
+import { Client } from '@atproto/lex';
+import { vouch } from '@driftwell/lexicons';
+
+export async function vouchCount(service: string, account: 'did:plc:ben'): Promise<string> {
+  const client = new Client({ service });
+  const result = await client.xrpcSafe(vouch.getCounts.main, { params: { accounts: [account] } });
+  if (!result.success) return 'Vouches cannot be loaded now';
+  return String(result.body.counts[0]?.count ?? 'Vouches cannot be loaded now');
+}
+```
+
+The rules are in [`docs/vouches.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/vouches.md).
+
 ## Private item addresses and CIDs
 
 A private item has the address `entity://<owner DID>/<type>/<key>`. `parseEntityUri`, `formatEntityUri` and `isEntityUri` read and write it, and refuse every other spelling. Compare two addresses as text. `recordCid` gives the CID of a record, which names one version of it. None of them uses the network.
@@ -156,6 +207,7 @@ The package holds the Lexicon JSON of our types, in the path of each type name, 
 @driftwell/lexicons/vectors/entity-uri/cases.json
 @driftwell/lexicons/vectors/entity-uri/item-uri.json
 @driftwell/lexicons/vectors/registry-editors/cases.json
+@driftwell/lexicons/vectors/vouch/cases.json
 ```
 
 ```js
