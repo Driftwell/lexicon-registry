@@ -1,0 +1,772 @@
+{
+  "cases": [
+    {
+      "name": "valid, ES256K",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.t2LWwNlw1V5VFqm-a2oAFXEk8Tnl92_oczobg-Fh9j4liqYkupER7gHdu8tASniaLf4s992Bzpcq4SIFX4Iveg",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": true,
+        "request": {
+          "iss": "did:web:tasks.example",
+          "sub": "did:plc:ana",
+          "jti": "01JFTB3K5D",
+          "expiresAt": "2026-12-25T10:05:00.000Z",
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl",
+          "types": [
+            {
+              "type": "org.example.task",
+              "access": "read",
+              "copy": "cached",
+              "reason": "To show your tasks"
+            }
+          ],
+          "methods": [
+            {
+              "name": "inboxRead",
+              "reason": "To show your mail"
+            }
+          ],
+          "unknownMethods": []
+        }
+      }
+    },
+    {
+      "name": "valid, ES256",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTYifQ.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.dyzk67xf9H-QJRxICjTPZewIPvhr1FUueiRk3KkgZ89BC-wA9cpMhxKsOiFnHkMZSQoGY2pwtukRmWZ5rEF3tQ",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zDnaekQSL8jcsepRbZ7bw6EM7sk9pUdjv8LvzSuivgwN2SYxW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": true,
+        "request": {
+          "iss": "did:web:tasks.example",
+          "sub": "did:plc:ana",
+          "jti": "01JFTB3K5D",
+          "expiresAt": "2026-12-25T10:05:00.000Z",
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl",
+          "types": [
+            {
+              "type": "org.example.task",
+              "access": "read",
+              "copy": "cached",
+              "reason": "To show your tasks"
+            }
+          ],
+          "methods": [
+            {
+              "name": "inboxRead",
+              "reason": "To show your mail"
+            }
+          ],
+          "unknownMethods": []
+        }
+      }
+    },
+    {
+      "name": "unknown permission",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9LHsibmFtZSI6ImNhbGVuZGFyUmVhZCIsInJlYXNvbiI6IlRvIHNob3cgeW91ciBjYWxlbmRhciJ9XX0.4dBDRLWLhWTvG9eZg_qLAO33eh9EcQ_LN5nhLH86Y_Vl6RmFSsVS1GIBv4Yie7hV9QZG3LyWckjEoLZ0VUE0wA",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": true,
+        "request": {
+          "iss": "did:web:tasks.example",
+          "sub": "did:plc:ana",
+          "jti": "01JFTB3K5D",
+          "expiresAt": "2026-12-25T10:05:00.000Z",
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl",
+          "types": [
+            {
+              "type": "org.example.task",
+              "access": "read",
+              "copy": "cached",
+              "reason": "To show your tasks"
+            }
+          ],
+          "methods": [
+            {
+              "name": "inboxRead",
+              "reason": "To show your mail"
+            }
+          ],
+          "unknownMethods": [
+            {
+              "name": "calendarRead",
+              "reason": "To show your calendar"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "longer than 8,000 characters",
+      "token": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "too-long"
+      }
+    },
+    {
+      "name": "two parts only",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "malformed"
+      }
+    },
+    {
+      "name": "API token used as a connect request",
+      "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJFUzI1NksifQ.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwibHhtIjoib3JnLmV4YW1wbGUubGF5ZXIubGlzdEdyYW50cyIsImlhdCI6MTc5ODE5MjgwMCwiZXhwIjoxNzk4MTkyODYwLCJqdGkiOiIwMUpGVEIzSzVEIn0.BxQ_4h93TqmeXNgp4LxP75wQ9iuLUXlkTGaAFUPKmfkdcuzZG7zCbDRmH4EWsF1_sIZJVwOAjm59Hwb-kI304Q",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "type"
+      }
+    },
+    {
+      "name": "algorithm none",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoibm9uZSJ9.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.WrSlA2ehCZ6JU6v0YY7P28vXR6rfeoztCKyRACOFlH0hvJXdPb3NlYGuOl1y-5-OzAn2J08FKNeuCQ5qF3pWMw",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "algorithm"
+      }
+    },
+    {
+      "name": "document of another service",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.t2LWwNlw1V5VFqm-a2oAFXEk8Tnl92_oczobg-Fh9j4liqYkupER7gHdu8tASniaLf4s992Bzpcq4SIFX4Iveg",
+      "didDocument": {
+        "id": "did:web:other.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "issuer"
+      }
+    },
+    {
+      "name": "returnUri changed after signing",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9vdGhlciIsInN0YXRlIjoiYjNCaGNYVmwiLCJ0eXBlcyI6W3sidHlwZSI6Im9yZy5leGFtcGxlLnRhc2siLCJhY2Nlc3MiOiJyZWFkIiwiY29weSI6ImNhY2hlZCIsInJlYXNvbiI6IlRvIHNob3cgeW91ciB0YXNrcyJ9XSwibWV0aG9kcyI6W3sibmFtZSI6ImluYm94UmVhZCIsInJlYXNvbiI6IlRvIHNob3cgeW91ciBtYWlsIn1dfQ.t2LWwNlw1V5VFqm-a2oAFXEk8Tnl92_oczobg-Fh9j4liqYkupER7gHdu8tASniaLf4s992Bzpcq4SIFX4Iveg",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "signature"
+      }
+    },
+    {
+      "name": "for another layer",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.t2LWwNlw1V5VFqm-a2oAFXEk8Tnl92_oczobg-Fh9j4liqYkupER7gHdu8tASniaLf4s992Bzpcq4SIFX4Iveg",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:other.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "audience"
+      }
+    },
+    {
+      "name": "look-alike host",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS5ldmlsLmV4YW1wbGUvY29ubmVjdGVkIiwic3RhdGUiOiJiM0JoY1hWbCIsInR5cGVzIjpbeyJ0eXBlIjoib3JnLmV4YW1wbGUudGFzayIsImFjY2VzcyI6InJlYWQiLCJjb3B5IjoiY2FjaGVkIiwicmVhc29uIjoiVG8gc2hvdyB5b3VyIHRhc2tzIn1dLCJtZXRob2RzIjpbeyJuYW1lIjoiaW5ib3hSZWFkIiwicmVhc29uIjoiVG8gc2hvdyB5b3VyIG1haWwifV19._0mT-ooHpjKf_ung7Cl2OtGAZEjLNfEG3bnDSArLf78jgVBE0wFKFDvPYzPqMgOkHI5Ocy9zBEk-xNlB0nWCGg",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "return-address"
+      }
+    },
+    {
+      "name": "subdomain",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vYXBwLnRhc2tzLmV4YW1wbGUvY29ubmVjdGVkIiwic3RhdGUiOiJiM0JoY1hWbCIsInR5cGVzIjpbeyJ0eXBlIjoib3JnLmV4YW1wbGUudGFzayIsImFjY2VzcyI6InJlYWQiLCJjb3B5IjoiY2FjaGVkIiwicmVhc29uIjoiVG8gc2hvdyB5b3VyIHRhc2tzIn1dLCJtZXRob2RzIjpbeyJuYW1lIjoiaW5ib3hSZWFkIiwicmVhc29uIjoiVG8gc2hvdyB5b3VyIG1haWwifV19.U7PKuKXpFROsEVYwhweZrF7hEpU_9tf_BHkw1a08BZEN_Q4AAc7BxpPThJGdAxho2gqT0JKO-GZJ3ANw1r9THQ",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "return-address"
+      }
+    },
+    {
+      "name": "another port",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZTo4NDQzL2Nvbm5lY3RlZCIsInN0YXRlIjoiYjNCaGNYVmwiLCJ0eXBlcyI6W3sidHlwZSI6Im9yZy5leGFtcGxlLnRhc2siLCJhY2Nlc3MiOiJyZWFkIiwiY29weSI6ImNhY2hlZCIsInJlYXNvbiI6IlRvIHNob3cgeW91ciB0YXNrcyJ9XSwibWV0aG9kcyI6W3sibmFtZSI6ImluYm94UmVhZCIsInJlYXNvbiI6IlRvIHNob3cgeW91ciBtYWlsIn1dfQ.Tcaa4nW7ry-fK7IFVRNVt9YoDbHKWn2To0sztfs5bVlKKwvxosLE4BGIYzFBiiJNByIiYB_2S2McT6vYP_uLVQ",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "return-address"
+      }
+    },
+    {
+      "name": "http address",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHA6Ly90YXNrcy5leGFtcGxlL2Nvbm5lY3RlZCIsInN0YXRlIjoiYjNCaGNYVmwiLCJ0eXBlcyI6W3sidHlwZSI6Im9yZy5leGFtcGxlLnRhc2siLCJhY2Nlc3MiOiJyZWFkIiwiY29weSI6ImNhY2hlZCIsInJlYXNvbiI6IlRvIHNob3cgeW91ciB0YXNrcyJ9XSwibWV0aG9kcyI6W3sibmFtZSI6ImluYm94UmVhZCIsInJlYXNvbiI6IlRvIHNob3cgeW91ciBtYWlsIn1dfQ.ZskvD4oUyC1Tk-w8yx-SIpH0XyNr2L7hSNK6f34K2for_yu-129-frAsTfgaUvSiwR-Zj4LAFG25duJ1Me2T2Q",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "return-address"
+      }
+    },
+    {
+      "name": "reason missing",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiIifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.0CPVSgr69tWMUN7sElfokQMeX8rG5BD_f51843w_rK99Ds5q9cTXIPKqxypzl6irhWpNSltgT6ezXfNwCdDaQg",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "claims",
+        "returnTo": {
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl"
+        }
+      }
+    },
+    {
+      "name": "unknown field in an entry",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MiLCJpdGVtcyI6W119XSwibWV0aG9kcyI6W3sibmFtZSI6ImluYm94UmVhZCIsInJlYXNvbiI6IlRvIHNob3cgeW91ciBtYWlsIn1dfQ.Sv4cXAy8eKMoWaq_8Me8KgivWcNVViHrEGnygeL8iUEL2hSuxgu8wDAeHhSUGaEGbIPUCjv_Eu0y0llylF_JDg",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "unknown-field",
+        "returnTo": {
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl"
+        }
+      }
+    },
+    {
+      "name": "protected type",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS5sYXllci5ncmFudCIsImFjY2VzcyI6InJlYWQiLCJjb3B5IjoiY2FjaGVkIiwicmVhc29uIjoiVG8gc2hvdyB5b3VyIHRhc2tzIn1dLCJtZXRob2RzIjpbeyJuYW1lIjoiaW5ib3hSZWFkIiwicmVhc29uIjoiVG8gc2hvdyB5b3VyIG1haWwifV19.a3f1Mm2wfMriLb4M8htcMZNXL4nrM97np4ZgUjmOh5UlKf27fKfL5LCVObXu1lbZPahEMk3EbDpkzKQiJyywMA",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "layer-type",
+        "returnTo": {
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl"
+        }
+      }
+    },
+    {
+      "name": "valid for more than 10 minutes",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzQwMSwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.NWZ6Pnb7T0aCHpjj7T6u06a4Gmfnzw31TIAXINrzUwY0ESWYJHYsfdAc9FUSZhkLlbOFsgbi4mJuL8vwEi4bsA",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "lifetime",
+        "returnTo": {
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl"
+        }
+      }
+    },
+    {
+      "name": "issued in the future",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4NjEsImV4cCI6MTc5ODE5MzE2MSwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.VFpcDZ_uhqvxVEyGg7R9Kcp9onXP-J-SA4A6fgg-CVQqgDdETHphP0xnotxfY9Cb4sJ3hJERPR0y3X-Ce1ajWg",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "not-yet-valid",
+        "returnTo": {
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl"
+        }
+      }
+    },
+    {
+      "name": "expired",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.t2LWwNlw1V5VFqm-a2oAFXEk8Tnl92_oczobg-Fh9j4liqYkupER7gHdu8tASniaLf4s992Bzpcq4SIFX4Iveg",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:05:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "expired",
+        "returnTo": {
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl"
+        }
+      }
+    },
+    {
+      "name": "the wrong person",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.t2LWwNlw1V5VFqm-a2oAFXEk8Tnl92_oczobg-Fh9j4liqYkupER7gHdu8tASniaLf4s992Bzpcq4SIFX4Iveg",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ben",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [],
+      "expected": {
+        "valid": false,
+        "reason": "other-person",
+        "returnTo": {
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl"
+        }
+      }
+    },
+    {
+      "name": "used before",
+      "token": "eyJ0eXAiOiJjb25uZWN0LXJlcXVlc3Qrand0IiwiYWxnIjoiRVMyNTZLIn0.eyJpc3MiOiJkaWQ6d2ViOnRhc2tzLmV4YW1wbGUiLCJhdWQiOiJkaWQ6d2ViOmxheWVyLmV4YW1wbGUjZW50aXR5X2xheWVyIiwic3ViIjoiZGlkOnBsYzphbmEiLCJpYXQiOjE3OTgxOTI4MDAsImV4cCI6MTc5ODE5MzEwMCwianRpIjoiMDFKRlRCM0s1RCIsInJldHVyblVyaSI6Imh0dHBzOi8vdGFza3MuZXhhbXBsZS9jb25uZWN0ZWQiLCJzdGF0ZSI6ImIzQmhjWFZsIiwidHlwZXMiOlt7InR5cGUiOiJvcmcuZXhhbXBsZS50YXNrIiwiYWNjZXNzIjoicmVhZCIsImNvcHkiOiJjYWNoZWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgdGFza3MifV0sIm1ldGhvZHMiOlt7Im5hbWUiOiJpbmJveFJlYWQiLCJyZWFzb24iOiJUbyBzaG93IHlvdXIgbWFpbCJ9XX0.t2LWwNlw1V5VFqm-a2oAFXEk8Tnl92_oczobg-Fh9j4liqYkupER7gHdu8tASniaLf4s992Bzpcq4SIFX4Iveg",
+      "didDocument": {
+        "id": "did:web:tasks.example",
+        "verificationMethod": [
+          {
+            "id": "did:web:tasks.example#atproto",
+            "type": "Multikey",
+            "controller": "did:web:tasks.example",
+            "publicKeyMultibase": "zQ3shMgLFW4WcPUKHhmFETBsZ31GmgpbqFD7QSf58J2g2qrEW"
+          }
+        ],
+        "service": [
+          {
+            "id": "#tasks",
+            "type": "TaskService",
+            "serviceEndpoint": "https://tasks.example"
+          }
+        ]
+      },
+      "audience": "did:web:layer.example#entity_layer",
+      "owner": "did:plc:ana",
+      "now": "2026-12-25T10:00:00Z",
+      "usedIds": [
+        {
+          "iss": "did:web:tasks.example",
+          "jti": "01JFTB3K5D"
+        }
+      ],
+      "expected": {
+        "valid": false,
+        "reason": "replayed",
+        "returnTo": {
+          "returnUri": "https://tasks.example/connected",
+          "state": "b3BhcXVl"
+        }
+      }
+    }
+  ]
+}

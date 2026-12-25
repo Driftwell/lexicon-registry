@@ -2,10 +2,13 @@
 
 Changes to published paths and types.
 
-## Unreleased
+## 0.6.0 - 2026-12-25
 
 ### Added
 
+- The connect request, its checks and its response: the exports `findConnectPage`, `connectUrl`, `createConnectRequest`, `readConnectIssuer`, `checkConnectRequest`, `buildConnectResponse`, `readConnectResponse`, `CONNECT_REQUEST_TYP`, `CONNECT_REQUEST_PARAMETER`, `CONNECT_LIMITS`, `OWNER_PERMISSIONS`, `OwnerPermission`, `ConnectTypeRequest`, `ConnectMethodRequest`, `ConnectSigner`, `ConnectPage`, `ConnectRequest`, `ConnectFailure`, `ConnectCheck` and `ConnectResult` of `@driftwell/lexicons`.
+- Test vectors in `packages/lexicons/vectors/connect/`.
+- `docs/connect.md`, served by the registry site at `/docs/connect`.
 - The commands `pnpm run publish-lexicons`, `pnpm run check-published` and `pnpm run check-records`. Publishing sets types in `lexicons/status.json` to `published`, with `uri` and `cid`. Nothing has been published.
 - `docs/publishing.md` and `docs/check-template.md`.
 

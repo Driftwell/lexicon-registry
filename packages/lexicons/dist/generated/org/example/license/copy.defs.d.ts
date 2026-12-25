@@ -41,8 +41,8 @@ export declare const $isTypeOf: <TValue extends {
 export declare const $build: {
     (input: Omit<Omit<Main, "$type">, "$type">): {
         copy: RepoStrongRef.Main;
-        createdAt: l.DatetimeString;
         author: l.DidString;
+        createdAt: l.DatetimeString;
         original: RepoStrongRef.Main;
         license: "CC0-1.0" | "CC-BY-4.0" | "CC-BY-SA-4.0" | "CC-BY-NC-4.0" | "CC-BY-NC-SA-4.0" | "CC-BY-ND-4.0" | "CC-BY-NC-ND-4.0" | "MIT" | "Apache-2.0" | "LicenseRef-AllRightsReserved" | l.UnknownString;
         modified: boolean;
@@ -50,8 +50,8 @@ export declare const $build: {
     };
     (input: Omit<Omit<Main, "$type">, "$type">): {
         copy: RepoStrongRef.Main;
-        createdAt: l.DatetimeString;
         author: l.DidString;
+        createdAt: l.DatetimeString;
         original: RepoStrongRef.Main;
         license: "CC0-1.0" | "CC-BY-4.0" | "CC-BY-SA-4.0" | "CC-BY-NC-4.0" | "CC-BY-NC-SA-4.0" | "CC-BY-ND-4.0" | "CC-BY-NC-ND-4.0" | "MIT" | "Apache-2.0" | "LicenseRef-AllRightsReserved" | l.UnknownString;
         modified: boolean;
@@ -60,8 +60,8 @@ export declare const $build: {
 };
 export declare const $assert: (input: unknown, options?: l.ValidateOptions) => asserts input is {
     copy: RepoStrongRef.Main;
-    createdAt: l.DatetimeString;
     author: l.DidString;
+    createdAt: l.DatetimeString;
     original: RepoStrongRef.Main;
     license: "CC0-1.0" | "CC-BY-4.0" | "CC-BY-SA-4.0" | "CC-BY-NC-4.0" | "CC-BY-NC-SA-4.0" | "CC-BY-ND-4.0" | "CC-BY-NC-ND-4.0" | "MIT" | "Apache-2.0" | "LicenseRef-AllRightsReserved" | l.UnknownString;
     modified: boolean;
@@ -70,8 +70,8 @@ export declare const $assert: (input: unknown, options?: l.ValidateOptions) => a
 export declare const $check: (input: unknown, options?: l.ValidateOptions) => void;
 export declare const $cast: <I>(input: I, options?: l.ValidateOptions) => I & {
     copy: RepoStrongRef.Main;
-    createdAt: l.DatetimeString;
     author: l.DidString;
+    createdAt: l.DatetimeString;
     original: RepoStrongRef.Main;
     license: "CC0-1.0" | "CC-BY-4.0" | "CC-BY-SA-4.0" | "CC-BY-NC-4.0" | "CC-BY-NC-SA-4.0" | "CC-BY-ND-4.0" | "CC-BY-NC-ND-4.0" | "MIT" | "Apache-2.0" | "LicenseRef-AllRightsReserved" | l.UnknownString;
     modified: boolean;
@@ -79,8 +79,8 @@ export declare const $cast: <I>(input: I, options?: l.ValidateOptions) => I & {
 };
 export declare const $ifMatches: <I>(input: I, options?: l.ValidateOptions) => (I & {
     copy: RepoStrongRef.Main;
-    createdAt: l.DatetimeString;
     author: l.DidString;
+    createdAt: l.DatetimeString;
     original: RepoStrongRef.Main;
     license: "CC0-1.0" | "CC-BY-4.0" | "CC-BY-SA-4.0" | "CC-BY-NC-4.0" | "CC-BY-NC-SA-4.0" | "CC-BY-ND-4.0" | "CC-BY-NC-ND-4.0" | "MIT" | "Apache-2.0" | "LicenseRef-AllRightsReserved" | l.UnknownString;
     modified: boolean;
@@ -88,8 +88,8 @@ export declare const $ifMatches: <I>(input: I, options?: l.ValidateOptions) => (
 }) | undefined;
 export declare const $matches: <I>(input: I, options?: l.ValidateOptions) => input is I & {
     copy: RepoStrongRef.Main;
-    createdAt: l.DatetimeString;
     author: l.DidString;
+    createdAt: l.DatetimeString;
     original: RepoStrongRef.Main;
     license: "CC0-1.0" | "CC-BY-4.0" | "CC-BY-SA-4.0" | "CC-BY-NC-4.0" | "CC-BY-NC-SA-4.0" | "CC-BY-ND-4.0" | "CC-BY-NC-ND-4.0" | "MIT" | "Apache-2.0" | "LicenseRef-AllRightsReserved" | l.UnknownString;
     modified: boolean;
@@ -97,8 +97,8 @@ export declare const $matches: <I>(input: I, options?: l.ValidateOptions) => inp
 };
 export declare const $parse: (input: unknown, options?: l.ParseOptions) => {
     copy: RepoStrongRef.Main;
-    createdAt: l.DatetimeString;
     author: l.DidString;
+    createdAt: l.DatetimeString;
     original: RepoStrongRef.Main;
     license: "CC0-1.0" | "CC-BY-4.0" | "CC-BY-SA-4.0" | "CC-BY-NC-4.0" | "CC-BY-NC-SA-4.0" | "CC-BY-ND-4.0" | "CC-BY-NC-ND-4.0" | "MIT" | "Apache-2.0" | "LicenseRef-AllRightsReserved" | l.UnknownString;
     modified: boolean;
@@ -106,8 +106,8 @@ export declare const $parse: (input: unknown, options?: l.ParseOptions) => {
 };
 export declare const $safeParse: (input: unknown, options?: l.ParseOptions) => l.ValidationResult<{
     copy: RepoStrongRef.Main;
-    createdAt: l.DatetimeString;
     author: l.DidString;
+    createdAt: l.DatetimeString;
     original: RepoStrongRef.Main;
     license: "CC0-1.0" | "CC-BY-4.0" | "CC-BY-SA-4.0" | "CC-BY-NC-4.0" | "CC-BY-NC-SA-4.0" | "CC-BY-ND-4.0" | "CC-BY-NC-ND-4.0" | "MIT" | "Apache-2.0" | "LicenseRef-AllRightsReserved" | l.UnknownString;
     modified: boolean;
@@ -115,8 +115,8 @@ export declare const $safeParse: (input: unknown, options?: l.ParseOptions) => l
 }>;
 export declare const $validate: <I>(input: I, options?: l.ValidateOptions) => I & {
     copy: RepoStrongRef.Main;
-    createdAt: l.DatetimeString;
     author: l.DidString;
+    createdAt: l.DatetimeString;
     original: RepoStrongRef.Main;
     license: "CC0-1.0" | "CC-BY-4.0" | "CC-BY-SA-4.0" | "CC-BY-NC-4.0" | "CC-BY-NC-SA-4.0" | "CC-BY-ND-4.0" | "CC-BY-NC-ND-4.0" | "MIT" | "Apache-2.0" | "LicenseRef-AllRightsReserved" | l.UnknownString;
     modified: boolean;
@@ -124,8 +124,8 @@ export declare const $validate: <I>(input: I, options?: l.ValidateOptions) => I 
 };
 export declare const $safeValidate: <I>(input: I, options?: l.ValidateOptions) => l.ValidationResult<I & {
     copy: RepoStrongRef.Main;
-    createdAt: l.DatetimeString;
     author: l.DidString;
+    createdAt: l.DatetimeString;
     original: RepoStrongRef.Main;
     license: "CC0-1.0" | "CC-BY-4.0" | "CC-BY-SA-4.0" | "CC-BY-NC-4.0" | "CC-BY-NC-SA-4.0" | "CC-BY-ND-4.0" | "CC-BY-NC-ND-4.0" | "MIT" | "Apache-2.0" | "LicenseRef-AllRightsReserved" | l.UnknownString;
     modified: boolean;

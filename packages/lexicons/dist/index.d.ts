@@ -12,3 +12,4 @@ export { formatEntityUri, InvalidEntityUriError, isEntityUri, parseEntityUri, ty
 export * from './item-uri.js';
 export * from './record-cid.js';
 export * from './layer-records.js';
+export * from './connect.js';

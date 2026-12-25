@@ -83,6 +83,7 @@ Rules that a schema cannot hold are functions. They take data and return a resul
 | `grantTerms` | What does a grant allow at a time? |
 | `isProtectedType` | Is this a layer type that no grant or request may name? The list is `PROTECTED_TYPES` |
 | `isHistoryRecord`, `isSuggestion`, `isPublication` | Is this record well formed, with no content where none may be? |
+| `findConnectPage`, `createConnectRequest`, `checkConnectRequest`, `readConnectResponse` and the other connect functions | A service's request for access, and a layer's checks of it (see below) |
 | `isProofAddress`, `readAddressProof`, `signAddressProof`, `checkAddressProof` | Address proofs. You pass in the signing key, or the list of accepted public keys |
 
 ```ts
@@ -239,6 +240,68 @@ if (isHistoryRecord({ ...change, record: { title: 'x' } })) throw new Error('con
 
 The rules are in [`docs/layer-records.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/layer-records.md).
 
+## Connect requests
+
+A service asks for access to private data by sending the person to their layer's `/connect` page with a signed request. The service uses `findConnectPage`, `createConnectRequest`, `connectUrl` and `readConnectResponse`; the layer uses `readConnectIssuer`, `checkConnectRequest` and `buildConnectResponse`. You pass in the DID documents and a store of used IDs.
+
+```ts
+import { P256Keypair } from '@atproto/crypto';
+import {
+  checkConnectRequest,
+  createConnectRequest,
+  readConnectIssuer,
+  task,
+} from '@driftwell/lexicons';
+
+const keypair = await P256Keypair.create();
+const service = 'did:web:tasks.example';
+const audience = 'did:web:layer.example#entity_layer';
+const owner = 'did:plc:ana';
+
+const token = await createConnectRequest(
+  {
+    issuer: service,
+    audience,
+    subject: owner,
+    returnUri: 'https://tasks.example/connected',
+    state: crypto.randomUUID(),
+    types: [{ type: task.$type, access: 'read', copy: 'cached', reason: 'To show your tasks' }],
+  },
+  keypair,
+);
+
+// The layer resolves the DID that readConnectIssuer gives.
+if (readConnectIssuer(token) !== service) throw new Error('another issuer');
+const didDocument = {
+  id: service,
+  verificationMethod: [
+    {
+      id: `${service}#atproto`,
+      type: 'Multikey',
+      publicKeyMultibase: keypair.did().slice('did:key:'.length),
+    },
+  ],
+  service: [{ id: '#tasks', serviceEndpoint: 'https://tasks.example' }],
+};
+const used = new Set<string>();
+const result = await checkConnectRequest({
+  token,
+  didDocument,
+  audience,
+  owner,
+  now: new Date(),
+  remember: (iss, jti) => {
+    const id = `${iss} ${jti}`;
+    if (used.has(id)) return false;
+    used.add(id);
+    return true;
+  },
+});
+if (!result.valid) throw new Error(result.reason);
+```
+
+The rules are in [`docs/connect.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/connect.md).
+
 ## Lexicons and test vectors
 
 The package holds the Lexicon JSON of our types, in the path of each type name, and test vectors that any implementation can run. Import either by package path, where `<namespace folders>` is the namespace with `/` for `.`:
@@ -247,6 +310,7 @@ The package holds the Lexicon JSON of our types, in the path of each type name, 
 @driftwell/lexicons/lexicons/<namespace folders>/license/statement.json
 @driftwell/lexicons/vectors/address-proof/cases.json
 @driftwell/lexicons/vectors/cid/cases.json
+@driftwell/lexicons/vectors/connect/cases.json
 @driftwell/lexicons/vectors/entity-uri/cases.json
 @driftwell/lexicons/vectors/entity-uri/item-uri.json
 @driftwell/lexicons/vectors/layer-records/declaration.json

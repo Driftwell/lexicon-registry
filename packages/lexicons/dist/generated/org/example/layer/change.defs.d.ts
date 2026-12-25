@@ -65,10 +65,10 @@ export declare const $build: {
     (input: Omit<Omit<Main, "$type">, "$type">): {
         item: l.UriString;
         sig?: LayerDefs.Signature | undefined;
-        createdAt: l.DatetimeString;
         author: l.DidString;
         operation: "create" | "update" | "delete" | "share" | l.UnknownString;
         requestId: string;
+        createdAt: l.DatetimeString;
         baseCid?: l.CidString | undefined;
         resultCid?: l.CidString | undefined;
         changedFields?: (string)[] | undefined;
@@ -79,10 +79,10 @@ export declare const $build: {
     (input: Omit<Omit<Main, "$type">, "$type">): {
         item: l.UriString;
         sig?: LayerDefs.Signature | undefined;
-        createdAt: l.DatetimeString;
         author: l.DidString;
         operation: "create" | "update" | "delete" | "share" | l.UnknownString;
         requestId: string;
+        createdAt: l.DatetimeString;
         baseCid?: l.CidString | undefined;
         resultCid?: l.CidString | undefined;
         changedFields?: (string)[] | undefined;
@@ -94,10 +94,10 @@ export declare const $build: {
 export declare const $assert: (input: unknown, options?: l.ValidateOptions) => asserts input is {
     item: l.UriString;
     sig?: LayerDefs.Signature | undefined;
-    createdAt: l.DatetimeString;
     author: l.DidString;
     operation: "create" | "update" | "delete" | "share" | l.UnknownString;
     requestId: string;
+    createdAt: l.DatetimeString;
     baseCid?: l.CidString | undefined;
     resultCid?: l.CidString | undefined;
     changedFields?: (string)[] | undefined;
@@ -109,10 +109,10 @@ export declare const $check: (input: unknown, options?: l.ValidateOptions) => vo
 export declare const $cast: <I>(input: I, options?: l.ValidateOptions) => I & {
     item: l.UriString;
     sig?: LayerDefs.Signature | undefined;
-    createdAt: l.DatetimeString;
     author: l.DidString;
     operation: "create" | "update" | "delete" | "share" | l.UnknownString;
     requestId: string;
+    createdAt: l.DatetimeString;
     baseCid?: l.CidString | undefined;
     resultCid?: l.CidString | undefined;
     changedFields?: (string)[] | undefined;
@@ -123,10 +123,10 @@ export declare const $cast: <I>(input: I, options?: l.ValidateOptions) => I & {
 export declare const $ifMatches: <I>(input: I, options?: l.ValidateOptions) => (I & {
     item: l.UriString;
     sig?: LayerDefs.Signature | undefined;
-    createdAt: l.DatetimeString;
     author: l.DidString;
     operation: "create" | "update" | "delete" | "share" | l.UnknownString;
     requestId: string;
+    createdAt: l.DatetimeString;
     baseCid?: l.CidString | undefined;
     resultCid?: l.CidString | undefined;
     changedFields?: (string)[] | undefined;
@@ -137,10 +137,10 @@ export declare const $ifMatches: <I>(input: I, options?: l.ValidateOptions) => (
 export declare const $matches: <I>(input: I, options?: l.ValidateOptions) => input is I & {
     item: l.UriString;
     sig?: LayerDefs.Signature | undefined;
-    createdAt: l.DatetimeString;
     author: l.DidString;
     operation: "create" | "update" | "delete" | "share" | l.UnknownString;
     requestId: string;
+    createdAt: l.DatetimeString;
     baseCid?: l.CidString | undefined;
     resultCid?: l.CidString | undefined;
     changedFields?: (string)[] | undefined;
@@ -151,10 +151,10 @@ export declare const $matches: <I>(input: I, options?: l.ValidateOptions) => inp
 export declare const $parse: (input: unknown, options?: l.ParseOptions) => {
     item: l.UriString;
     sig?: LayerDefs.Signature | undefined;
-    createdAt: l.DatetimeString;
     author: l.DidString;
     operation: "create" | "update" | "delete" | "share" | l.UnknownString;
     requestId: string;
+    createdAt: l.DatetimeString;
     baseCid?: l.CidString | undefined;
     resultCid?: l.CidString | undefined;
     changedFields?: (string)[] | undefined;
@@ -165,10 +165,10 @@ export declare const $parse: (input: unknown, options?: l.ParseOptions) => {
 export declare const $safeParse: (input: unknown, options?: l.ParseOptions) => l.ValidationResult<{
     item: l.UriString;
     sig?: LayerDefs.Signature | undefined;
-    createdAt: l.DatetimeString;
     author: l.DidString;
     operation: "create" | "update" | "delete" | "share" | l.UnknownString;
     requestId: string;
+    createdAt: l.DatetimeString;
     baseCid?: l.CidString | undefined;
     resultCid?: l.CidString | undefined;
     changedFields?: (string)[] | undefined;
@@ -179,10 +179,10 @@ export declare const $safeParse: (input: unknown, options?: l.ParseOptions) => l
 export declare const $validate: <I>(input: I, options?: l.ValidateOptions) => I & {
     item: l.UriString;
     sig?: LayerDefs.Signature | undefined;
-    createdAt: l.DatetimeString;
     author: l.DidString;
     operation: "create" | "update" | "delete" | "share" | l.UnknownString;
     requestId: string;
+    createdAt: l.DatetimeString;
     baseCid?: l.CidString | undefined;
     resultCid?: l.CidString | undefined;
     changedFields?: (string)[] | undefined;
@@ -193,10 +193,10 @@ export declare const $validate: <I>(input: I, options?: l.ValidateOptions) => I 
 export declare const $safeValidate: <I>(input: I, options?: l.ValidateOptions) => l.ValidationResult<I & {
     item: l.UriString;
     sig?: LayerDefs.Signature | undefined;
-    createdAt: l.DatetimeString;
     author: l.DidString;
     operation: "create" | "update" | "delete" | "share" | l.UnknownString;
     requestId: string;
+    createdAt: l.DatetimeString;
     baseCid?: l.CidString | undefined;
     resultCid?: l.CidString | undefined;
     changedFields?: (string)[] | undefined;

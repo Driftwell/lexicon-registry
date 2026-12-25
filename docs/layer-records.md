@@ -198,7 +198,7 @@ The check cannot tell what a permitted string holds, so a server MUST NOT put co
 
 ## Protected types
 
-No grant, connect request or change request may name a type of the layer itself. A service that could write grants could give itself access to everything. The package exports the list as `PROTECTED_TYPES`, and `isProtectedType` answers for one type, in any case of its letters. It holds every record type under `layer`:
+No grant, [connect request](connect.md) or change request may name a type of the layer itself. A service that could write grants could give itself access to everything. The package exports the list as `PROTECTED_TYPES`, and `isProtectedType` answers for one type, in any case of its letters. It holds every record type under `layer`:
 
 - `layer.change`
 - `layer.declaration`

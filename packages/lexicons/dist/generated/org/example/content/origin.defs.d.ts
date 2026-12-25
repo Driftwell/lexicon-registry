@@ -33,73 +33,73 @@ export declare const $isTypeOf: <TValue extends {
 export declare const $build: {
     (input: Omit<Omit<Main, "$type">, "$type">): {
         origin: "human" | "ai-assisted" | "ai-generated" | l.UnknownString;
+        createdAt: l.DatetimeString;
         subject: RepoStrongRef.Main;
         responsible?: l.DidString | undefined;
-        createdAt: l.DatetimeString;
         $type: "org.example.content.origin";
     };
     (input: Omit<Omit<Main, "$type">, "$type">): {
         origin: "human" | "ai-assisted" | "ai-generated" | l.UnknownString;
+        createdAt: l.DatetimeString;
         subject: RepoStrongRef.Main;
         responsible?: l.DidString | undefined;
-        createdAt: l.DatetimeString;
         $type: "org.example.content.origin";
     };
 };
 export declare const $assert: (input: unknown, options?: l.ValidateOptions) => asserts input is {
     origin: "human" | "ai-assisted" | "ai-generated" | l.UnknownString;
+    createdAt: l.DatetimeString;
     subject: RepoStrongRef.Main;
     responsible?: l.DidString | undefined;
-    createdAt: l.DatetimeString;
     $type: "org.example.content.origin";
 };
 export declare const $check: (input: unknown, options?: l.ValidateOptions) => void;
 export declare const $cast: <I>(input: I, options?: l.ValidateOptions) => I & {
     origin: "human" | "ai-assisted" | "ai-generated" | l.UnknownString;
+    createdAt: l.DatetimeString;
     subject: RepoStrongRef.Main;
     responsible?: l.DidString | undefined;
-    createdAt: l.DatetimeString;
     $type: "org.example.content.origin";
 };
 export declare const $ifMatches: <I>(input: I, options?: l.ValidateOptions) => (I & {
     origin: "human" | "ai-assisted" | "ai-generated" | l.UnknownString;
+    createdAt: l.DatetimeString;
     subject: RepoStrongRef.Main;
     responsible?: l.DidString | undefined;
-    createdAt: l.DatetimeString;
     $type: "org.example.content.origin";
 }) | undefined;
 export declare const $matches: <I>(input: I, options?: l.ValidateOptions) => input is I & {
     origin: "human" | "ai-assisted" | "ai-generated" | l.UnknownString;
+    createdAt: l.DatetimeString;
     subject: RepoStrongRef.Main;
     responsible?: l.DidString | undefined;
-    createdAt: l.DatetimeString;
     $type: "org.example.content.origin";
 };
 export declare const $parse: (input: unknown, options?: l.ParseOptions) => {
     origin: "human" | "ai-assisted" | "ai-generated" | l.UnknownString;
+    createdAt: l.DatetimeString;
     subject: RepoStrongRef.Main;
     responsible?: l.DidString | undefined;
-    createdAt: l.DatetimeString;
     $type: "org.example.content.origin";
 };
 export declare const $safeParse: (input: unknown, options?: l.ParseOptions) => l.ValidationResult<{
     origin: "human" | "ai-assisted" | "ai-generated" | l.UnknownString;
+    createdAt: l.DatetimeString;
     subject: RepoStrongRef.Main;
     responsible?: l.DidString | undefined;
-    createdAt: l.DatetimeString;
     $type: "org.example.content.origin";
 }>;
 export declare const $validate: <I>(input: I, options?: l.ValidateOptions) => I & {
     origin: "human" | "ai-assisted" | "ai-generated" | l.UnknownString;
+    createdAt: l.DatetimeString;
     subject: RepoStrongRef.Main;
     responsible?: l.DidString | undefined;
-    createdAt: l.DatetimeString;
     $type: "org.example.content.origin";
 };
 export declare const $safeValidate: <I>(input: I, options?: l.ValidateOptions) => l.ValidationResult<I & {
     origin: "human" | "ai-assisted" | "ai-generated" | l.UnknownString;
+    createdAt: l.DatetimeString;
     subject: RepoStrongRef.Main;
     responsible?: l.DidString | undefined;
-    createdAt: l.DatetimeString;
     $type: "org.example.content.origin";
 }>;

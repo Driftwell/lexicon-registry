@@ -53,10 +53,10 @@ export declare const $build: {
     (input: Omit<Omit<Main, "$type">, "$type">): {
         copy?: ("live" | "cached" | "delivered" | l.UnknownString) | undefined;
         items?: (l.UriString)[] | undefined;
-        createdAt: l.DatetimeString;
         audience: l.DidString;
         access: "read" | "suggest" | "write" | l.UnknownString;
         expiresAt?: l.DatetimeString | undefined;
+        createdAt: l.DatetimeString;
         collections?: (l.NsidString)[] | undefined;
         operations?: ("create" | "update" | "delete" | "share" | l.UnknownString)[] | undefined;
         fields?: (string)[] | undefined;
@@ -65,10 +65,10 @@ export declare const $build: {
     (input: Omit<Omit<Main, "$type">, "$type">): {
         copy?: ("live" | "cached" | "delivered" | l.UnknownString) | undefined;
         items?: (l.UriString)[] | undefined;
-        createdAt: l.DatetimeString;
         audience: l.DidString;
         access: "read" | "suggest" | "write" | l.UnknownString;
         expiresAt?: l.DatetimeString | undefined;
+        createdAt: l.DatetimeString;
         collections?: (l.NsidString)[] | undefined;
         operations?: ("create" | "update" | "delete" | "share" | l.UnknownString)[] | undefined;
         fields?: (string)[] | undefined;
@@ -78,10 +78,10 @@ export declare const $build: {
 export declare const $assert: (input: unknown, options?: l.ValidateOptions) => asserts input is {
     copy?: ("live" | "cached" | "delivered" | l.UnknownString) | undefined;
     items?: (l.UriString)[] | undefined;
-    createdAt: l.DatetimeString;
     audience: l.DidString;
     access: "read" | "suggest" | "write" | l.UnknownString;
     expiresAt?: l.DatetimeString | undefined;
+    createdAt: l.DatetimeString;
     collections?: (l.NsidString)[] | undefined;
     operations?: ("create" | "update" | "delete" | "share" | l.UnknownString)[] | undefined;
     fields?: (string)[] | undefined;
@@ -91,10 +91,10 @@ export declare const $check: (input: unknown, options?: l.ValidateOptions) => vo
 export declare const $cast: <I>(input: I, options?: l.ValidateOptions) => I & {
     copy?: ("live" | "cached" | "delivered" | l.UnknownString) | undefined;
     items?: (l.UriString)[] | undefined;
-    createdAt: l.DatetimeString;
     audience: l.DidString;
     access: "read" | "suggest" | "write" | l.UnknownString;
     expiresAt?: l.DatetimeString | undefined;
+    createdAt: l.DatetimeString;
     collections?: (l.NsidString)[] | undefined;
     operations?: ("create" | "update" | "delete" | "share" | l.UnknownString)[] | undefined;
     fields?: (string)[] | undefined;
@@ -103,10 +103,10 @@ export declare const $cast: <I>(input: I, options?: l.ValidateOptions) => I & {
 export declare const $ifMatches: <I>(input: I, options?: l.ValidateOptions) => (I & {
     copy?: ("live" | "cached" | "delivered" | l.UnknownString) | undefined;
     items?: (l.UriString)[] | undefined;
-    createdAt: l.DatetimeString;
     audience: l.DidString;
     access: "read" | "suggest" | "write" | l.UnknownString;
     expiresAt?: l.DatetimeString | undefined;
+    createdAt: l.DatetimeString;
     collections?: (l.NsidString)[] | undefined;
     operations?: ("create" | "update" | "delete" | "share" | l.UnknownString)[] | undefined;
     fields?: (string)[] | undefined;
@@ -115,10 +115,10 @@ export declare const $ifMatches: <I>(input: I, options?: l.ValidateOptions) => (
 export declare const $matches: <I>(input: I, options?: l.ValidateOptions) => input is I & {
     copy?: ("live" | "cached" | "delivered" | l.UnknownString) | undefined;
     items?: (l.UriString)[] | undefined;
-    createdAt: l.DatetimeString;
     audience: l.DidString;
     access: "read" | "suggest" | "write" | l.UnknownString;
     expiresAt?: l.DatetimeString | undefined;
+    createdAt: l.DatetimeString;
     collections?: (l.NsidString)[] | undefined;
     operations?: ("create" | "update" | "delete" | "share" | l.UnknownString)[] | undefined;
     fields?: (string)[] | undefined;
@@ -127,10 +127,10 @@ export declare const $matches: <I>(input: I, options?: l.ValidateOptions) => inp
 export declare const $parse: (input: unknown, options?: l.ParseOptions) => {
     copy?: ("live" | "cached" | "delivered" | l.UnknownString) | undefined;
     items?: (l.UriString)[] | undefined;
-    createdAt: l.DatetimeString;
     audience: l.DidString;
     access: "read" | "suggest" | "write" | l.UnknownString;
     expiresAt?: l.DatetimeString | undefined;
+    createdAt: l.DatetimeString;
     collections?: (l.NsidString)[] | undefined;
     operations?: ("create" | "update" | "delete" | "share" | l.UnknownString)[] | undefined;
     fields?: (string)[] | undefined;
@@ -139,10 +139,10 @@ export declare const $parse: (input: unknown, options?: l.ParseOptions) => {
 export declare const $safeParse: (input: unknown, options?: l.ParseOptions) => l.ValidationResult<{
     copy?: ("live" | "cached" | "delivered" | l.UnknownString) | undefined;
     items?: (l.UriString)[] | undefined;
-    createdAt: l.DatetimeString;
     audience: l.DidString;
     access: "read" | "suggest" | "write" | l.UnknownString;
     expiresAt?: l.DatetimeString | undefined;
+    createdAt: l.DatetimeString;
     collections?: (l.NsidString)[] | undefined;
     operations?: ("create" | "update" | "delete" | "share" | l.UnknownString)[] | undefined;
     fields?: (string)[] | undefined;
@@ -151,10 +151,10 @@ export declare const $safeParse: (input: unknown, options?: l.ParseOptions) => l
 export declare const $validate: <I>(input: I, options?: l.ValidateOptions) => I & {
     copy?: ("live" | "cached" | "delivered" | l.UnknownString) | undefined;
     items?: (l.UriString)[] | undefined;
-    createdAt: l.DatetimeString;
     audience: l.DidString;
     access: "read" | "suggest" | "write" | l.UnknownString;
     expiresAt?: l.DatetimeString | undefined;
+    createdAt: l.DatetimeString;
     collections?: (l.NsidString)[] | undefined;
     operations?: ("create" | "update" | "delete" | "share" | l.UnknownString)[] | undefined;
     fields?: (string)[] | undefined;
@@ -163,10 +163,10 @@ export declare const $validate: <I>(input: I, options?: l.ValidateOptions) => I 
 export declare const $safeValidate: <I>(input: I, options?: l.ValidateOptions) => l.ValidationResult<I & {
     copy?: ("live" | "cached" | "delivered" | l.UnknownString) | undefined;
     items?: (l.UriString)[] | undefined;
-    createdAt: l.DatetimeString;
     audience: l.DidString;
     access: "read" | "suggest" | "write" | l.UnknownString;
     expiresAt?: l.DatetimeString | undefined;
+    createdAt: l.DatetimeString;
     collections?: (l.NsidString)[] | undefined;
     operations?: ("create" | "update" | "delete" | "share" | l.UnknownString)[] | undefined;
     fields?: (string)[] | undefined;
