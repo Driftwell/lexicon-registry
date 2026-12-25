@@ -26,6 +26,8 @@ describe.skipIf(process.env[SKIP])('a second namespace on a copy of the reposito
     const previous = readNamespace(root);
     const next = previous === 'net.second.space' ? 'net.third.space' : 'net.second.space';
     for (const file of files(root)) {
+      // Git still lists a file that was deleted or moved but not yet committed.
+      if (!lstatSync(join(root, file), { throwIfNoEntry: false })) continue;
       mkdirSync(dirname(join(copy, file)), { recursive: true });
       // Some tracked entries are symlinks, which stay links.
       cpSync(join(root, file), join(copy, file), { recursive: true, verbatimSymlinks: true });
