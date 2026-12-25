@@ -1,0 +1,37 @@
+{
+  "lexicon": 1,
+  "id": "org.example.content.origin",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "How one exact version of a public record was made. It is the author's claim, not proof. Apps MUST NOT show untagged content as human-made. Apps MUST treat an unknown value of 'origin' as not stated.",
+      "record": {
+        "type": "object",
+        "required": ["subject", "origin", "createdAt"],
+        "properties": {
+          "subject": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The exact version of the record that is tagged."
+          },
+          "origin": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["human", "ai-assisted", "ai-generated"],
+            "description": "'human': no generative AI produced the content. 'ai-assisted': a person wrote it with help from generative AI. 'ai-generated': generative AI produced most of it."
+          },
+          "responsible": {
+            "type": "string",
+            "format": "did",
+            "description": "For an automated account: the person or organization responsible for it."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

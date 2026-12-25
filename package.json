@@ -9,12 +9,13 @@
   "scripts": {
     "generate": "node scripts/generate.mjs",
     "set-namespace": "node scripts/set-namespace.mjs",
-    "build": "node scripts/generate.mjs && node scripts/clean.mjs packages/lexicons/dist && tsc -p packages/lexicons/tsconfig.build.json",
+    "build": "node scripts/generate.mjs && node scripts/clean.mjs packages/lexicons/dist && tsc -p packages/lexicons/tsconfig.build.json && node scripts/copy-lexicons.mjs packages/lexicons/dist",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc -p tsconfig.json",
-    "test": "vitest run"
+    "test": "vitest run",
+    "release": "node scripts/release.mjs"
   },
   "devDependencies": {
     "@atproto/crypto": "0.5.9",

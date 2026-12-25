@@ -30,6 +30,7 @@ run(process.execPath, 'scripts/generate.mjs');
 run(bin('prettier'), '--log-level', 'warn', '--write', '.');
 run(process.execPath, 'scripts/clean.mjs', 'packages/lexicons/dist');
 run(bin('tsc'), '-p', 'packages/lexicons/tsconfig.build.json');
+run(process.execPath, 'scripts/copy-lexicons.mjs', 'packages/lexicons/dist');
 run(process.execPath, 'scripts/generate-vectors.mjs');
 
 console.log(`Namespace changed from ${result.previous} to ${next}.`);

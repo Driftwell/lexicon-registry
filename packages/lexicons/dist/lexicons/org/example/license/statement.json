@@ -1,0 +1,49 @@
+{
+  "lexicon": 1,
+  "id": "org.example.license.statement",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "How others may reuse one exact version of a public record. It counts only if it is in the same account as the subject. Each new version of the subject needs its own statement.",
+      "record": {
+        "type": "object",
+        "required": ["subject", "license", "createdAt"],
+        "properties": {
+          "subject": {
+            "type": "ref",
+            "ref": "com.atproto.repo.strongRef",
+            "description": "The exact version of the record that is licensed."
+          },
+          "license": {
+            "type": "string",
+            "maxLength": 128,
+            "knownValues": [
+              "CC0-1.0",
+              "CC-BY-4.0",
+              "CC-BY-SA-4.0",
+              "CC-BY-NC-4.0",
+              "CC-BY-NC-SA-4.0",
+              "CC-BY-ND-4.0",
+              "CC-BY-NC-ND-4.0",
+              "MIT",
+              "Apache-2.0",
+              "LicenseRef-AllRightsReserved"
+            ],
+            "description": "An SPDX license identifier, case-sensitive, or 'LicenseRef-AllRightsReserved' for all rights reserved. No other value or expression."
+          },
+          "attribution": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 300,
+            "description": "How to credit the author."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

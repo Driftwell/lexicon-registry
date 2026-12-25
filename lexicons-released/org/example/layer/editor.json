@@ -1,0 +1,65 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.editor",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Lists an editor, a small web app that creates or changes records of certain types. There is one record per editor: a new version replaces the record at the same address. The PDS may then delete the old bundle, so an app must keep its own copy of a bundle that the owner approved, and must ask the owner before using a new one.",
+      "record": {
+        "type": "object",
+        "required": ["name", "version", "collections", "bundle", "createdAt"],
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 640,
+            "maxGraphemes": 64
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 64
+          },
+          "collections": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "nsid"
+            },
+            "description": "The record types that the editor creates or changes.",
+            "minLength": 1
+          },
+          "bundle": {
+            "type": "blob",
+            "accept": ["application/zip"],
+            "description": "The web app as a ZIP file. At most 5 MB is recommended."
+          },
+          "bodyFormats": {
+            "type": "array",
+            "maxLength": 100,
+            "items": {
+              "type": "string",
+              "format": "nsid"
+            },
+            "description": "The body formats that the editor supports, such as at.markpub.markdown. Two editors are interchangeable only if they support the same body format."
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 3000,
+            "maxGraphemes": 300
+          },
+          "homepage": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "description": "A web page about the editor. An 'https:' URL only."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

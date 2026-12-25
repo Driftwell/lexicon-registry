@@ -1,0 +1,26 @@
+{
+  "org.example.content.addressProof": {
+    "group": "stage-1",
+    "state": "ready"
+  },
+  "org.example.content.images": {
+    "group": "stage-1",
+    "state": "draft"
+  },
+  "org.example.content.origin": {
+    "group": "stage-1",
+    "state": "ready"
+  },
+  "org.example.layer.editor": {
+    "group": "stage-1",
+    "state": "ready"
+  },
+  "org.example.license.copy": {
+    "group": "stage-1",
+    "state": "ready"
+  },
+  "org.example.license.statement": {
+    "group": "stage-1",
+    "state": "ready"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "lexicon": 1,
+  "id": "org.example.content.addressProof",
+  "defs": {
+    "main": {
+      "type": "object",
+      "description": "A service's signature that it gave a web address to an account's publication. It is the extra property 'addressProof' of site.standard.publication, with its '$type'. The signature covers the DAG-CBOR encoding of this object without 'sig', plus 'publication', the at:// URI of the record that holds it. Trust only the service's own list of keys. Limits: the person controls the record. If they delete it or the property, the name is no longer protected after a lost database. They can also put back an older 'active' proof of their own. So this records the person's wish; it cannot enforce a ban by the operator.",
+      "required": ["address", "state", "issuedAt", "signedAt", "sig"],
+      "properties": {
+        "address": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048,
+          "description": "Full 'https:' address of the blog: lowercase host, no trailing slash, query or fragment."
+        },
+        "state": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["active", "removed"],
+          "description": "'active': restore the address. 'removed': serve nothing, but keep the name reserved for this account. An unknown value is never served, but its name stays reserved."
+        },
+        "issuedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the name was first given to this account. Never changes."
+        },
+        "signedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When this proof was signed."
+        },
+        "sig": {
+          "type": "ref",
+          "ref": "#sig"
+        }
+      }
+    },
+    "sig": {
+      "type": "object",
+      "required": ["key", "value"],
+      "properties": {
+        "key": {
+          "type": "string",
+          "format": "did",
+          "maxLength": 2048,
+          "description": "The did:key of the service."
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "The signature, base64url without padding."
+        }
+      }
+    }
+  }
+}

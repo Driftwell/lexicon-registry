@@ -1,4 +1,6 @@
 export * from './generated/index.js';
+// Our types by group and name, so that consumer code never writes the namespace.
+export * from './generated/org/example.js';
 export * from './address-proof.js';
 export * from './article.js';
 export * from './editor.js';

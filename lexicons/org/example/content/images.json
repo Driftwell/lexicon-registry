@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "object",
-      "description": "Keeps the image blobs of a Markdown article, so that the PDS does not delete them. It is an entry of the 'frontMatter' list of at.markpub.markdown. The text shows an image with normal Markdown, and 'src' of its item holds exactly the same address. Readers that know this object use 'src' only to find the item: they do not load it, and get the blob by its CID from the current PDS of the account that holds the article. The alternative text stays only in the Markdown. Apps that save an article MUST keep items they do not understand, and remove an item only when its image is no longer in the text.",
+      "description": "Draft: may change, because its final form depends on tests with real readers. Keeps the image blobs of a Markdown article, so that the PDS does not delete them. It is an entry of the 'frontMatter' list of at.markpub.markdown. The text shows an image with normal Markdown, and 'src' of its item holds exactly the same address. Readers that know this object use 'src' only to find the item: they do not load it, and get the blob by its CID from the current PDS of the account that holds the article. The alternative text stays only in the Markdown. Apps that save an article MUST keep items they do not understand, and remove an item only when its image is no longer in the text.",
       "required": ["items"],
       "properties": {
         "items": {

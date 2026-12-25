@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Checks a clean clone: installs what is needed, then lints, type checks, tests
-# and builds. Needs Node.js 22.19, git, tar and network access; no root or account.
+# Checks a clean clone: installs what is needed, then lints, type checks, tests,
+# builds and installs the package from a commit into an empty project. Needs Node.js 22.19, git, tar and network access; no root or account.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -32,5 +32,8 @@ step 'Install goat'
 node scripts/install-goat.mjs
 
 bash scripts/checks.sh
+
+step 'Install the package from a commit'
+bash scripts/test-install.sh
 
 step 'All checks passed'

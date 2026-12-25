@@ -1,4 +1,5 @@
 export * from './generated/index.js';
+export * from './generated/org/example.js';
 export * from './address-proof.js';
 export * from './article.js';
 export * from './editor.js';

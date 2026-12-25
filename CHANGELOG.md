@@ -4,6 +4,8 @@ Changes to published paths and types.
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-25
+
 ### Added
 
 - The layout that other projects point to: `lexicons/`, `packages/lexicons/` with `dist/`, `examples/` and `vectors/`, `docs/` and `apps/registry/`.
@@ -18,3 +20,7 @@ Changes to published paths and types.
 - Third-party Lexicons: `at.markpub.markdown`, `at.markpub.text`, `site.standard.document`, `site.standard.publication`, `site.standard.theme.basic`, `site.standard.theme.color` and `com.atproto.label.defs`.
 - Test vectors in `packages/lexicons/vectors/address-proof/`.
 - `docs/public-records.md`, `docs/images.md` and `docs/address-proof.md`.
+- The description of `org.example.content.images` says that it is a draft.
+- Exports `license`, `content` and `layer`: our types and validators without the namespace.
+- The Lexicon JSON of our types in `packages/lexicons/dist/lexicons/`, and the exports `@driftwell/lexicons/lexicons/*` and `@driftwell/lexicons/vectors/*`.
+- The guide `packages/lexicons/README.md`, the command `pnpm run release <version>`, `lexicons-released/`, and `scripts/test-install.sh`, which installs the package from a commit.

@@ -17,10 +17,10 @@ Other projects point to these paths, so do not rename them.
 | Path | Content |
 | --- | --- |
 | `lexicons/` | Our Lexicon JSON, in the path of its type name (`lexicons/org/example/license/statement.json`). The only hand-written source of types. `status.json` in it records the group and state of each type |
-| `lexicons-released/` | A copy of `lexicons/` from the last package release, to find breaking changes (not there before the first release) |
+| `lexicons-released/` | A copy of `lexicons/` from the last package release, to find breaking changes. Written by the release command; never edit it |
 | `namespace.json` | The namespace of our types |
 | `lint-exceptions.json` | Lint warnings that are accepted, each with a reason |
-| `packages/lexicons/` | The types package: generated TypeScript, validators and rule functions |
+| `packages/lexicons/` | The types package: generated TypeScript, validators and rule functions. Its [README](packages/lexicons/README.md) is for consumers |
 | `packages/lexicons/dist/` | The built package, committed to git |
 | `packages/lexicons/examples/<type name>/valid` and `/invalid` | Example JSON for each Lexicon |
 | `packages/lexicons/vectors/<topic>/` | Test vectors in JSON that any implementation can run |
@@ -35,7 +35,7 @@ Other projects point to these paths, so do not rename them.
 bash scripts/validate.sh
 ```
 
-It needs Linux (x86_64 or arm64), Node.js 22.19 or later, git, tar and network access to the npm registry and GitHub. It needs no root, account or secret. It installs pnpm, the packages and [`goat`](https://github.com/bluesky-social/goat) (checked against a SHA-256 kept in `scripts/lib/goat.mjs`), then runs `scripts/checks.sh`: the Lexicon checks ([`docs/conventions.md`](docs/conventions.md) explains them), lint, type checks, tests and the build. It fails if a fresh build differs from the committed `dist/`.
+It needs Linux (x86_64 or arm64), Node.js 22.19 or later, git, tar and network access to the npm registry and GitHub. It needs no root, account or secret. It installs pnpm, the packages and [`goat`](https://github.com/bluesky-social/goat) (checked against a SHA-256 kept in `scripts/lib/goat.mjs`), then runs `scripts/checks.sh`: the Lexicon checks ([`docs/conventions.md`](docs/conventions.md) explains them), lint, type checks, tests and the build. It fails if a fresh build differs from the committed `dist/`. Last, `scripts/test-install.sh` installs the package from a commit into an empty project.
 
 Slow tests belong in separate scripts that `validate.sh` does not run. There are none yet.
 
@@ -55,6 +55,16 @@ The modelling rules and what each check requires are in [`docs/conventions.md`](
 4. Run the checks, then commit the source together with `dist/`.
 
 Never edit `dist/` or `packages/lexicons/src/generated/` by hand.
+
+## Release the package
+
+Add a `## <version>` section to `CHANGELOG.md`, then:
+
+```sh
+corepack pnpm run release <version>
+```
+
+It sets the version, builds `dist/` and copies `lexicons/` to `lexicons-released/`. It does not commit, push, tag or publish. See [`docs/conventions.md`](docs/conventions.md#releasing-the-package) for the version rules.
 
 ## Change the namespace
 

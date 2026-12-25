@@ -93,7 +93,7 @@ Only these changes are compatible:
 Everything else is breaking: a new or removed required field, a field that becomes required, optional or nullable, a changed type, a removed or renamed field, a changed closed union, a new or stricter limit, a removed type, and any change that the check does not know. If it refuses a change that is safe by the [Lexicon rules](https://atproto.com/specs/lexicon), add that case to `scripts/lib/compare.mjs` with a test.
 
 - A type that is `published`, now or in the released status, never breaks. Give the new version a new name.
-- Any other type may break if the `## Unreleased` section of `CHANGELOG.md` has a line that starts with `Breaking:` (a list marker may come first) and gives the full type name:
+- Any other type may break if the `## Unreleased` section of `CHANGELOG.md` (or, for the release command, the section of the version being released) has a line that starts with `Breaking:` (a list marker may come first) and gives the full type name:
 
   ```md
   - Breaking: <namespace>.group.name drops the field `title`.
@@ -112,6 +112,32 @@ export function generate() {
 ```
 
 Use fixed test keys, fixed times and a deterministic signature scheme, so that every run gives the same bytes. Then run `node scripts/generate-vectors.mjs`. The check fails when a file of a generated topic was edited, added or removed. Topics without a generator are written by hand and are not compared.
+
+## Releasing the package
+
+Consumers install `@driftwell/lexicons` from a commit, so a release is a change in this repository. Every task that adds Lexicons ends with one.
+
+1. In `CHANGELOG.md`, move the entries under a heading `## <version>` (a date may follow: `## 0.2.0 - 2027-01-31`) and keep an empty `## Unreleased` above it.
+2. Run:
+
+   ```sh
+   corepack pnpm run release <version>
+   ```
+
+3. Run `bash scripts/validate.sh`, then commit everything.
+
+The command sets the `version` of the package, builds `dist/` and replaces `lexicons-released/` with a copy of `lexicons/`. It does not commit, push, tag or publish. If the build fails, the version and `lexicons-released/` stay as they were.
+
+Versions are semantic. Stay on `0.x` while the namespace is a placeholder. A new Lexicon or optional field raises the middle number (the command does not check this). So does a breaking change, which also needs its `Breaking:` line.
+
+It refuses, and changes nothing, when:
+
+- the version is not of the form `0.1.0`, or is not `0.x` under the placeholder namespace;
+- the version is lower than the present one, or is the present one while `lexicons/` differs from `lexicons-released/`;
+- `CHANGELOG.md` has no list entry under a heading for the version;
+- a breaking change has no `Breaking:` line, changes a `published` type, or does not raise the middle number.
+
+`bash scripts/test-install.sh`, part of `validate.sh`, installs the package from a commit of the present files into an empty project. It validates the `main` examples of every type and runs the `ts` code blocks of `packages/lexicons/README.md`, so each block must run on its own. With a full commit hash it installs from GitHub instead; add `--load-only` for a commit that does not match your checkout.
 
 ## Publishing
 

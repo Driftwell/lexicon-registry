@@ -42,4 +42,5 @@ vitest run
 step 'Build and compare with the committed dist/'
 node scripts/clean.mjs packages/lexicons/.build/dist
 tsc -p packages/lexicons/tsconfig.build.json --outDir packages/lexicons/.build/dist
+node scripts/copy-lexicons.mjs packages/lexicons/.build/dist
 node scripts/check-dist.mjs

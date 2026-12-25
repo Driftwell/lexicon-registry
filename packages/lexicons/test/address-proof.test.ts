@@ -115,6 +115,15 @@ describe('checking an address proof', () => {
     expect(await check(record(change()))).toEqual({ valid: false, reason });
   });
 
+  it('fails with an address that is not in normal form', async () => {
+    const value = record({ ...proof, address: `${fields.address}/` });
+    expect(await check(value)).toEqual({ valid: false, reason: 'invalid-address' });
+  });
+
+  it.each(['https://blog.example/ben', undefined])('fails when the url is %s', async (url) => {
+    expect(await check({ ...record(), url })).toEqual({ valid: false, reason: 'url-mismatch' });
+  });
+
   it('fails when the record address is not one', async () => {
     const result = await check(record(), 'at://ana.example.com/site.standard.publication/1');
     expect(result).toEqual({ valid: false, reason: 'invalid-record-uri' });
