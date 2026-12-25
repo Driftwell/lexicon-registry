@@ -1,0 +1,21 @@
+{
+  "params": {
+    "owner": "did:plc:ana",
+    "limit": 1
+  },
+  "output": {
+    "grants": [
+      {
+        "uri": "entity://did:plc:ana/org.example.layer.grant/3lab2d",
+        "items": ["entity://did:plc:ana/org.example.task/3lab2c"],
+        "access": "write",
+        "operations": ["update"],
+        "copy": "cached",
+        "fields": ["/status"],
+        "expiresAt": "2027-03-01T00:00:00Z"
+      }
+    ],
+    "permissions": ["inboxRead"],
+    "cursor": "1"
+  }
+}

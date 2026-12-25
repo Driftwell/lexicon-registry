@@ -27,11 +27,31 @@
     "group": "stage-1",
     "state": "ready"
   },
+  "org.example.layer.getItem": {
+    "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.getRequest": {
+    "group": "stage-4",
+    "state": "ready"
+  },
   "org.example.layer.grant": {
     "group": "stage-4",
     "state": "ready"
   },
+  "org.example.layer.listGrants": {
+    "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.listShared": {
+    "group": "stage-4",
+    "state": "ready"
+  },
   "org.example.layer.publication": {
+    "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.requestChange": {
     "group": "stage-4",
     "state": "ready"
   },

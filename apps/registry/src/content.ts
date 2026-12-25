@@ -34,6 +34,33 @@ const RULES: Record<string, { document: DocumentName; sections?: string[] }> = {
     sections: ['Draft link', 'Records that hold no content'],
   },
   task: { document: 'layer-records', sections: ['Task'] },
+  'layer.getItem': {
+    document: 'layer-methods',
+    sections: ['Calls and authentication', 'Get an item'],
+  },
+  'layer.listShared': {
+    document: 'layer-methods',
+    sections: ['Calls and authentication', 'List shared items'],
+  },
+  'layer.requestChange': {
+    document: 'layer-methods',
+    sections: [
+      'Calls and authentication',
+      'Ask for a change',
+      'The patch',
+      'StaleBase',
+      'Request IDs and repeats',
+      'Signed summary',
+    ],
+  },
+  'layer.getRequest': {
+    document: 'layer-methods',
+    sections: ['Calls and authentication', 'Check a request'],
+  },
+  'layer.listGrants': {
+    document: 'layer-methods',
+    sections: ['Calls and authentication', 'List own grants'],
+  },
   'content.addressProof': { document: 'address-proof' },
   'registry.defs': {
     document: 'registry-queries',

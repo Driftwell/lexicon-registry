@@ -1,0 +1,11 @@
+{
+  "params": {
+    "owner": "did:plc:ana",
+    "requestId": "01JFTB3K5D"
+  },
+  "output": {
+    "status": "accepted",
+    "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+    "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+  }
+}

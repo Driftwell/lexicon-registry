@@ -1,0 +1,75 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.getRequest",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "What became of a change request that the caller sent. It never returns the content of the request. Needs AT Protocol service authentication: the caller is the issuer of the token.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner", "requestId"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          },
+          "requestId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The caller's ID of the request: 1 to 128 characters of A-Z a-z 0-9 . _ ~ : -, unique for this caller and owner."
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "maxLength": 64,
+              "knownValues": ["accepted", "pending", "rejected", "stale"],
+              "description": "'stale': the item changed or was deleted before the owner decided."
+            },
+            "uri": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 3072,
+              "description": "Address of the item, when known."
+            },
+            "cid": {
+              "type": "string",
+              "format": "cid",
+              "description": "CID of the version that the request gave, when known. Not for delete or share."
+            },
+            "reason": {
+              "type": "string",
+              "maxLength": 64,
+              "knownValues": [
+                "ownerRejected",
+                "itemChanged",
+                "itemDeleted",
+                "notAllowed",
+                "invalid"
+              ],
+              "description": "A fixed code, never free text. It may be missing, for example after a move."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "ItemNotFound",
+          "description": "This caller sent no request with this ID to this owner."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, its PDS cannot be reached for a public record, or the caller's imported access still waits for the owner's confirmation."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,358 @@
+{
+  "cases": [
+    {
+      "name": "create",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "create",
+        "collection": "org.example.task",
+        "record": {
+          "$type": "org.example.task",
+          "title": "Book the venue",
+          "status": "open",
+          "createdAt": "2026-12-23T10:00:00Z"
+        }
+      },
+      "check": "valid"
+    },
+    {
+      "name": "update, as in the spec with its patch as text",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "patch": "[{\"op\":\"replace\",\"path\":\"/status\",\"value\":\"done\"}]",
+        "message": "Venue confirmed"
+      },
+      "check": "valid"
+    },
+    {
+      "name": "delete",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "delete",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei"
+      },
+      "check": "valid"
+    },
+    {
+      "name": "share",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered"
+        }
+      },
+      "check": "valid"
+    },
+    {
+      "name": "signed update",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "patch": "[{\"op\":\"replace\",\"path\":\"/status\",\"value\":\"done\"}]",
+        "message": "Venue confirmed",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "check": "valid"
+    },
+    {
+      "name": "signed delete",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "delete",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "check": "valid"
+    },
+    {
+      "name": "create with an item",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "create",
+        "collection": "org.example.task",
+        "record": {
+          "$type": "org.example.task",
+          "title": "Book the venue",
+          "status": "open",
+          "createdAt": "2026-12-23T10:00:00Z"
+        },
+        "item": "entity://did:plc:ana/org.example.task/3lab2c"
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "create without a record",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "create",
+        "collection": "org.example.task"
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "update without baseCid",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "patch": "[{\"op\":\"replace\",\"path\":\"/status\",\"value\":\"done\"}]",
+        "message": "Venue confirmed"
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "update with the patch as an array",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/status",
+            "value": "done"
+          }
+        ],
+        "message": "Venue confirmed"
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "update with a patch that has a key twice",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "patch": "[{\"op\":\"remove\",\"path\":\"/a\",\"path\":\"/b\"}]",
+        "message": "Venue confirmed"
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "signed update without resultCid",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "patch": "[{\"op\":\"replace\",\"path\":\"/status\",\"value\":\"done\"}]",
+        "message": "Venue confirmed",
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "delete with a patch",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "delete",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "patch": "[{\"op\":\"replace\",\"path\":\"/status\",\"value\":\"done\"}]"
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "delete with resultCid",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "delete",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q"
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "share with baseCid",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered"
+        },
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei"
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "share asking for write",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "write",
+          "copy": "delivered"
+        }
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "share with several audiences",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "grant": {
+          "audience": [
+            "did:plc:ben",
+            "did:plc:cleo"
+          ],
+          "access": "read",
+          "copy": "delivered"
+        }
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "share with items",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered",
+          "items": [
+            "entity://did:plc:ana/org.example.task/3lab2c"
+          ]
+        }
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "share with operations",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered",
+          "operations": [
+            "update"
+          ]
+        }
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "share with fields",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered",
+          "fields": [
+            "/status"
+          ]
+        }
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "unknown operation",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "purge",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei"
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "requestId with a slash",
+      "input": {
+        "requestId": "a/b",
+        "operation": "delete",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei"
+      },
+      "check": "malformed"
+    },
+    {
+      "name": "create of a grant",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "create",
+        "collection": "org.example.layer.grant",
+        "record": {
+          "$type": "org.example.task",
+          "title": "Book the venue",
+          "status": "open",
+          "createdAt": "2026-12-23T10:00:00Z"
+        }
+      },
+      "check": "layer-type"
+    },
+    {
+      "name": "update of a grant",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.layer.grant/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "patch": "[{\"op\":\"replace\",\"path\":\"/status\",\"value\":\"done\"}]",
+        "message": "Venue confirmed"
+      },
+      "check": "layer-type"
+    },
+    {
+      "name": "delete of a grant",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "delete",
+        "item": "entity://did:plc:ana/org.example.layer.grant/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei"
+      },
+      "check": "layer-type"
+    },
+    {
+      "name": "share of a grant",
+      "input": {
+        "requestId": "01JFTB3K5D",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.layer.grant/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered"
+        }
+      },
+      "check": "layer-type"
+    }
+  ]
+}

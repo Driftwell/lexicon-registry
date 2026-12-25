@@ -1,0 +1,143 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.requestChange",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Asks the owner's layer to create, change, delete or share an item. A delete is final: there is no trash and no undo. 'update' takes item, baseCid and patch; 'delete' item and baseCid; 'create' collection and record; 'share' item and grant. All take requestId and may take message and sig; create and update may take resultCid, and SHOULD. Any other field is refused with InvalidRequest, which the schema cannot say: use checkChangeRequest of the types package. A request refused at once does not use up its requestId. A StaleBase error also carries 'currentCid', the CID of the current version, beside 'error' and 'message'; a caller that does not get it reads the item with getItem. Needs AT Protocol service authentication: the caller is the issuer of the token.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          }
+        }
+      },
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["requestId", "operation"],
+          "properties": {
+            "requestId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128,
+              "description": "The caller's ID of the request: 1 to 128 characters of A-Z a-z 0-9 . _ ~ : -, unique for this caller and owner."
+            },
+            "operation": {
+              "type": "string",
+              "maxLength": 64,
+              "knownValues": ["create", "update", "delete", "share"]
+            },
+            "item": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 3072,
+              "description": "For update, delete and share: address of the item."
+            },
+            "baseCid": {
+              "type": "string",
+              "format": "cid",
+              "description": "For update and delete: CID of the version that the request is based on."
+            },
+            "patch": {
+              "type": "string",
+              "maxLength": 1048576,
+              "description": "For update: the JSON Patch (RFC 6902), as JSON text, at most 1 MiB."
+            },
+            "collection": {
+              "type": "string",
+              "format": "nsid",
+              "description": "For create: the type of the new item."
+            },
+            "record": {
+              "type": "unknown",
+              "description": "For create: the new record."
+            },
+            "grant": {
+              "type": "ref",
+              "ref": "org.example.layer.defs#proposedGrant",
+              "description": "For share: the proposed grant. It can give only read access to the item."
+            },
+            "message": {
+              "type": "string",
+              "maxLength": 3000,
+              "maxGraphemes": 300,
+              "description": "Free text for the owner. It is not signed and not kept in history."
+            },
+            "resultCid": {
+              "type": "string",
+              "format": "cid",
+              "description": "For create and update: CID of the record after the change. Required with sig."
+            },
+            "sig": {
+              "type": "ref",
+              "ref": "org.example.layer.defs#signature",
+              "description": "The author's signature of the request summary."
+            }
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {
+              "type": "string",
+              "maxLength": 64,
+              "knownValues": ["accepted", "pending"],
+              "description": "'pending': the request waits for the owner."
+            },
+            "uri": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 3072,
+              "description": "Address of the item. A pending create has none yet; an accepted one always has it."
+            },
+            "cid": {
+              "type": "string",
+              "format": "cid",
+              "description": "CID of the version that the request gave. For an accepted share, the current CID of the item. Missing for delete and while pending."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "ItemNotFound",
+          "description": "No such item, or no grant lets the caller read it. The answer is the same, so that existence is not revealed."
+        },
+        {
+          "name": "ChangeNotAllowed",
+          "description": "The caller can read the item, but no single grant allows this change."
+        },
+        {
+          "name": "StaleBase",
+          "description": "The item changed since 'baseCid'. HTTP status 400, with 'currentCid'."
+        },
+        {
+          "name": "InvalidRecord",
+          "description": "The result does not match its Lexicon."
+        },
+        {
+          "name": "FileNotFound",
+          "description": "The change refers to a file that the caller may not use."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, its PDS cannot be reached for a public record, or the caller's imported access still waits for the owner's confirmation."
+        },
+        {
+          "name": "RequestIdReused",
+          "description": "The caller already used this requestId with other content."
+        }
+      ]
+    }
+  }
+}

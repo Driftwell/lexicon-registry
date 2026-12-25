@@ -35,7 +35,7 @@ The type declarations of the `@atproto` packages need the DOM types. Set one of 
 
 ## Validate a record
 
-Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `layer.declaration`, `layer.grant`, `layer.change`, `layer.suggestion`, `layer.publication`, `task`, `vouch.person`, `vouch.accept` and `vouch.ignore`. Each gives the validator, the type name (`$type`) and the type (`Main`). The queries of an editor registry are under `registry`, and those of vouches under `vouch` (see below).
+Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `layer.declaration`, `layer.grant`, `layer.change`, `layer.suggestion`, `layer.publication`, `task`, `vouch.person`, `vouch.accept` and `vouch.ignore`. Each gives the validator, the type name (`$type`) and the type (`Main`). The queries of an editor registry are under `registry`, those of vouches under `vouch`, and the methods of a layer under `layer` (see below).
 
 ```ts
 import { license } from '@driftwell/lexicons';
@@ -83,6 +83,12 @@ Rules that a schema cannot hold are functions. They take data and return a resul
 | `grantTerms` | What does a grant allow at a time? |
 | `isProtectedType` | Is this a layer type that no grant or request may name? The list is `PROTECTED_TYPES` |
 | `isHistoryRecord`, `isSuggestion`, `isPublication` | Is this record well formed, with no content where none may be? |
+| `checkChangeRequest`, `isRequestId` | Does a change request have the form of its operation? |
+| `compareRequests` | Is a request with a used `requestId` the same request? |
+| `writePatch`, `readPatch`, `applyPatch` | The JSON Patch of a change request, as text, and its result |
+| `patchAllowedByFields` | Does a patch change only the fields that a grant covers? |
+| `readCurrentCid` | What is the current CID in a `StaleBase` error? |
+| `changeSummary`, `changeSummaryFromHistory`, `changeSummaryBytes`, `signChange`, `verifyChange` | The signed summary of a change request, and its check from history. You pass in the signing key |
 | `findConnectPage`, `createConnectRequest`, `checkConnectRequest`, `readConnectResponse` and the other connect functions | A service's request for access, and a layer's checks of it (see below) |
 | `isProofAddress`, `readAddressProof`, `signAddressProof`, `checkAddressProof` | Address proofs. You pass in the signing key, or the list of accepted public keys |
 
@@ -240,6 +246,54 @@ if (isHistoryRecord({ ...change, record: { title: 'x' } })) throw new Error('con
 
 The rules are in [`docs/layer-records.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/layer-records.md).
 
+## Layer methods
+
+`layer.getItem`, `layer.listShared`, `layer.getRequest` and `layer.listGrants` are queries and `layer.requestChange` is a procedure. All need service authentication and name the owner in the `owner` parameter. A `patch` is JSON Patch as text. To sign a request, compute the CID that the record will have:
+
+```ts
+import { P256Keypair } from '@atproto/crypto';
+import {
+  applyPatch,
+  changeSummary,
+  checkChangeRequest,
+  readPatch,
+  recordCid,
+  signChange,
+  task,
+  verifyChange,
+  writePatch,
+} from '@driftwell/lexicons';
+
+const owner = 'did:plc:ana';
+const record = { $type: task.$type, title: 'Book the venue', createdAt: '2026-12-23T10:00:00Z' };
+const patch = writePatch([{ op: 'add', path: '/status', value: 'done' }]);
+const request = {
+  requestId: '01JFTB3K5D',
+  operation: 'update',
+  item: `entity://${owner}/${task.$type}/3lab2c`,
+  baseCid: await recordCid(record),
+  resultCid: await recordCid(applyPatch(record, readPatch(patch))),
+};
+
+const keypair = await P256Keypair.create();
+const summary = changeSummary(owner, request);
+const sig = await signChange(summary, keypair);
+if (checkChangeRequest({ ...request, patch, sig }) !== 'valid') throw new Error('malformed');
+if (!(await verifyChange(summary, sig))) throw new Error('bad signature');
+```
+
+Send it with the `Client` of `@atproto/lex`, with the service token in the headers:
+
+```js
+const result = await client.xrpcSafe(layer.requestChange.main, { params: { owner }, body, headers });
+if (!result.success) {
+  // For StaleBase. Without a CID, read the item with layer.getItem.
+  const current = readCurrentCid(result);
+}
+```
+
+The rules are in [`docs/layer-methods.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/layer-methods.md).
+
 ## Connect requests
 
 A service asks for access to private data by sending the person to their layer's `/connect` page with a signed request. The service uses `findConnectPage`, `createConnectRequest`, `connectUrl` and `readConnectResponse`; the layer uses `readConnectIssuer`, `checkConnectRequest` and `buildConnectResponse`. You pass in the DID documents and a store of used IDs.
@@ -309,6 +363,9 @@ The package holds the Lexicon JSON of our types, in the path of each type name, 
 ```text
 @driftwell/lexicons/lexicons/<namespace folders>/license/statement.json
 @driftwell/lexicons/vectors/address-proof/cases.json
+@driftwell/lexicons/vectors/change-requests/patch.json
+@driftwell/lexicons/vectors/change-requests/requests.json
+@driftwell/lexicons/vectors/change-requests/summaries.json
 @driftwell/lexicons/vectors/cid/cases.json
 @driftwell/lexicons/vectors/connect/cases.json
 @driftwell/lexicons/vectors/entity-uri/cases.json

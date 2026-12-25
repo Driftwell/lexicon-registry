@@ -1,0 +1,67 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.getItem",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Reads an item that is granted to the caller, or a public record that a grant of the caller lists. It returns only the current version: old versions are not kept. Needs AT Protocol service authentication: the caller is the issuer of the token.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner", "uri"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "Address of the item: 'entity://' for a private item, 'at://' for a public record."
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["uri", "cid", "record", "copy"],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 3072,
+              "description": "Address of the item."
+            },
+            "cid": {
+              "type": "string",
+              "format": "cid",
+              "description": "CID of the current version."
+            },
+            "record": {
+              "type": "unknown",
+              "description": "The current version of the item."
+            },
+            "copy": {
+              "type": "string",
+              "maxLength": 64,
+              "knownValues": ["live", "cached", "delivered"],
+              "description": "What the reader may keep, and MUST respect. If several grants cover the item, the mode that lets the reader keep the most. An unknown value counts as live."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "ItemNotFound",
+          "description": "No such item, or no grant lets the caller read it. The answer is the same, so that existence is not revealed."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, its PDS cannot be reached for a public record, or the caller's imported access still waits for the owner's confirmation."
+        }
+      ]
+    }
+  }
+}

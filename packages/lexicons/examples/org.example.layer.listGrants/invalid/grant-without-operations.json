@@ -1,0 +1,13 @@
+{
+  "output": {
+    "grants": [
+      {
+        "uri": "entity://did:plc:ana/org.example.layer.grant/3lab2d",
+        "items": ["entity://did:plc:ana/org.example.task/3lab2c"],
+        "access": "read",
+        "copy": "live"
+      }
+    ],
+    "permissions": []
+  }
+}

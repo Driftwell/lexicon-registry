@@ -2,6 +2,16 @@
 
 Changes to published paths and types.
 
+## 0.7.0 - 2026-12-25
+
+### Added
+
+- The queries `org.example.layer.getItem`, `org.example.layer.listShared`, `org.example.layer.getRequest` and `org.example.layer.listGrants`, and the procedure `org.example.layer.requestChange` (group `stage-4`, state `ready`).
+- The exports `writePatch`, `readPatch`, `applyPatch`, `patchAllowedByFields`, `InvalidPatchError`, `PATCH_LIMITS`, `PatchOperation`, `isRequestId`, `checkChangeRequest`, `compareRequests`, `readCurrentCid`, `ChangeRequest`, `ChangeRequestCheck`, `ChangeOperation`, `RequestFacts`, `changeSummary`, `changeSummaryFromHistory`, `changeSummaryBytes`, `signChange`, `verifyChange`, `ChangeSummary`, `SummaryFields` and `ChangeSigner` of `@driftwell/lexicons`, and the exports of the five types under `org.example` and `layer`.
+- Test vectors in `packages/lexicons/vectors/change-requests/`.
+- `docs/layer-methods.md`, served by the registry site at `/docs/layer-methods`.
+- Examples of a procedure are checked in the installed package too.
+
 ## 0.6.0 - 2026-12-25
 
 ### Added

@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "name": "replace a plain value",
+      "before": {
+        "$type": "org.example.task",
+        "title": "Book the venue",
+        "status": "open",
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "patch": "[{\"op\":\"replace\",\"path\":\"/status\",\"value\":\"done\"}]",
+      "after": {
+        "$type": "org.example.task",
+        "title": "Book the venue",
+        "status": "done",
+        "createdAt": "2026-12-23T10:00:00Z"
+      },
+      "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+      "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "output": {
+    "items": [
+      {
+        "$type": "org.example.layer.listShared#sharedItem",
+        "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+        "collection": "org.example.task"
+      }
+    ],
+    "cursor": "1",
+    "more": false
+  }
+}

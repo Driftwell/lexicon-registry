@@ -48,12 +48,12 @@ function setup() {
   });
 }
 
-/** The validator of each part of a query, as a consumer writes it after the name. */
-const QUERY_PARTS = { params: '$params', output: '$output.schema' };
+/** The validator of each part of a method, as a consumer writes it after the name. */
+const METHOD_PARTS = { params: '$params', input: '$input.schema', output: '$output.schema' };
 
 /**
  * The lines that check one type: its name constant and its examples. Records and
- * objects are validated by their main definition, queries part by part, and
+ * objects are validated by their main definition, methods part by part, and
  * Lexicons with only definitions by each definition.
  *
  * @param {any} doc
@@ -61,6 +61,7 @@ const QUERY_PARTS = { params: '$params', output: '$output.schema' };
  */
 function typeAssertions(doc, name) {
   const main = doc.defs.main?.type;
+  const method = main === 'query' || main === 'procedure';
   const folder = join(root, 'packages/lexicons/examples', doc.id);
   const lines = [];
   let valid = 0;
@@ -71,9 +72,9 @@ function typeAssertions(doc, name) {
       // Files in folders are examples of other definitions than main.
       if (parts.length !== (main === undefined ? 2 : 1)) continue;
       const json = readJson(join(folder, kind, file));
-      let schemaParts = main === 'query' ? Object.entries(json) : [];
-      if (main === 'query' && Object.hasOwn(json, 'error')) {
-        // An error has no schema: its name must be one that the query declares.
+      let schemaParts = method ? Object.entries(json) : [];
+      if (method && Object.hasOwn(json, 'error')) {
+        // An error has no schema: its name must be one that the method declares.
         lines.push(
           `assert.equal(declares(${name}.main.errors, ${JSON.stringify(json.error)}), ` +
             `${kind === 'valid'}, ${JSON.stringify(`${doc.id} ${kind}/${file}`)});`,
@@ -81,21 +82,20 @@ function typeAssertions(doc, name) {
         schemaParts = schemaParts.filter(([part]) => part !== 'error');
       }
       /** @type {[string, unknown][]} Validator and value. */
-      const checks =
-        main === 'query'
-          ? schemaParts.map(([part, value]) => {
-              const validator = QUERY_PARTS[/** @type {keyof typeof QUERY_PARTS} */ (part)];
-              if (!validator) throw new Error(`${doc.id}: no validator for "${part}"`);
-              return [`${name}.${validator}`, value];
-            })
-          : main === undefined
-            ? [[`${name}.${parts[0]}`, json]]
-            : [[name, json]];
+      const checks = method
+        ? schemaParts.map(([part, value]) => {
+            const validator = METHOD_PARTS[/** @type {keyof typeof METHOD_PARTS} */ (part)];
+            if (!validator) throw new Error(`${doc.id}: no validator for "${part}"`);
+            return [`${name}.${validator}`, value];
+          })
+        : main === undefined
+          ? [[`${name}.${parts[0]}`, json]]
+          : [[name, json]];
       // Schemas that are not a main definition have no "$" helpers.
-      const method = main === 'record' || main === 'object' ? '$safeValidate' : 'safeValidate';
+      const validate = main === 'record' || main === 'object' ? '$safeValidate' : 'safeValidate';
       for (const [validator, value] of checks) {
         lines.push(
-          `assert.equal(accepts((value) => ${validator}.${method}(value), ${JSON.stringify(value)}), ` +
+          `assert.equal(accepts((value) => ${validator}.${validate}(value), ${JSON.stringify(value)}), ` +
             `${kind === 'valid'}, ${JSON.stringify(`${doc.id} ${kind}/${file}`)});`,
         );
       }
@@ -104,7 +104,7 @@ function typeAssertions(doc, name) {
   }
   if (valid === 0) throw new Error(`${doc.id} has no valid example`);
 
-  const constant = main === 'query' ? '$lxm' : main === undefined ? '$nsid' : '$type';
+  const constant = method ? '$lxm' : main === undefined ? '$nsid' : '$type';
   return [`assert.equal(${name}.${constant}, ${JSON.stringify(doc.id)});`, ...lines];
 }
 

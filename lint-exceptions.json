@@ -3,5 +3,10 @@
     "nsid": "org.example.layer.suggestion",
     "rule": "large-string",
     "reason": "A waiting request holds its whole JSON Patch as text, up to 1 MiB, because the owner must see all of it. The record is private and never published."
+  },
+  {
+    "nsid": "org.example.layer.requestChange",
+    "rule": "large-string",
+    "reason": "A change request carries its JSON Patch as text, up to 1 MiB, the limit that the task sets for it."
   }
 ]

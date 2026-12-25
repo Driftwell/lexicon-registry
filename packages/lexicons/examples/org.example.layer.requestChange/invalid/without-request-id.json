@@ -1,0 +1,7 @@
+{
+  "input": {
+    "operation": "delete",
+    "item": "entity://did:plc:ana/org.example.task/3lab2c",
+    "baseCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+  }
+}

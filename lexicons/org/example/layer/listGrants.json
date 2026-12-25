@@ -1,0 +1,135 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.listGrants",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Lists the caller's own active grants and owner-only permissions, never those of others. Expired grants, grants and permissions removed by disconnecting, and imported ones that wait for the owner do not appear. Needs AT Protocol service authentication: the caller is the issuer of the token.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["grants", "permissions"],
+          "properties": {
+            "grants": {
+              "type": "array",
+              "maxLength": 100,
+              "items": {
+                "type": "ref",
+                "ref": "#grant"
+              }
+            },
+            "permissions": {
+              "type": "array",
+              "maxLength": 16,
+              "items": {
+                "type": "string",
+                "maxLength": 64,
+                "knownValues": ["inboxRead", "inboxManage", "inboxDelete"]
+              },
+              "description": "Names of the owner-only permissions that the caller holds. The same on every page."
+            },
+            "cursor": {
+              "type": "string",
+              "maxLength": 1024,
+              "description": "Missing when there are no more grants."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, its PDS cannot be reached for a public record, or the caller's imported access still waits for the owner's confirmation."
+        }
+      ]
+    },
+    "grant": {
+      "type": "object",
+      "description": "What one grant of the caller really allows, with defaults applied. It has 'items' or 'collections'.",
+      "required": ["uri", "access", "operations", "copy"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 3072,
+          "description": "Address of the grant."
+        },
+        "items": {
+          "type": "array",
+          "maxLength": 1000,
+          "items": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "Address of an item."
+          },
+          "description": "The items covered."
+        },
+        "collections": {
+          "type": "array",
+          "maxLength": 100,
+          "items": {
+            "type": "string",
+            "format": "nsid"
+          },
+          "description": "Types of which every current and future private item is covered."
+        },
+        "access": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["read", "suggest", "write"]
+        },
+        "operations": {
+          "type": "array",
+          "maxLength": 16,
+          "items": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["create", "update", "delete", "share"]
+          },
+          "description": "Empty for read access."
+        },
+        "copy": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["live", "cached", "delivered"]
+        },
+        "fields": {
+          "type": "array",
+          "maxLength": 100,
+          "items": {
+            "type": "string",
+            "maxLength": 1024
+          },
+          "description": "JSON Pointers of the only fields that can change. If missing, all can."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "datetime"
+        }
+      }
+    }
+  }
+}

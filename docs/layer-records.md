@@ -98,7 +98,7 @@ A grant gives one person or service access to items. Sharing with a team makes o
 - A pointer covers its field and everything below it: `/a` covers `/a` and `/a/b`, but not `/ab`.
 - A `move` or `copy` in a JSON Patch counts for both of its paths, `from` and `path`, so both MUST be covered.
 
-The function that applies these rules to a patch belongs to the change request methods.
+`patchAllowedByFields` applies these rules to a patch: see [field limits of a patch](layer-methods.md#field-limits).
 
 ### Waiting for confirmation
 
@@ -124,7 +124,7 @@ One record for each accepted change request.
 
 History MUST NOT keep the patch, the record, any field value or the message of the request, which may quote content.
 
-The signature still works without them, because the author signs a short summary of the request that names the resulting CID, not the patch. The history record holds every signed value, or it can be read from the item address. The encoding of the summary is defined with the change request methods. Without a signature, the history is only the owner's word about who made the change.
+The signature still works without them, because the author signs a short summary of the request that names the resulting CID, not the patch. The history record holds every signed value, or it can be read from the item address. The encoding of the summary is in [signed summary](layer-methods.md#signed-summary). Without a signature, the history is only the owner's word about who made the change.
 
 What history can and cannot do:
 

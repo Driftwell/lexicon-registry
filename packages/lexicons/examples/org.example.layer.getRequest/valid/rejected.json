@@ -1,0 +1,7 @@
+{
+  "output": {
+    "status": "rejected",
+    "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+    "reason": "ownerRejected"
+  }
+}

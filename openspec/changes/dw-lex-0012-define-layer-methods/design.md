@@ -17,7 +17,7 @@ All can change until DW-LEX-0020.
 ### Lexicons
 
 - `getItem`: params `owner`, `uri` (format `uri`). Output required `uri`, `cid`, `record` (`unknown`), `copy` (`knownValues`).
-- `listShared`: output `items` (open union of `#sharedItem {uri, type, cid}`, `#deletedItem {uri}`, `#unsharedItem {uri}`), required `cursor`, required boolean `more`, optional `reset`. A union keeps CIDs and types out of removals by shape. `more` is needed because the cursor is always returned. `reset` is an addition: without it a caller that sends a cursor of an old server misses removals. Alternative: another error name, rejected as the task fixes the names.
+- `listShared`: output `items` (open union of `#sharedItem {uri, collection, cid}` (the item's type; a field named `type` is a reserved word in some languages and the lint warns about it), `#deletedItem {uri}`, `#unsharedItem {uri}`), required `cursor`, required boolean `more`, optional `reset`. A union keeps CIDs and types out of removals by shape. `more` is needed because the cursor is always returned. `reset` is an addition: without it a caller that sends a cursor of an old server misses removals. Alternative: another error name, rejected as the task fixes the names.
 - `requestChange`: one flat input object, as in the spec's example, with `operation` as `knownValues`. Per-operation shape is a rule function (`checkChangeRequest`, closed field lists, also inside `grant` and `sig`), as for the records. Alternative: a union per operation, rejected because it nests the spec's request. `record` is `unknown`; `patch` `maxLength` 1048576; `message` as in `layer.suggestion`. Output `status`, optional `uri`, `cid`.
 - `getRequest`: output `status`, optional `uri`, `cid`, `reason`. `reason` is a token (`knownValues` `ownerRejected`, `itemChanged`, `itemDeleted`, `notAllowed`, `invalid`), never free text. Stored outcomes have no reason, so it may be missing. No record changes.
 - `listGrants`: output `grants` (`#grant {uri, collections?, items?, access, operations, copy, fields?, expiresAt?}`), `permissions` (names, `knownValues` the three inbox ones; on every page), optional `cursor` (absent at the end).
@@ -39,7 +39,7 @@ Shape (`InvalidRequest`), authentication, `AccountUnavailable`, repeat of `reque
 
 ### Patch
 
-`src/json-patch.ts`: `writePatch`, `readPatch`, `applyPatch`, `patchAllowedByFields`. Own implementation: it must refuse duplicate keys in the text (a small scanner beside `JSON.parse`), `__proto__` segments, and growth without limit (at most 10,000 operations and 8 MiB of result, checked while applying, because `copy` can double a value each time). No new dependency. Field cover is by whole pointer segments; adding or removing an array entry (also by `move` or `copy`) needs the array covered; `test` changes nothing and does not count.
+`src/json-patch.ts`: `writePatch`, `readPatch`, `applyPatch`, `patchAllowedByFields`. Own implementation: it must refuse duplicate keys in the text (a small scanner beside `JSON.parse`), `__proto__` segments, and growth without limit (at most 10,000 operations and 8 MiB of result, checked while applying, because `copy` can double a value each time; all `copy` operations together at most 8 MiB, or a patch could copy and remove a large value thousands of times; at most 257 levels). No new dependency. Field cover is by whole pointer segments; adding or removing an array entry (also by `move` or `copy`) needs the array covered; `test` changes nothing and does not count.
 
 ### StaleBase
 

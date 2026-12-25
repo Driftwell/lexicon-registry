@@ -1,0 +1,6 @@
+{
+  "params": {
+    "owner": "did:plc:ana",
+    "limit": 101
+  }
+}

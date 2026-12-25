@@ -13,3 +13,6 @@ export * from './item-uri.js';
 export * from './record-cid.js';
 export * from './layer-records.js';
 export * from './connect.js';
+export * from './json-patch.js';
+export * from './change-requests.js';
+export * from './change-signature.js';

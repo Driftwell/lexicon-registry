@@ -1,0 +1,454 @@
+{
+  "cases": [
+    {
+      "name": "create",
+      "summary": {
+        "$type": "org.example.layer.defs#changeSummary",
+        "owner": "did:plc:ana",
+        "requestId": "01JFTB3K5D",
+        "operation": "create",
+        "collection": "org.example.task",
+        "resultCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei"
+      },
+      "bytes": "pmUkdHlwZXgkb3JnLmV4YW1wbGUubGF5ZXIuZGVmcyNjaGFuZ2VTdW1tYXJ5ZW93bmVya2RpZDpwbGM6YW5haW9wZXJhdGlvbmZjcmVhdGVpcmVxdWVzdElkajAxSkZUQjNLNURpcmVzdWx0Q2lkeDtiYWZ5cmVpYm03N3FmdmEyYXFvb2h2YXFrcnp2M2ZuZW9oZmI1NjNwdmhlY2gzN2pvemFibGs0b3BlaWpjb2xsZWN0aW9ucG9yZy5leGFtcGxlLnRhc2s",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "create",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "resultCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "changedFields": [
+          "createdAt",
+          "status",
+          "title"
+        ],
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "d_28ORtdcZ0gowR2s9PB0o2iSNsN_TXVqDVZB8Ap9gdAEXYpZpBEUzPBWPRxhKbwAeqCoqp62DBALmnxLk2Lfg"
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "create, another owner",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "create",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:cleo/org.example.task/3lab2c",
+        "resultCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "changedFields": [
+          "createdAt",
+          "status",
+          "title"
+        ],
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "d_28ORtdcZ0gowR2s9PB0o2iSNsN_TXVqDVZB8Ap9gdAEXYpZpBEUzPBWPRxhKbwAeqCoqp62DBALmnxLk2Lfg"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "create, changed item",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "create",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/net.sample.note/3lab2c",
+        "resultCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "changedFields": [
+          "createdAt",
+          "status",
+          "title"
+        ],
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "d_28ORtdcZ0gowR2s9PB0o2iSNsN_TXVqDVZB8Ap9gdAEXYpZpBEUzPBWPRxhKbwAeqCoqp62DBALmnxLk2Lfg"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "create, another requestId",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "create",
+        "requestId": "another",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "resultCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "changedFields": [
+          "createdAt",
+          "status",
+          "title"
+        ],
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "d_28ORtdcZ0gowR2s9PB0o2iSNsN_TXVqDVZB8Ap9gdAEXYpZpBEUzPBWPRxhKbwAeqCoqp62DBALmnxLk2Lfg"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "create, wrong resultCid",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "create",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "resultCid": "bafyreibjk2zm52hfizr454i2vrctndr2q2oimlwxu36s3or2icabptr6by",
+        "changedFields": [
+          "createdAt",
+          "status",
+          "title"
+        ],
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "d_28ORtdcZ0gowR2s9PB0o2iSNsN_TXVqDVZB8Ap9gdAEXYpZpBEUzPBWPRxhKbwAeqCoqp62DBALmnxLk2Lfg"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "update",
+      "summary": {
+        "$type": "org.example.layer.defs#changeSummary",
+        "owner": "did:plc:ana",
+        "requestId": "01JFTB3K5D",
+        "operation": "update",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q"
+      },
+      "bytes": "p2RpdGVteCxlbnRpdHk6Ly9kaWQ6cGxjOmFuYS9vcmcuZXhhbXBsZS50YXNrLzNsYWIyY2UkdHlwZXgkb3JnLmV4YW1wbGUubGF5ZXIuZGVmcyNjaGFuZ2VTdW1tYXJ5ZW93bmVya2RpZDpwbGM6YW5hZ2Jhc2VDaWR4O2JhZnlyZWlibTc3cWZ2YTJhcW9vaHZhcWtyenYzZm5lb2hmYjU2M3B2aGVjaDM3am96YWJsazRvcGVpaW9wZXJhdGlvbmZ1cGRhdGVpcmVxdWVzdElkajAxSkZUQjNLNURpcmVzdWx0Q2lkeDtiYWZ5cmVpZzc2ZWt5eW5wM2FoaG9nNTdrN2tqNHV4M2FrdXJzc2JyZnphcDc0aGR3N25sbmRmcGk3cQ",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "update",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zQ3shTMCpN6JTkhzy9Hm5stBCT4E946PLZYJxS8tDc9C22aAq",
+          "value": "oU6XhbuTx3wnej3yUJgKFyYWq_IKd1qabuiKU2YdI4w26dldryJ9ItYm4-HYMfgzEW8SZPG-wlJlf3kfEp2NBA"
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "update, another owner",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "update",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:cleo/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zQ3shTMCpN6JTkhzy9Hm5stBCT4E946PLZYJxS8tDc9C22aAq",
+          "value": "oU6XhbuTx3wnej3yUJgKFyYWq_IKd1qabuiKU2YdI4w26dldryJ9ItYm4-HYMfgzEW8SZPG-wlJlf3kfEp2NBA"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "update, changed item",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "update",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2e",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zQ3shTMCpN6JTkhzy9Hm5stBCT4E946PLZYJxS8tDc9C22aAq",
+          "value": "oU6XhbuTx3wnej3yUJgKFyYWq_IKd1qabuiKU2YdI4w26dldryJ9ItYm4-HYMfgzEW8SZPG-wlJlf3kfEp2NBA"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "update, another requestId",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "update",
+        "requestId": "another",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zQ3shTMCpN6JTkhzy9Hm5stBCT4E946PLZYJxS8tDc9C22aAq",
+          "value": "oU6XhbuTx3wnej3yUJgKFyYWq_IKd1qabuiKU2YdI4w26dldryJ9ItYm4-HYMfgzEW8SZPG-wlJlf3kfEp2NBA"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "update, wrong resultCid",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "update",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "resultCid": "bafyreibjk2zm52hfizr454i2vrctndr2q2oimlwxu36s3or2icabptr6by",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zQ3shTMCpN6JTkhzy9Hm5stBCT4E946PLZYJxS8tDc9C22aAq",
+          "value": "oU6XhbuTx3wnej3yUJgKFyYWq_IKd1qabuiKU2YdI4w26dldryJ9ItYm4-HYMfgzEW8SZPG-wlJlf3kfEp2NBA"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "update, wrong baseCid",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "update",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreie4wsabjwg6t6cyczct4ch36pcjjqattg6eeuhzg72zxvtr3355sa",
+        "resultCid": "bafyreig76ekyynp3ahhog57k7kj4ux3akurssbrfzap74hdw7nlndfpi7q",
+        "changedFields": [
+          "status"
+        ],
+        "sig": {
+          "key": "did:key:zQ3shTMCpN6JTkhzy9Hm5stBCT4E946PLZYJxS8tDc9C22aAq",
+          "value": "oU6XhbuTx3wnej3yUJgKFyYWq_IKd1qabuiKU2YdI4w26dldryJ9ItYm4-HYMfgzEW8SZPG-wlJlf3kfEp2NBA"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "delete",
+      "summary": {
+        "$type": "org.example.layer.defs#changeSummary",
+        "owner": "did:plc:ana",
+        "requestId": "01JFTB3K5D",
+        "operation": "delete",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei"
+      },
+      "bytes": "pmRpdGVteCxlbnRpdHk6Ly9kaWQ6cGxjOmFuYS9vcmcuZXhhbXBsZS50YXNrLzNsYWIyY2UkdHlwZXgkb3JnLmV4YW1wbGUubGF5ZXIuZGVmcyNjaGFuZ2VTdW1tYXJ5ZW93bmVya2RpZDpwbGM6YW5hZ2Jhc2VDaWR4O2JhZnlyZWlibTc3cWZ2YTJhcW9vaHZhcWtyenYzZm5lb2hmYjU2M3B2aGVjaDM3am96YWJsazRvcGVpaW9wZXJhdGlvbmZkZWxldGVpcmVxdWVzdElkajAxSkZUQjNLNUQ",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "delete",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "RDlAaO0TCCquoObb4gwSCoGIMiJ1O-HxZDn98Y8bZvQ78m_3VBF-BTZH5zhLQzyAThabc96DHCW5976Z11iuOQ"
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "delete, another owner",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "delete",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:cleo/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "RDlAaO0TCCquoObb4gwSCoGIMiJ1O-HxZDn98Y8bZvQ78m_3VBF-BTZH5zhLQzyAThabc96DHCW5976Z11iuOQ"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "delete, changed item",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "delete",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2e",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "RDlAaO0TCCquoObb4gwSCoGIMiJ1O-HxZDn98Y8bZvQ78m_3VBF-BTZH5zhLQzyAThabc96DHCW5976Z11iuOQ"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "delete, another requestId",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "delete",
+        "requestId": "another",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreibm77qfva2aqoohvaqkrzv3fneohfb563pvhech37jozablk4opei",
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "RDlAaO0TCCquoObb4gwSCoGIMiJ1O-HxZDn98Y8bZvQ78m_3VBF-BTZH5zhLQzyAThabc96DHCW5976Z11iuOQ"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "delete, wrong baseCid",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "delete",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "baseCid": "bafyreie4wsabjwg6t6cyczct4ch36pcjjqattg6eeuhzg72zxvtr3355sa",
+        "sig": {
+          "key": "did:key:zDnaevbv4wf7275QhP4EjKo2Nfsgy3Hf24aDDA831EMKe7gVe",
+          "value": "RDlAaO0TCCquoObb4gwSCoGIMiJ1O-HxZDn98Y8bZvQ78m_3VBF-BTZH5zhLQzyAThabc96DHCW5976Z11iuOQ"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "share",
+      "summary": {
+        "$type": "org.example.layer.defs#changeSummary",
+        "owner": "did:plc:ana",
+        "requestId": "01JFTB3K5D",
+        "operation": "share",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered"
+        }
+      },
+      "bytes": "pmRpdGVteCxlbnRpdHk6Ly9kaWQ6cGxjOmFuYS9vcmcuZXhhbXBsZS50YXNrLzNsYWIyY2UkdHlwZXgkb3JnLmV4YW1wbGUubGF5ZXIuZGVmcyNjaGFuZ2VTdW1tYXJ5ZWdyYW50o2Rjb3B5aWRlbGl2ZXJlZGZhY2Nlc3NkcmVhZGhhdWRpZW5jZWtkaWQ6cGxjOmRhbmVvd25lcmtkaWQ6cGxjOmFuYWlvcGVyYXRpb25lc2hhcmVpcmVxdWVzdElkajAxSkZUQjNLNUQ",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "share",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered"
+        },
+        "grantUri": "entity://did:plc:ana/org.example.layer.grant/3lab2d",
+        "sig": {
+          "key": "did:key:zQ3shTMCpN6JTkhzy9Hm5stBCT4E946PLZYJxS8tDc9C22aAq",
+          "value": "TguAlWekYe2flo0mu_312LtiQnxWNuWRznMEuSAPrfV70Io2blb4lTS-ZtiumTCu714Za-KNUkUOlMh0nWVTzg"
+        }
+      },
+      "valid": true
+    },
+    {
+      "name": "share, another owner",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "share",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:cleo/org.example.task/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered"
+        },
+        "grantUri": "entity://did:plc:ana/org.example.layer.grant/3lab2d",
+        "sig": {
+          "key": "did:key:zQ3shTMCpN6JTkhzy9Hm5stBCT4E946PLZYJxS8tDc9C22aAq",
+          "value": "TguAlWekYe2flo0mu_312LtiQnxWNuWRznMEuSAPrfV70Io2blb4lTS-ZtiumTCu714Za-KNUkUOlMh0nWVTzg"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "share, changed item",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "share",
+        "requestId": "01JFTB3K5D",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2e",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered"
+        },
+        "grantUri": "entity://did:plc:ana/org.example.layer.grant/3lab2d",
+        "sig": {
+          "key": "did:key:zQ3shTMCpN6JTkhzy9Hm5stBCT4E946PLZYJxS8tDc9C22aAq",
+          "value": "TguAlWekYe2flo0mu_312LtiQnxWNuWRznMEuSAPrfV70Io2blb4lTS-ZtiumTCu714Za-KNUkUOlMh0nWVTzg"
+        }
+      },
+      "valid": false
+    },
+    {
+      "name": "share, another requestId",
+      "history": {
+        "$type": "org.example.layer.change",
+        "author": "did:plc:ben",
+        "operation": "share",
+        "requestId": "another",
+        "createdAt": "2026-12-23T10:00:00Z",
+        "item": "entity://did:plc:ana/org.example.task/3lab2c",
+        "grant": {
+          "audience": "did:plc:dan",
+          "access": "read",
+          "copy": "delivered"
+        },
+        "grantUri": "entity://did:plc:ana/org.example.layer.grant/3lab2d",
+        "sig": {
+          "key": "did:key:zQ3shTMCpN6JTkhzy9Hm5stBCT4E946PLZYJxS8tDc9C22aAq",
+          "value": "TguAlWekYe2flo0mu_312LtiQnxWNuWRznMEuSAPrfV70Io2blb4lTS-ZtiumTCu714Za-KNUkUOlMh0nWVTzg"
+        }
+      },
+      "valid": false
+    }
+  ]
+}

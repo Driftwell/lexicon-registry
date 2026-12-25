@@ -1,0 +1,117 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.listShared",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Lists the items that the caller can read. Without a cursor: all items shared now. With one: only what changed since, each item once with its latest state. An item is reported only to a caller that could read it, and nothing that happens to it after the access ended is reported. Needs AT Protocol service authentication: the caller is the issuer of the token.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "The cursor of an earlier answer."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["items", "cursor", "more"],
+          "properties": {
+            "items": {
+              "type": "array",
+              "maxLength": 100,
+              "items": {
+                "type": "union",
+                "refs": ["#sharedItem", "#deletedItem", "#unsharedItem"]
+              }
+            },
+            "cursor": {
+              "type": "string",
+              "maxLength": 1024,
+              "description": "Always returned. Pass it in a later call to get what changed since this answer."
+            },
+            "more": {
+              "type": "boolean",
+              "description": "Whether more is waiting now: call again with the cursor."
+            },
+            "reset": {
+              "type": "boolean",
+              "description": "The server could not use the cursor, for example after the account moved, and answered as without one. The caller drops every item that is not listed, once it has read all pages."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, its PDS cannot be reached for a public record, or the caller's imported access still waits for the owner's confirmation."
+        }
+      ]
+    },
+    "sharedItem": {
+      "type": "object",
+      "description": "An item that the caller can read, in its current version.",
+      "required": ["uri", "collection", "cid"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 3072,
+          "description": "Address of the item."
+        },
+        "collection": {
+          "type": "string",
+          "format": "nsid",
+          "description": "Type of the item."
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the current version."
+        }
+      }
+    },
+    "deletedItem": {
+      "type": "object",
+      "description": "An item that was deleted while the caller could read it. The address only.",
+      "required": ["uri"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 3072,
+          "description": "Address of the item."
+        }
+      }
+    },
+    "unsharedItem": {
+      "type": "object",
+      "description": "An item that is no longer shared with the caller. The address only.",
+      "required": ["uri"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 3072,
+          "description": "Address of the item."
+        }
+      }
+    }
+  }
+}
