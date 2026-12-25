@@ -88,3 +88,63 @@ export type { EditorBundle };
 /** The web app as a file in the account of the publisher. The caller MUST check that its hash matches the CID. */
 declare const editorBundle: l.TypedObjectSchema<"org.example.registry.defs#editorBundle", l.Validator<EditorBundle, EditorBundle>>;
 export { editorBundle };
+/** What a registry answers about one service listing. Only an 'active' result has 'active'; a result with another status MUST NOT carry it or any of its fields. The types package has the rule function isServiceResultConsistent, because the schema cannot say this. A listing is not a review: 'active' means valid, proven and not hidden, and apps SHOULD say so. */
+type ServiceResult = {
+    $type?: "org.example.registry.defs#serviceResult";
+    /**
+     * Address of the service record.
+     */
+    "uri": l.AtUriString;
+    /**
+     * 'active' means valid, proven and not hidden, not reviewed. 'invalid' also covers a listing without a passed proof or without a valid app record. 'unavailable' means that the account is not active. A caller MUST treat an unknown value as not active.
+     */
+    "status": "active" | "invalid" | "unavailable" | "deleted" | "hidden" | "not-found" | l.UnknownString;
+    /**
+     * Present if and only if the status is 'active'.
+     */
+    "active"?: ActiveService;
+    /**
+     * A public reason for a status other than 'active'. An 'active' result MUST NOT have one. The known values are those for 'hidden'.
+     */
+    "reason"?: "malware-or-phishing" | "impersonation" | "spam" | "illegal-content" | "code-mismatch" | l.UnknownString;
+};
+export type { ServiceResult };
+/** What a registry answers about one service listing. Only an 'active' result has 'active'; a result with another status MUST NOT carry it or any of its fields. The types package has the rule function isServiceResultConsistent, because the schema cannot say this. A listing is not a review: 'active' means valid, proven and not hidden, and apps SHOULD say so. */
+declare const serviceResult: l.TypedObjectSchema<"org.example.registry.defs#serviceResult", l.Validator<ServiceResult, ServiceResult>>;
+export { serviceResult };
+/** The content of an active service listing. A listing is not a review: 'active' means valid, proven and not hidden, and apps SHOULD say so. It has no ratings, user counts or accounts that use the service. */
+type ActiveService = {
+    $type?: "org.example.registry.defs#activeService";
+    /**
+     * CID of the service record.
+     */
+    "cid": l.CidString;
+    /**
+     * The service record, as read.
+     */
+    "record": l.LexMap;
+    /**
+     * CID of the app record.
+     */
+    "appCid": l.CidString;
+    /**
+     * The app record that the service record names, as read but without 'accountIndicators', which a registry MUST NOT pass on. Without that field it does not match 'appCid', so a caller that wants to verify it reads the record from the PDS.
+     */
+    "app": l.LexMap;
+    /**
+     * The host of 'url' in the service record, which the proof is about.
+     */
+    "host": string;
+    /**
+     * The proof that passed.
+     */
+    "proof": "handle" | "file" | l.UnknownString;
+    /**
+     * When the proof was checked.
+     */
+    "checkedAt": l.DatetimeString;
+};
+export type { ActiveService };
+/** The content of an active service listing. A listing is not a review: 'active' means valid, proven and not hidden, and apps SHOULD say so. It has no ratings, user counts or accounts that use the service. */
+declare const activeService: l.TypedObjectSchema<"org.example.registry.defs#activeService", l.Validator<ActiveService, ActiveService>>;
+export { activeService };

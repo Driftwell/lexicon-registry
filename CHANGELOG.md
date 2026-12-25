@@ -2,6 +2,17 @@
 
 Changes to published paths and types.
 
+## 0.8.0 - 2026-12-25
+
+### Added
+
+- The public record `org.example.registry.service`, by which an operator lists a service, and the public queries `org.example.registry.searchServices` and `org.example.registry.getServices` (group `registry`, state `ready`).
+- The definitions `serviceResult` and `activeService` in `org.example.registry.defs`.
+- The exports `checkServiceRecord`, `ServiceRecordCheck` and `isServiceResultConsistent` of `@driftwell/lexicons`, and the exports of the three new types under `org.example` and `registry`.
+- Third-party Lexicons `community.lexicon.app.profile`, `community.lexicon.app.entry` and `community.lexicon.app.defs`, exported as `community.lexicon.app`.
+- Test vectors in `packages/lexicons/vectors/registry-services/`.
+- `docs/service-listing.md`, with the proof rules, served by the registry site at `/docs/service-listing`, and the service result in `docs/registry-queries.md`.
+
 ## 0.7.0 - 2026-12-25
 
 ### Added

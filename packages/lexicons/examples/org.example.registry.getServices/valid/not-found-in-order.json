@@ -1,0 +1,46 @@
+{
+  "params": {
+    "uris": [
+      "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+      "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab9z"
+    ]
+  },
+  "output": {
+    "services": [
+      {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "active",
+        "active": {
+          "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "record": {
+            "$type": "org.example.registry.service",
+            "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+            "kind": "layer",
+            "url": "https://layer.example/",
+            "service": "did:web:layer.example#entity_layer",
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "app": {
+            "$type": "community.lexicon.app.profile",
+            "name": "Example layer",
+            "links": [
+              {
+                "uri": "https://layer.example/",
+                "role": "community.lexicon.app.defs#linkRoleWebsite"
+              }
+            ],
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "host": "layer.example",
+          "proof": "file",
+          "checkedAt": "2026-12-25T10:00:00Z"
+        }
+      },
+      {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab9z",
+        "status": "not-found"
+      }
+    ]
+  }
+}

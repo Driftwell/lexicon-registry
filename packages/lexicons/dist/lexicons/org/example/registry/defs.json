@@ -147,6 +147,82 @@
           "description": "In bytes."
         }
       }
+    },
+    "serviceResult": {
+      "type": "object",
+      "description": "What a registry answers about one service listing. Only an 'active' result has 'active'; a result with another status MUST NOT carry it or any of its fields. The types package has the rule function isServiceResultConsistent, because the schema cannot say this. A listing is not a review: 'active' means valid, proven and not hidden, and apps SHOULD say so.",
+      "required": ["uri", "status"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "at-uri",
+          "description": "Address of the service record."
+        },
+        "status": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["active", "invalid", "unavailable", "deleted", "hidden", "not-found"],
+          "description": "'active' means valid, proven and not hidden, not reviewed. 'invalid' also covers a listing without a passed proof or without a valid app record. 'unavailable' means that the account is not active. A caller MUST treat an unknown value as not active."
+        },
+        "active": {
+          "type": "ref",
+          "ref": "#activeService",
+          "description": "Present if and only if the status is 'active'."
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": [
+            "malware-or-phishing",
+            "impersonation",
+            "spam",
+            "illegal-content",
+            "code-mismatch"
+          ],
+          "description": "A public reason for a status other than 'active'. An 'active' result MUST NOT have one. The known values are those for 'hidden'."
+        }
+      }
+    },
+    "activeService": {
+      "type": "object",
+      "description": "The content of an active service listing. A listing is not a review: 'active' means valid, proven and not hidden, and apps SHOULD say so. It has no ratings, user counts or accounts that use the service.",
+      "required": ["cid", "record", "appCid", "app", "host", "proof", "checkedAt"],
+      "properties": {
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the service record."
+        },
+        "record": {
+          "type": "unknown",
+          "description": "The service record, as read."
+        },
+        "appCid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the app record."
+        },
+        "app": {
+          "type": "unknown",
+          "description": "The app record that the service record names, as read but without 'accountIndicators', which a registry MUST NOT pass on. Without that field it does not match 'appCid', so a caller that wants to verify it reads the record from the PDS."
+        },
+        "host": {
+          "type": "string",
+          "maxLength": 253,
+          "description": "The host of 'url' in the service record, which the proof is about."
+        },
+        "proof": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["handle", "file"],
+          "description": "The proof that passed."
+        },
+        "checkedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the proof was checked."
+        }
+      }
     }
   }
 }

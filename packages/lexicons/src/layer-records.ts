@@ -1,8 +1,9 @@
 // Rules of the layer records that a schema cannot hold. They are in
 // docs/layer-records.md. The functions take data and make no network calls.
 import { isDatetimeString, isValidDid } from '@atproto/syntax';
-import { isEntityUri, isOwner } from './entity-uri.js';
+import { isEntityUri } from './entity-uri.js';
 import { isItemUri } from './item-uri.js';
+import { parseServiceRef } from './service-ref.js';
 import * as strongRef from './generated/com/atproto/repo/strongRef.defs.js';
 import * as change from './generated/org/example/layer/change.defs.js';
 import * as declaration from './generated/org/example/layer/declaration.defs.js';
@@ -18,8 +19,6 @@ export type DeclarationReading =
   | { result: 'no-layer' }
   | { result: 'invalid' };
 
-const SERVICE_ID = /^[A-Za-z0-9._-]+$/;
-
 /**
  * Reads a declaration. Pass `undefined` only if the PDS answered that there is
  * no record: a failed fetch is not that. For `no-layer` and `invalid`, contact
@@ -31,9 +30,9 @@ export function readDeclaration(record: unknown): DeclarationReading {
   if (!parsed.success) return { result: 'invalid' };
   const { service } = parsed.value;
   if (service === undefined) return { result: 'no-layer' };
-  const [did = '', serviceId = '', ...rest] = service.split('#');
-  if (rest.length > 0 || !isOwner(did) || !SERVICE_ID.test(serviceId)) return { result: 'invalid' };
-  return { result: 'layer', service, did, serviceId };
+  const parts = parseServiceRef(service);
+  if (parts === undefined) return { result: 'invalid' };
+  return { result: 'layer', service, ...parts };
 }
 
 /** Milliseconds of a datetime of the AT Protocol, or `NaN` if it is not one. */

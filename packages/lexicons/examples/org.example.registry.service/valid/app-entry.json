@@ -1,0 +1,7 @@
+{
+  "$type": "org.example.registry.service",
+  "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.entry/3lab2d",
+  "kind": "blog",
+  "url": "https://blog.example/",
+  "createdAt": "2026-12-24T10:00:00Z"
+}

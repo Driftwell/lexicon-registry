@@ -1,8 +1,8 @@
 # Registry queries
 
-The public queries by which apps find editors in a registry: `registry.searchEditors`, `registry.getEditors` and `registry.listEditorVersions`. Names are given without the prefix of our namespace (see `namespace.json`). The record that a registry indexes is `layer.editor`, described in [Public records](public-records.md#editor-listing-layereditor). [The spec](spec.md) says that anyone can build a registry of these records but defines no queries, so they are an addition. They can change until the types are published to the network.
+The public queries by which apps find editors in a registry: `registry.searchEditors`, `registry.getEditors` and `registry.listEditorVersions`, and the result shapes of all registry queries. The queries for whole services are in [Service listing](service-listing.md). Names are given without the prefix of our namespace (see `namespace.json`). The record that a registry indexes is `layer.editor`, described in [Public records](public-records.md#editor-listing-layereditor). [The spec](spec.md) says that anyone can build a registry of these records but defines no queries, so they are an addition. They can change until the types are published to the network.
 
-All three are public XRPC queries: they only read, and need no authentication.
+All three editor queries are public XRPC queries: they only read, and need no authentication.
 
 ## Editor result: `registry.defs`
 
@@ -40,6 +40,42 @@ The `active` part has:
 | `bundle` | yes | `cid`, `mimeType` and `size` in bytes |
 | `bundleCheck` | yes | The registry's own check of the bundle: `pending`, `ok`, `mismatch` or `missing` |
 | `firstSeenAt`, `updatedAt` | yes | When this registry first saw the editor, and last saw it change |
+
+## Service result: `registry.defs`
+
+`registry.searchServices` and `registry.getServices` ([Service listing](service-listing.md)) answer with service results (`registry.defs#serviceResult`).
+
+| Field | Required | Content |
+| --- | --- | --- |
+| `uri` | yes | Address (`at://`) of the service record |
+| `status` | yes | As for editors, see below |
+| `active` | only when `active` | The content of the listing (`#activeService`) |
+| `reason` | no | A public reason with the values of editor results, never for an `active` result |
+
+| Status | Meaning |
+| --- | --- |
+| `active` | Valid, proven and not hidden |
+| `invalid` | The record is not a valid service record, it has no passed proof, or it has no valid app record |
+| `unavailable` | The account is not active |
+| `deleted` | The record was deleted |
+| `hidden` | The registry hides it |
+| `not-found` | The registry does not know the address |
+
+Treat an unknown status as not active. `active` does **not** mean reviewed, and apps SHOULD say so.
+
+The `active` part has:
+
+| Field | Required | Content |
+| --- | --- | --- |
+| `cid`, `record` | yes | CID and content of the service record |
+| `appCid`, `app` | yes | CID and content of the app record that the service record names |
+| `host` | yes | The host of `url`, which the proof is about |
+| `proof` | yes | The proof that passed: `handle` or `file` |
+| `checkedAt` | yes | When it was checked |
+
+`app` is passed on without `accountIndicators`. It then no longer matches `appCid`, so a caller that wants to verify it reads the record from the PDS. A result has no ratings, user counts or lists of accounts that use a service.
+
+The schema cannot say all of this, and it does not look inside `record` and `app`. Check each result with `isServiceResultConsistent` of the types package: only an `active` result has the `active` part, no other result has a field of it, and in an active one the record passes `checkServiceRecord` for the account in `uri`, `app` is a valid record of the type that the record names, and `host` is that of `url`.
 
 ## Search editors: `registry.searchEditors`
 

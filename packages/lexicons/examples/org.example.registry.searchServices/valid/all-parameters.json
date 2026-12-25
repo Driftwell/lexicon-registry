@@ -1,0 +1,12 @@
+{
+  "params": {
+    "q": "layer",
+    "kind": "layer",
+    "limit": 100,
+    "cursor": "next"
+  },
+  "output": {
+    "services": [],
+    "cursor": "next"
+  }
+}

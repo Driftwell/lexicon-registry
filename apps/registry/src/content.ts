@@ -64,7 +64,16 @@ const RULES: Record<string, { document: DocumentName; sections?: string[] }> = {
   'content.addressProof': { document: 'address-proof' },
   'registry.defs': {
     document: 'registry-queries',
-    sections: ['Editor result', 'Rules for callers'],
+    sections: ['Editor result', 'Service result', 'Rules for callers'],
+  },
+  'registry.service': { document: 'service-listing', sections: ['Service record', 'Proof'] },
+  'registry.searchServices': {
+    document: 'service-listing',
+    sections: ['Search services', 'Rules for callers'],
+  },
+  'registry.getServices': {
+    document: 'service-listing',
+    sections: ['Get services', 'Rules for callers'],
   },
   'registry.searchEditors': {
     document: 'registry-queries',

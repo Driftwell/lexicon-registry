@@ -35,7 +35,7 @@ The type declarations of the `@atproto` packages need the DOM types. Set one of 
 
 ## Validate a record
 
-Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `layer.declaration`, `layer.grant`, `layer.change`, `layer.suggestion`, `layer.publication`, `task`, `vouch.person`, `vouch.accept` and `vouch.ignore`. Each gives the validator, the type name (`$type`) and the type (`Main`). The queries of an editor registry are under `registry`, those of vouches under `vouch`, and the methods of a layer under `layer` (see below).
+Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `layer.declaration`, `layer.grant`, `layer.change`, `layer.suggestion`, `layer.publication`, `task`, `vouch.person`, `vouch.accept` and `vouch.ignore`. Each gives the validator, the type name (`$type`) and the type (`Main`). The service listing is `registry.service`. The queries of the registry are under `registry`, those of vouches under `vouch`, and the methods of a layer under `layer` (see below).
 
 ```ts
 import { license } from '@driftwell/lexicons';
@@ -59,7 +59,7 @@ console.log(statement.license);
 
 A record with blobs or links that you read as plain JSON (`{"$type": "blob", ...}`, `{"$link": "..."}`) has to be converted with `jsonToLex` from `@atproto/lex` before you validate it. Add `@atproto/lex` to your project at the version that this package's `package.json` names.
 
-The types of others that ours build on are exported under their full names: `com.atproto.repo.strongRef`, `at.markpub` and `site.standard`.
+The types of others that ours build on are exported under their full names: `com.atproto.repo.strongRef`, `at.markpub`, `site.standard` and `community.lexicon.app`.
 
 ## Use a rule function
 
@@ -75,6 +75,8 @@ Rules that a schema cannot hold are functions. They take data and return a resul
 | `matchImages` | Which images of a Markdown body have which item? |
 | `isHomepageUrl` | May an app link to this editor homepage? |
 | `isEditorResultConsistent` | Does the content of a registry's editor result agree with its status? |
+| `checkServiceRecord` | Does a service listing follow the rules? If not, why? |
+| `isServiceResultConsistent` | Does the content of a registry's service result agree with its status and records? |
 | `checkVouch` | Is a vouch valid at a time, with these acceptances? If not, why? |
 | `vouchExpiryLimit` | What is the latest `expiresAt` of a vouch made at this time? |
 | `readDeclaration` | Does a declaration name a layer, no layer, or is it invalid? |
@@ -139,6 +141,39 @@ console.log(editors.map((editor) => editor.status));
 ```
 
 `active` means valid and not hidden, not reviewed, and apps SHOULD say so. Check the hash of a bundle yourself. The other rules for callers are in [`docs/registry-queries.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/registry-queries.md).
+
+## Service listings
+
+`registry.service` is a public record by which an operator lists a service. It points to a `community.lexicon.app.profile` or `entry` record of the same account, exported as `community.lexicon.app`. It is only the operator's claim: before you show it, check it with `checkServiceRecord` and check one proof of the website, as in [`docs/service-listing.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/service-listing.md). The package checks no proof.
+
+`registry.searchServices` and `registry.getServices` are public queries without authentication. Check each result with `isServiceResultConsistent` too. A listing is not a review, and apps SHOULD say so.
+
+```ts
+import {
+  checkServiceRecord,
+  community,
+  isServiceResultConsistent,
+  registry,
+} from '@driftwell/lexicons';
+
+const account = 'did:plc:abcdefghijklmnopqrstuvwx';
+const record = {
+  $type: registry.service.$type,
+  app: `at://${account}/${community.lexicon.app.profile.$type}/self`,
+  kind: 'blog',
+  url: 'https://blog.example/',
+  createdAt: '2026-12-24T10:00:00Z',
+};
+const check = checkServiceRecord(record, account);
+if (check !== 'valid') throw new Error(check);
+
+const answer: unknown = {
+  services: [{ uri: `at://${account}/${registry.service.$type}/3lab2c`, status: 'not-found' }],
+};
+const result = registry.getServices.$output.schema.safeParse(answer);
+if (!result.success) throw new Error(result.reason.message);
+console.log(result.value.services.filter(isServiceResultConsistent).map((one) => one.status));
+```
 
 ## Vouches
 
@@ -374,6 +409,7 @@ The package holds the Lexicon JSON of our types, in the path of each type name, 
 @driftwell/lexicons/vectors/layer-records/grant.json
 @driftwell/lexicons/vectors/layer-records/records.json
 @driftwell/lexicons/vectors/registry-editors/cases.json
+@driftwell/lexicons/vectors/registry-services/cases.json
 @driftwell/lexicons/vectors/vouch/cases.json
 ```
 

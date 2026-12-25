@@ -75,11 +75,23 @@
     "group": "registry",
     "state": "ready"
   },
+  "org.example.registry.getServices": {
+    "group": "registry",
+    "state": "ready"
+  },
   "org.example.registry.listEditorVersions": {
     "group": "registry",
     "state": "ready"
   },
   "org.example.registry.searchEditors": {
+    "group": "registry",
+    "state": "ready"
+  },
+  "org.example.registry.searchServices": {
+    "group": "registry",
+    "state": "ready"
+  },
+  "org.example.registry.service": {
     "group": "registry",
     "state": "ready"
   },

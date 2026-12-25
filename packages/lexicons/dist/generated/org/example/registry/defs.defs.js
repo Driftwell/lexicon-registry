@@ -13,3 +13,9 @@ export { activeEditor };
 /** The web app as a file in the account of the publisher. The caller MUST check that its hash matches the CID. */
 const editorBundle = /*#__PURE__*/ l.typedObject($nsid, "editorBundle", /*#__PURE__*/ l.object({ "cid": /*#__PURE__*/ l.string({ "format": "cid" }), "mimeType": /*#__PURE__*/ l.string({ "maxLength": 128 }), "size": /*#__PURE__*/ l.integer({ "minimum": 0 }) }));
 export { editorBundle };
+/** What a registry answers about one service listing. Only an 'active' result has 'active'; a result with another status MUST NOT carry it or any of its fields. The types package has the rule function isServiceResultConsistent, because the schema cannot say this. A listing is not a review: 'active' means valid, proven and not hidden, and apps SHOULD say so. */
+const serviceResult = /*#__PURE__*/ l.typedObject($nsid, "serviceResult", /*#__PURE__*/ l.object({ "uri": /*#__PURE__*/ l.string({ "format": "at-uri" }), "status": /*#__PURE__*/ l.string({ "maxLength": 64 }), "active": /*#__PURE__*/ l.optional(/*#__PURE__*/ l.ref((() => activeService))), "reason": /*#__PURE__*/ l.optional(/*#__PURE__*/ l.string({ "maxLength": 64 })) }));
+export { serviceResult };
+/** The content of an active service listing. A listing is not a review: 'active' means valid, proven and not hidden, and apps SHOULD say so. It has no ratings, user counts or accounts that use the service. */
+const activeService = /*#__PURE__*/ l.typedObject($nsid, "activeService", /*#__PURE__*/ l.object({ "cid": /*#__PURE__*/ l.string({ "format": "cid" }), "record": /*#__PURE__*/ l.lexMap(), "appCid": /*#__PURE__*/ l.string({ "format": "cid" }), "app": /*#__PURE__*/ l.lexMap(), "host": /*#__PURE__*/ l.string({ "maxLength": 253 }), "proof": /*#__PURE__*/ l.string({ "maxLength": 64 }), "checkedAt": /*#__PURE__*/ l.string({ "format": "datetime" }) }));
+export { activeService };

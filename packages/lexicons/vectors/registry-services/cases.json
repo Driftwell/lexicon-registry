@@ -1,0 +1,990 @@
+{
+  "cases": [
+    {
+      "name": "service: invalid/no-app",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "$type": "org.example.registry.service",
+        "kind": "layer",
+        "url": "https://layer.example/",
+        "service": "did:web:layer.example#entity_layer",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "service: invalid/no-kind",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+        "url": "https://layer.example/",
+        "service": "did:web:layer.example#entity_layer",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "service: invalid/no-url",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+        "kind": "layer",
+        "service": "did:web:layer.example#entity_layer",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "service: valid/app-entry",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": true,
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.entry/3lab2d",
+        "kind": "blog",
+        "url": "https://blog.example/",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "service: valid/blog",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": true,
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+        "kind": "blog",
+        "url": "https://blog.example/",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "service: valid/layer",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": true,
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+        "kind": "layer",
+        "url": "https://layer.example/",
+        "service": "did:web:layer.example#entity_layer",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "service: valid/unknown-kind",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": true,
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+        "kind": "calendar",
+        "url": "https://blog.example/",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "rule: an unknown kind",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": true,
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+        "kind": "calendar",
+        "url": "https://layer.example/",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "rule: an app in another account",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:zyxwvutsrqponmlkjihgfedc/community.lexicon.app.profile/self",
+        "kind": "layer",
+        "url": "https://layer.example/",
+        "service": "did:web:layer.example#entity_layer",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "rule: a handle as authority of the app",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://layer.example/community.lexicon.app.profile/self",
+        "kind": "layer",
+        "url": "https://layer.example/",
+        "service": "did:web:layer.example#entity_layer",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "rule: an app of another type",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "kind": "layer",
+        "url": "https://layer.example/",
+        "service": "did:web:layer.example#entity_layer",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "rule: an app without a record key",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile",
+        "kind": "layer",
+        "url": "https://layer.example/",
+        "service": "did:web:layer.example#entity_layer",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "rule: an http address",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+        "kind": "layer",
+        "url": "http://layer.example/",
+        "service": "did:web:layer.example#entity_layer",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "rule: a layer without a service",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+        "kind": "layer",
+        "url": "https://layer.example/",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "rule: a service without a service ID",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+        "kind": "layer",
+        "url": "https://layer.example/",
+        "service": "did:web:layer.example",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "rule: a blog with a service",
+      "type": "org.example.registry.service",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "$type": "org.example.registry.service",
+        "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+        "kind": "blog",
+        "url": "https://layer.example/",
+        "service": "did:web:layer.example#entity_layer",
+        "createdAt": "2026-12-24T10:00:00Z"
+      },
+      "account": "did:plc:abcdefghijklmnopqrstuvwx"
+    },
+    {
+      "name": "app: a profile with details",
+      "type": "community.lexicon.app.profile",
+      "part": "main",
+      "valid": true,
+      "value": {
+        "$type": "community.lexicon.app.profile",
+        "name": "Example layer",
+        "description": "Keeps private items for its users.",
+        "status": "community.lexicon.app.defs#released",
+        "links": [
+          {
+            "uri": "https://layer.example/",
+            "role": "community.lexicon.app.defs#linkRoleWebsite"
+          },
+          {
+            "uri": "https://layer.example/privacy",
+            "role": "community.lexicon.app.defs#linkRolePrivacyPolicy"
+          },
+          {
+            "uri": "https://layer.example/terms",
+            "role": "community.lexicon.app.defs#linkRoleTermsOfService"
+          }
+        ],
+        "createdAt": "2026-12-24T10:00:00Z"
+      }
+    },
+    {
+      "name": "app: an entry",
+      "type": "community.lexicon.app.entry",
+      "part": "main",
+      "valid": true,
+      "value": {
+        "$type": "community.lexicon.app.entry",
+        "name": "Example layer",
+        "description": "Keeps private items for its users.",
+        "status": "community.lexicon.app.defs#released",
+        "links": [
+          {
+            "uri": "https://layer.example/",
+            "role": "community.lexicon.app.defs#linkRoleWebsite"
+          },
+          {
+            "uri": "https://layer.example/privacy",
+            "role": "community.lexicon.app.defs#linkRolePrivacyPolicy"
+          },
+          {
+            "uri": "https://layer.example/terms",
+            "role": "community.lexicon.app.defs#linkRoleTermsOfService"
+          }
+        ],
+        "createdAt": "2026-12-24T10:00:00Z"
+      }
+    },
+    {
+      "name": "app: a profile without links",
+      "type": "community.lexicon.app.profile",
+      "part": "main",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "$type": "community.lexicon.app.profile",
+        "name": "Example layer",
+        "description": "Keeps private items for its users.",
+        "status": "community.lexicon.app.defs#released",
+        "createdAt": "2026-12-24T10:00:00Z"
+      }
+    },
+    {
+      "name": "searchServices: invalid/limit-above-max",
+      "type": "org.example.registry.searchServices",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "limit": 101
+      }
+    },
+    {
+      "name": "searchServices: invalid/limit-zero",
+      "type": "org.example.registry.searchServices",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "limit": 0
+      }
+    },
+    {
+      "name": "searchServices: invalid/no-services",
+      "type": "org.example.registry.searchServices",
+      "part": "output",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {}
+    },
+    {
+      "name": "searchServices: valid/all-parameters (params)",
+      "type": "org.example.registry.searchServices",
+      "part": "params",
+      "valid": true,
+      "value": {
+        "q": "layer",
+        "kind": "layer",
+        "limit": 100,
+        "cursor": "next"
+      }
+    },
+    {
+      "name": "searchServices: valid/all-parameters (output)",
+      "type": "org.example.registry.searchServices",
+      "part": "output",
+      "valid": true,
+      "value": {
+        "services": [],
+        "cursor": "next"
+      }
+    },
+    {
+      "name": "searchServices: valid/no-parameter (params)",
+      "type": "org.example.registry.searchServices",
+      "part": "params",
+      "valid": true,
+      "value": {}
+    },
+    {
+      "name": "searchServices: valid/no-parameter (output)",
+      "type": "org.example.registry.searchServices",
+      "part": "output",
+      "valid": true,
+      "value": {
+        "services": [
+          {
+            "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+            "status": "active",
+            "active": {
+              "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+              "record": {
+                "$type": "org.example.registry.service",
+                "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+                "kind": "layer",
+                "url": "https://layer.example/",
+                "service": "did:web:layer.example#entity_layer",
+                "createdAt": "2026-12-24T10:00:00Z"
+              },
+              "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+              "app": {
+                "$type": "community.lexicon.app.profile",
+                "name": "Example layer",
+                "links": [
+                  {
+                    "uri": "https://layer.example/",
+                    "role": "community.lexicon.app.defs#linkRoleWebsite"
+                  }
+                ],
+                "createdAt": "2026-12-24T10:00:00Z"
+              },
+              "host": "layer.example",
+              "proof": "file",
+              "checkedAt": "2026-12-25T10:00:00Z"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "getServices: invalid/no-address",
+      "type": "org.example.registry.getServices",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "uris": []
+      }
+    },
+    {
+      "name": "getServices: invalid/result-without-status",
+      "type": "org.example.registry.getServices",
+      "part": "output",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "services": [
+          {
+            "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c"
+          }
+        ]
+      }
+    },
+    {
+      "name": "getServices: invalid/too-many-addresses",
+      "type": "org.example.registry.getServices",
+      "part": "params",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "uris": [
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab0",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab1",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab3",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab4",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab5",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab6",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab7",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab8",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab9",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab10",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab11",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab12",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab13",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab14",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab15",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab16",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab17",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab18",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab19",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab20",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab21",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab22",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab23",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab24",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab25",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab26",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab27",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab28",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab29",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab30",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab31",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab32",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab33",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab34",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab35",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab36",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab37",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab38",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab39",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab40",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab41",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab42",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab43",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab44",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab45",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab46",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab47",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab48",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab49",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab50"
+        ]
+      }
+    },
+    {
+      "name": "getServices: valid/fifty-addresses",
+      "type": "org.example.registry.getServices",
+      "part": "params",
+      "valid": true,
+      "value": {
+        "uris": [
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab0",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab1",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab3",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab4",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab5",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab6",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab7",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab8",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab9",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab10",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab11",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab12",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab13",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab14",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab15",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab16",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab17",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab18",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab19",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab20",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab21",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab22",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab23",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab24",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab25",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab26",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab27",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab28",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab29",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab30",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab31",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab32",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab33",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab34",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab35",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab36",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab37",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab38",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab39",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab40",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab41",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab42",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab43",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab44",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab45",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab46",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab47",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab48",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab49"
+        ]
+      }
+    },
+    {
+      "name": "getServices: valid/not-found-in-order (params)",
+      "type": "org.example.registry.getServices",
+      "part": "params",
+      "valid": true,
+      "value": {
+        "uris": [
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+          "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab9z"
+        ]
+      }
+    },
+    {
+      "name": "getServices: valid/not-found-in-order (output)",
+      "type": "org.example.registry.getServices",
+      "part": "output",
+      "valid": true,
+      "value": {
+        "services": [
+          {
+            "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+            "status": "active",
+            "active": {
+              "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+              "record": {
+                "$type": "org.example.registry.service",
+                "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+                "kind": "layer",
+                "url": "https://layer.example/",
+                "service": "did:web:layer.example#entity_layer",
+                "createdAt": "2026-12-24T10:00:00Z"
+              },
+              "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+              "app": {
+                "$type": "community.lexicon.app.profile",
+                "name": "Example layer",
+                "links": [
+                  {
+                    "uri": "https://layer.example/",
+                    "role": "community.lexicon.app.defs#linkRoleWebsite"
+                  }
+                ],
+                "createdAt": "2026-12-24T10:00:00Z"
+              },
+              "host": "layer.example",
+              "proof": "file",
+              "checkedAt": "2026-12-25T10:00:00Z"
+            }
+          },
+          {
+            "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab9z",
+            "status": "not-found"
+          }
+        ]
+      }
+    },
+    {
+      "name": "defs: invalid/activeService/no-proof",
+      "type": "org.example.registry.defs",
+      "part": "activeService",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "record": {
+          "$type": "org.example.registry.service",
+          "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+          "kind": "layer",
+          "url": "https://layer.example/",
+          "service": "did:web:layer.example#entity_layer",
+          "createdAt": "2026-12-24T10:00:00Z"
+        },
+        "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "app": {
+          "$type": "community.lexicon.app.profile",
+          "name": "Example layer",
+          "links": [
+            {
+              "uri": "https://layer.example/",
+              "role": "community.lexicon.app.defs#linkRoleWebsite"
+            }
+          ],
+          "createdAt": "2026-12-24T10:00:00Z"
+        },
+        "host": "layer.example",
+        "checkedAt": "2026-12-25T10:00:00Z"
+      }
+    },
+    {
+      "name": "defs: invalid/serviceResult/no-address",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "status": "deleted"
+      }
+    },
+    {
+      "name": "defs: invalid/serviceResult/no-status",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": false,
+      "refusedBy": "schema",
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c"
+      }
+    },
+    {
+      "name": "defs: valid/activeService/all-fields",
+      "type": "org.example.registry.defs",
+      "part": "activeService",
+      "valid": true,
+      "value": {
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "record": {
+          "$type": "org.example.registry.service",
+          "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+          "kind": "layer",
+          "url": "https://layer.example/",
+          "service": "did:web:layer.example#entity_layer",
+          "createdAt": "2026-12-24T10:00:00Z"
+        },
+        "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "app": {
+          "$type": "community.lexicon.app.profile",
+          "name": "Example layer",
+          "links": [
+            {
+              "uri": "https://layer.example/",
+              "role": "community.lexicon.app.defs#linkRoleWebsite"
+            }
+          ],
+          "createdAt": "2026-12-24T10:00:00Z"
+        },
+        "host": "layer.example",
+        "proof": "file",
+        "checkedAt": "2026-12-25T10:00:00Z"
+      }
+    },
+    {
+      "name": "defs: valid/serviceResult/active",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "active",
+        "active": {
+          "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "record": {
+            "$type": "org.example.registry.service",
+            "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+            "kind": "layer",
+            "url": "https://layer.example/",
+            "service": "did:web:layer.example#entity_layer",
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "app": {
+            "$type": "community.lexicon.app.profile",
+            "name": "Example layer",
+            "links": [
+              {
+                "uri": "https://layer.example/",
+                "role": "community.lexicon.app.defs#linkRoleWebsite"
+              }
+            ],
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "host": "layer.example",
+          "proof": "file",
+          "checkedAt": "2026-12-25T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "defs: valid/serviceResult/hidden-with-reason",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "hidden",
+        "reason": "spam"
+      }
+    },
+    {
+      "name": "defs: valid/serviceResult/status-only",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "invalid"
+      }
+    },
+    {
+      "name": "rule: unknown extra field",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": true,
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "hidden",
+        "seenAt": "2026-12-25T10:00:00Z"
+      }
+    },
+    {
+      "name": "rule: hidden with the active part",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "hidden",
+        "active": {
+          "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "record": {
+            "$type": "org.example.registry.service",
+            "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+            "kind": "layer",
+            "url": "https://layer.example/",
+            "service": "did:web:layer.example#entity_layer",
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "app": {
+            "$type": "community.lexicon.app.profile",
+            "name": "Example layer",
+            "links": [
+              {
+                "uri": "https://layer.example/",
+                "role": "community.lexicon.app.defs#linkRoleWebsite"
+              }
+            ],
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "host": "layer.example",
+          "proof": "file",
+          "checkedAt": "2026-12-25T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "rule: hidden with the app",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "hidden",
+        "app": {
+          "$type": "community.lexicon.app.profile",
+          "name": "Example layer",
+          "links": [
+            {
+              "uri": "https://layer.example/",
+              "role": "community.lexicon.app.defs#linkRoleWebsite"
+            }
+          ],
+          "createdAt": "2026-12-24T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "rule: active without the active part",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "active"
+      }
+    },
+    {
+      "name": "rule: active with a reason",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "active",
+        "active": {
+          "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "record": {
+            "$type": "org.example.registry.service",
+            "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+            "kind": "layer",
+            "url": "https://layer.example/",
+            "service": "did:web:layer.example#entity_layer",
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "app": {
+            "$type": "community.lexicon.app.profile",
+            "name": "Example layer",
+            "links": [
+              {
+                "uri": "https://layer.example/",
+                "role": "community.lexicon.app.defs#linkRoleWebsite"
+              }
+            ],
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "host": "layer.example",
+          "proof": "file",
+          "checkedAt": "2026-12-25T10:00:00Z"
+        },
+        "reason": "spam"
+      }
+    },
+    {
+      "name": "rule: a wrong host",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "active",
+        "active": {
+          "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "record": {
+            "$type": "org.example.registry.service",
+            "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+            "kind": "layer",
+            "url": "https://layer.example/",
+            "service": "did:web:layer.example#entity_layer",
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "app": {
+            "$type": "community.lexicon.app.profile",
+            "name": "Example layer",
+            "links": [
+              {
+                "uri": "https://layer.example/",
+                "role": "community.lexicon.app.defs#linkRoleWebsite"
+              }
+            ],
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "host": "other.example",
+          "proof": "file",
+          "checkedAt": "2026-12-25T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "rule: an app of another type than the record names",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "active",
+        "active": {
+          "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "record": {
+            "$type": "org.example.registry.service",
+            "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+            "kind": "layer",
+            "url": "https://layer.example/",
+            "service": "did:web:layer.example#entity_layer",
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "app": {
+            "$type": "community.lexicon.app.entry",
+            "name": "Example layer",
+            "links": [
+              {
+                "uri": "https://layer.example/",
+                "role": "community.lexicon.app.defs#linkRoleWebsite"
+              }
+            ],
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "host": "layer.example",
+          "proof": "file",
+          "checkedAt": "2026-12-25T10:00:00Z"
+        }
+      }
+    },
+    {
+      "name": "rule: account indicators",
+      "type": "org.example.registry.defs",
+      "part": "serviceResult",
+      "valid": false,
+      "refusedBy": "rule",
+      "value": {
+        "uri": "at://did:plc:abcdefghijklmnopqrstuvwx/org.example.registry.service/3lab2c",
+        "status": "active",
+        "active": {
+          "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "record": {
+            "$type": "org.example.registry.service",
+            "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+            "kind": "layer",
+            "url": "https://layer.example/",
+            "service": "did:web:layer.example#entity_layer",
+            "createdAt": "2026-12-24T10:00:00Z"
+          },
+          "appCid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+          "app": {
+            "$type": "community.lexicon.app.profile",
+            "name": "Example layer",
+            "links": [
+              {
+                "uri": "https://layer.example/",
+                "role": "community.lexicon.app.defs#linkRoleWebsite"
+              }
+            ],
+            "createdAt": "2026-12-24T10:00:00Z",
+            "accountIndicators": [
+              {
+                "collection": "org.example.registry.service"
+              }
+            ]
+          },
+          "host": "layer.example",
+          "proof": "file",
+          "checkedAt": "2026-12-25T10:00:00Z"
+        }
+      }
+    }
+  ]
+}

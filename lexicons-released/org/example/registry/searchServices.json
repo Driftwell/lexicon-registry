@@ -1,0 +1,58 @@
+{
+  "lexicon": 1,
+  "id": "org.example.registry.searchServices",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Finds service listings in a registry. Public: needs no authentication. Every result has the status 'active'. The listings that the registry saw first most recently come first, with or without filters. A listing is not a review: 'active' means valid, proven and not hidden, and apps SHOULD say so.",
+      "parameters": {
+        "type": "params",
+        "properties": {
+          "q": {
+            "type": "string",
+            "maxLength": 256,
+            "description": "Text to look for. How it matches is the choice of the registry."
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["blog", "vouch", "mail", "layer"],
+            "description": "Only services of this kind."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 25
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["services"],
+          "properties": {
+            "services": {
+              "type": "array",
+              "maxLength": 100,
+              "items": {
+                "type": "ref",
+                "ref": "org.example.registry.defs#serviceResult"
+              },
+              "description": "Only results with the status 'active'."
+            },
+            "cursor": {
+              "type": "string",
+              "maxLength": 1024
+            }
+          }
+        }
+      }
+    }
+  }
+}

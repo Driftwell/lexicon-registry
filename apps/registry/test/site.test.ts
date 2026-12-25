@@ -99,6 +99,17 @@ describe('pages of our Lexicons', () => {
     expect(document.text).toContain('Records that hold no content');
   });
 
+  it('shows the service record with its proof rules', async () => {
+    const { status, text } = await get(`/lexicons/${ourType('registry.service')}`);
+    expect(status).toBe(200);
+    for (const part of ['Proof', 'without redirecting to another host', '/.well-known/']) {
+      expect(text).toContain(part);
+    }
+    const document = await get('/docs/service-listing');
+    expect(document.status).toBe(200);
+    expect(document.text).toContain('Layer services');
+  });
+
   it('answers 404 for an unknown type', async () => {
     expect((await get('/lexicons/com.other.thing')).status).toBe(404);
   });

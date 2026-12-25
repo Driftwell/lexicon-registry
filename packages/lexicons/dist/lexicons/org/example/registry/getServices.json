@@ -1,0 +1,44 @@
+{
+  "lexicon": 1,
+  "id": "org.example.registry.getServices",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Gets service listings by the addresses of their records. Public: needs no authentication. It returns one result for each address, in the same order, including those that the registry has not found. A listing is not a review: 'active' means valid, proven and not hidden, and apps SHOULD say so.",
+      "parameters": {
+        "type": "params",
+        "required": ["uris"],
+        "properties": {
+          "uris": {
+            "type": "array",
+            "minLength": 1,
+            "maxLength": 50,
+            "items": {
+              "type": "string",
+              "format": "at-uri"
+            },
+            "description": "Addresses of service records."
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["services"],
+          "properties": {
+            "services": {
+              "type": "array",
+              "maxLength": 50,
+              "items": {
+                "type": "ref",
+                "ref": "org.example.registry.defs#serviceResult"
+              },
+              "description": "One result for each address, in the same order."
+            }
+          }
+        }
+      }
+    }
+  }
+}

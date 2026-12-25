@@ -3,6 +3,8 @@
   "lexicons": [
     "at.markpub.markdown",
     "com.atproto.repo.strongRef",
+    "community.lexicon.app.entry",
+    "community.lexicon.app.profile",
     "site.standard.document",
     "site.standard.publication"
   ],
@@ -22,6 +24,18 @@
     "com.atproto.repo.strongRef": {
       "uri": "at://did:plc:6msi3pj7krzih5qxqtryxlzw/com.atproto.lexicon.schema/com.atproto.repo.strongRef",
       "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4"
+    },
+    "community.lexicon.app.defs": {
+      "uri": "at://did:plc:mtr7qrqtcyseedx3jyr5o7db/com.atproto.lexicon.schema/community.lexicon.app.defs",
+      "cid": "bafyreigi7u6nky267cylfqj3gltaetnktjkhj7z5cneed74vnc7qrp2zu4"
+    },
+    "community.lexicon.app.entry": {
+      "uri": "at://did:plc:mtr7qrqtcyseedx3jyr5o7db/com.atproto.lexicon.schema/community.lexicon.app.entry",
+      "cid": "bafyreibz6xam74ntlvxlejp2o4f5agod5xux3b57odikoal44pyematauq"
+    },
+    "community.lexicon.app.profile": {
+      "uri": "at://did:plc:mtr7qrqtcyseedx3jyr5o7db/com.atproto.lexicon.schema/community.lexicon.app.profile",
+      "cid": "bafyreigsqb2fwobvfm2k2xm5mf6fbo36kycx7bdagtrxbl56zc63fbvu6m"
     },
     "site.standard.document": {
       "uri": "at://did:plc:re3ebnp5v7ffagz6rb6xfei4/com.atproto.lexicon.schema/site.standard.document",

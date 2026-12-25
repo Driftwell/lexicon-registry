@@ -1,0 +1,43 @@
+{
+  "lexicon": 1,
+  "id": "org.example.registry.service",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Lists a service of the account that holds the record. It is only the operator's claim: apps MUST check one proof that the operator controls the website before they show it, and a listing is not a review. The types package has the rule function checkServiceRecord, because the schema cannot say all rules.",
+      "record": {
+        "type": "object",
+        "required": ["app", "kind", "url", "createdAt"],
+        "properties": {
+          "app": {
+            "type": "string",
+            "format": "at-uri",
+            "description": "Address of a community.lexicon.app.profile or community.lexicon.app.entry record in the same account, with the account's DID. It holds the name, description, links and status. No CID, so it can be edited without a new service record."
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["blog", "vouch", "mail", "layer"],
+            "description": "What the service is. Readers MUST accept values that they do not know. A service of two kinds has two records."
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 2048,
+            "description": "The website of the service. It MUST be an 'https:' URL."
+          },
+          "service": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Present if and only if the kind is 'layer': the DID of the layer server, '#' and a service ID, such as 'did:web:layer.example#entity_layer', as in the layer declaration."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}

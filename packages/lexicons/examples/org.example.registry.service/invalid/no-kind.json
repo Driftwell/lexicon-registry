@@ -1,0 +1,7 @@
+{
+  "$type": "org.example.registry.service",
+  "app": "at://did:plc:abcdefghijklmnopqrstuvwx/community.lexicon.app.profile/self",
+  "url": "https://layer.example/",
+  "service": "did:web:layer.example#entity_layer",
+  "createdAt": "2026-12-24T10:00:00Z"
+}
