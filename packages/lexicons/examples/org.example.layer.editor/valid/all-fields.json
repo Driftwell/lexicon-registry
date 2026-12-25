@@ -1,0 +1,18 @@
+{
+  "$type": "org.example.layer.editor",
+  "name": "Quick Tasks",
+  "version": "1.2.0",
+  "collections": ["site.standard.document"],
+  "bundle": {
+    "$type": "blob",
+    "ref": {
+      "$link": "bafkreia6n3lf256wgzhov3k2orn2lreyllrloag5qxl467ycpppsssrt7q"
+    },
+    "mimeType": "application/zip",
+    "size": 184320
+  },
+  "createdAt": "2026-12-23T10:00:00Z",
+  "bodyFormats": ["at.markpub.markdown"],
+  "description": "Writes articles.",
+  "homepage": "https://editor.example/"
+}

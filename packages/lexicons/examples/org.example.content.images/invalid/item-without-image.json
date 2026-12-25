@@ -1,0 +1,8 @@
+{
+  "$type": "org.example.content.images",
+  "items": [
+    {
+      "src": "https://pds.example/xrpc/com.atproto.sync.getBlob?did=did:plc:ana&cid=bafkreicvyzgq7tlptvpxzauasocx4p673juepc5u5g6sjveb544ry6ae5a"
+    }
+  ]
+}

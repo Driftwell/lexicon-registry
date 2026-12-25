@@ -1,0 +1,321 @@
+{
+  "acceptedKeys": [
+    "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+    "did:key:zDnaeo4TxcP6dDoUUkxkxFY78GeRVjrehvDagdCAVif1vaEDA"
+  ],
+  "cases": [
+    {
+      "name": "active",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ana",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana",
+          "state": "active",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-23T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+            "value": "Ch1HIVtAJ9bn4mqu5urdEzXi-Zoexs33gvLDhgmwL2R6fvHiSrUyU8fEn7PtCInGzFIkgzi9F_waTe_Wb84DKQ"
+          }
+        }
+      },
+      "expected": {
+        "valid": true,
+        "state": "active",
+        "serve": true,
+        "reserve": true,
+        "address": "https://blog.example/ana",
+        "issuedAt": "2026-12-23T10:00:00Z",
+        "signedAt": "2026-12-23T10:00:00Z"
+      }
+    },
+    {
+      "name": "active, url with a trailing slash",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ana/",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana",
+          "state": "active",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-23T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+            "value": "Ch1HIVtAJ9bn4mqu5urdEzXi-Zoexs33gvLDhgmwL2R6fvHiSrUyU8fEn7PtCInGzFIkgzi9F_waTe_Wb84DKQ"
+          }
+        }
+      },
+      "expected": {
+        "valid": true,
+        "state": "active",
+        "serve": true,
+        "reserve": true,
+        "address": "https://blog.example/ana",
+        "issuedAt": "2026-12-23T10:00:00Z",
+        "signedAt": "2026-12-23T10:00:00Z"
+      }
+    },
+    {
+      "name": "removed",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ana",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana",
+          "state": "removed",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-24T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+            "value": "bJU0_Ppz-sAgkYKqxW1aHdZWRD2WeEnhk3m69kA4dVUlXVpHXOmziGnhuYuDk0NWhf67tz9bLTZvmQxlmFOpNQ"
+          }
+        }
+      },
+      "expected": {
+        "valid": true,
+        "state": "removed",
+        "serve": false,
+        "reserve": true,
+        "address": "https://blog.example/ana",
+        "issuedAt": "2026-12-23T10:00:00Z",
+        "signedAt": "2026-12-24T10:00:00Z"
+      }
+    },
+    {
+      "name": "old key still in the list",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ana",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana",
+          "state": "active",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-23T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeo4TxcP6dDoUUkxkxFY78GeRVjrehvDagdCAVif1vaEDA",
+            "value": "UeGsSjudeZzRLQQEdtWQCvSF9gzyPJG9UH4s99_KvE4TRvYTYiAMK-eB0oC3FBNdT7XpIgUEt0cS7GG9PEj2QA"
+          }
+        }
+      },
+      "expected": {
+        "valid": true,
+        "state": "active",
+        "serve": true,
+        "reserve": true,
+        "address": "https://blog.example/ana",
+        "issuedAt": "2026-12-23T10:00:00Z",
+        "signedAt": "2026-12-23T10:00:00Z"
+      }
+    },
+    {
+      "name": "unknown state",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ana",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana",
+          "state": "paused",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-23T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+            "value": "P9DoJFlQKGncIU7mvuxNgRr-CjTF_2S2qyFpN5AWQIkhmy_QbU77XsQhhllWTqdK6HRTsgjzvQaR_nukrIpiCg"
+          }
+        }
+      },
+      "expected": {
+        "valid": true,
+        "state": "paused",
+        "serve": false,
+        "reserve": true,
+        "address": "https://blog.example/ana",
+        "issuedAt": "2026-12-23T10:00:00Z",
+        "signedAt": "2026-12-23T10:00:00Z"
+      }
+    },
+    {
+      "name": "copied to another account",
+      "uri": "at://did:plc:ben/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ana",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana",
+          "state": "active",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-23T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+            "value": "Ch1HIVtAJ9bn4mqu5urdEzXi-Zoexs33gvLDhgmwL2R6fvHiSrUyU8fEn7PtCInGzFIkgzi9F_waTe_Wb84DKQ"
+          }
+        }
+      },
+      "expected": {
+        "valid": false,
+        "reason": "bad-signature"
+      }
+    },
+    {
+      "name": "copied to another record",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab9d",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ana",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana",
+          "state": "active",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-23T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+            "value": "Ch1HIVtAJ9bn4mqu5urdEzXi-Zoexs33gvLDhgmwL2R6fvHiSrUyU8fEn7PtCInGzFIkgzi9F_waTe_Wb84DKQ"
+          }
+        }
+      },
+      "expected": {
+        "valid": false,
+        "reason": "bad-signature"
+      }
+    },
+    {
+      "name": "changed address",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ben",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ben",
+          "state": "active",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-23T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+            "value": "Ch1HIVtAJ9bn4mqu5urdEzXi-Zoexs33gvLDhgmwL2R6fvHiSrUyU8fEn7PtCInGzFIkgzi9F_waTe_Wb84DKQ"
+          }
+        }
+      },
+      "expected": {
+        "valid": false,
+        "reason": "bad-signature"
+      }
+    },
+    {
+      "name": "removed changed to active without a new signature",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ana",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana",
+          "state": "active",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-24T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+            "value": "bJU0_Ppz-sAgkYKqxW1aHdZWRD2WeEnhk3m69kA4dVUlXVpHXOmziGnhuYuDk0NWhf67tz9bLTZvmQxlmFOpNQ"
+          }
+        }
+      },
+      "expected": {
+        "valid": false,
+        "reason": "bad-signature"
+      }
+    },
+    {
+      "name": "unknown key",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ana",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana",
+          "state": "active",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-23T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeRQo1TwyKSVwQHU2DvUo2dyoRAcgmiQRMHyZM24jPFwu7",
+            "value": "gjaIyt5rhe638qyQsucmwhwEEJ66bh2gDi1x8UTkuotd1qPeRjSR9B0KORq1eiGh-8UxVrU9TsNZMzV4VI8_8Q"
+          }
+        }
+      },
+      "expected": {
+        "valid": false,
+        "reason": "unknown-key"
+      }
+    },
+    {
+      "name": "url does not match",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ben",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana",
+          "state": "active",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-23T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+            "value": "Ch1HIVtAJ9bn4mqu5urdEzXi-Zoexs33gvLDhgmwL2R6fvHiSrUyU8fEn7PtCInGzFIkgzi9F_waTe_Wb84DKQ"
+          }
+        }
+      },
+      "expected": {
+        "valid": false,
+        "reason": "url-mismatch"
+      }
+    },
+    {
+      "name": "address with a trailing slash, correctly signed",
+      "uri": "at://did:plc:ana/site.standard.publication/3lab2c",
+      "publication": {
+        "$type": "site.standard.publication",
+        "url": "https://blog.example/ana",
+        "name": "Ana's blog",
+        "addressProof": {
+          "$type": "org.example.content.addressProof",
+          "address": "https://blog.example/ana/",
+          "state": "active",
+          "issuedAt": "2026-12-23T10:00:00Z",
+          "signedAt": "2026-12-23T10:00:00Z",
+          "sig": {
+            "key": "did:key:zDnaeYa9ebXfyJLSJRj3rwa3U2VmicLmwnNZtipeidJxKZTYQ",
+            "value": "j4AaFhGRjB7QwIrGKF2nPzlvbwxeuj3A08LoU5GJ2HVwgPTctNqqwiNz16n8ACRfQEIra4fhh9zFr3hllnTs8A"
+          }
+        }
+      },
+      "expected": {
+        "valid": false,
+        "reason": "invalid-address"
+      }
+    }
+  ]
+}

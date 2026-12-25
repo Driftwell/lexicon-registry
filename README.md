@@ -25,7 +25,7 @@ Other projects point to these paths, so do not rename them.
 | `packages/lexicons/examples/<type name>/valid` and `/invalid` | Example JSON for each Lexicon |
 | `packages/lexicons/vectors/<topic>/` | Test vectors in JSON that any implementation can run |
 | `third-party-lexicons/` | Lexicons we reference but do not own, locked in `lexicons.json` |
-| `docs/` | Rules and formats that a Lexicon cannot hold |
+| `docs/` | Rules and formats that a Lexicon cannot hold: [public records](docs/public-records.md), [images](docs/images.md), [address proof](docs/address-proof.md) |
 | `scripts/` | The checks and commands; `scripts/vectors/` holds the generators of test vectors |
 | `apps/registry/` | The registry site and API (empty for now) |
 

@@ -1,0 +1,15 @@
+{
+  "$type": "org.example.layer.editor",
+  "name": "Quick Tasks",
+  "version": "1.2.0",
+  "collections": ["org.example.task"],
+  "bundle": {
+    "$type": "blob",
+    "ref": {
+      "$link": "bafkreia6n3lf256wgzhov3k2orn2lreyllrloag5qxl467ycpppsssrt7q"
+    },
+    "mimeType": "application/gzip",
+    "size": 184320
+  },
+  "createdAt": "2026-12-23T10:00:00Z"
+}

@@ -16,6 +16,12 @@
     "dist"
   ],
   "dependencies": {
-    "@atproto/lex": "0.8.5"
+    "@atproto/crypto": "0.5.9",
+    "@atproto/lex": "0.8.5",
+    "@atproto/lex-cbor": "0.1.13",
+    "mdast-util-from-markdown": "2.1.0",
+    "mdast-util-gfm": "3.1.0",
+    "micromark-extension-gfm": "3.0.0",
+    "spdx-license-ids": "3.0.24"
   }
 }

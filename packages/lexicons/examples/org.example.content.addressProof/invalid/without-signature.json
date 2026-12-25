@@ -1,0 +1,7 @@
+{
+  "$type": "org.example.content.addressProof",
+  "address": "https://blog.example/ana",
+  "state": "active",
+  "issuedAt": "2026-12-23T10:00:00Z",
+  "signedAt": "2026-12-23T10:00:00Z"
+}

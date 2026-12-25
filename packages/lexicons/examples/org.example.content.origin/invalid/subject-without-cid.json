@@ -1,0 +1,8 @@
+{
+  "$type": "org.example.content.origin",
+  "subject": {
+    "uri": "at://did:plc:ana/site.standard.document/3lab2c"
+  },
+  "origin": "ai-assisted",
+  "createdAt": "2026-12-23T10:00:00Z"
+}

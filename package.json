@@ -17,7 +17,9 @@
     "test": "vitest run"
   },
   "devDependencies": {
+    "@atproto/crypto": "0.5.9",
     "@atproto/lex": "0.8.5",
+    "@atproto/lex-cbor": "0.1.13",
     "@eslint/js": "10.0.1",
     "@types/node": "22.20.8",
     "eslint": "10.17.0",

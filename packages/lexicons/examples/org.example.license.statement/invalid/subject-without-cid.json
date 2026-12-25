@@ -1,0 +1,9 @@
+{
+  "$type": "org.example.license.statement",
+  "subject": {
+    "uri": "at://did:plc:ana/site.standard.document/3lab2c"
+  },
+  "license": "CC-BY-4.0",
+  "attribution": "Ana Example",
+  "createdAt": "2026-12-23T10:00:00Z"
+}

@@ -1,7 +1,15 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 // Imported by name, so this goes through the package's exports into the committed dist/.
-import { com } from '@driftwell/lexicons';
+import {
+  checkAddressProof,
+  com,
+  isArticleModified,
+  isHomepageUrl,
+  isLicenseValue,
+  matchImages,
+  readOrigin,
+} from '@driftwell/lexicons';
 import { describe, expect, it } from 'vitest';
 
 const { strongRef } = com.atproto.repo;
@@ -23,6 +31,20 @@ describe('com.atproto.repo.strongRef validator', () => {
     ['a malformed cid', { ...valid, cid: 'not-a-cid' }],
   ])('rejects %s', (_case, value) => {
     expect(strongRef.$safeParse(value).success).toBe(false);
+  });
+});
+
+describe('rules', () => {
+  const content = { $type: 'at.markpub.markdown', text: { markdown: '![a](https://a.example/a)' } };
+
+  it('are exported, one of each module', async () => {
+    expect(isLicenseValue('MIT')).toBe(true);
+    expect(readOrigin(undefined)).toBe('not-stated');
+    expect(isArticleModified({ title: 'a', content }, { title: 'b', content })).toBe(true);
+    expect(matchImages(content).unmatchedImages).toEqual(['https://a.example/a']);
+    expect(isHomepageUrl('https://a.example/')).toBe(true);
+    const proof = await checkAddressProof({ publication: {}, uri: valid.uri, acceptedKeys: [] });
+    expect(proof).toEqual({ valid: false, reason: 'no-proof' });
   });
 });
 
