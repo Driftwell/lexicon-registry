@@ -6,6 +6,8 @@ packages/lexicons/src/generated/
 pnpm-lock.yaml
 # Compared byte for byte with a fresh run of their generator
 packages/lexicons/vectors/
+# Recorded answers of another service
+apps/registry/test/fixtures/
 
 # Written or locked by other tools
 *.md

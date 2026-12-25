@@ -4,6 +4,11 @@ Changes to published paths and types.
 
 ## Unreleased
 
+### Added
+
+- The registry site and API in `apps/registry/`, with the paths `/lexicons/<type name>`, `/docs/<name>`, `/search`, `/before-you-create`, `/api/search` and `/xrpc/com.atproto.lexicon.resolveLexicon`.
+- `docs/registry-site.md` and `scripts/test-docker.sh`.
+
 ## 0.1.0 - 2026-12-25
 
 ### Added

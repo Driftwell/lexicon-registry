@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks a clean clone: installs what is needed, then lints, type checks, tests,
-# builds and installs the package from a commit into an empty project. Needs Node.js 22.19, git, tar and network access; no root or account.
+# builds, runs the browser tests and installs the package from a commit into an empty project. Needs Node.js 22.19, git, tar and network access; no root or account.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -30,6 +30,9 @@ CI=true pnpm install --frozen-lockfile
 
 step 'Install goat'
 node scripts/install-goat.mjs
+
+step 'Install the test browser'
+node scripts/install-browser.mjs
 
 bash scripts/checks.sh
 

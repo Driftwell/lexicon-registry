@@ -8,7 +8,7 @@ Shared Lexicon definitions for the Entity Layer, and a registry to find and reus
 
 - Our Lexicons: the types that the other projects share.
 - The types package, `@driftwell/lexicons` (a working name). It is private and not on npm: other projects install it from a commit of this repository, so its built files are committed.
-- The registry site and API (not built yet).
+- The registry site and API (not online yet).
 
 ## Layout
 
@@ -25,9 +25,9 @@ Other projects point to these paths, so do not rename them.
 | `packages/lexicons/examples/<type name>/valid` and `/invalid` | Example JSON for each Lexicon |
 | `packages/lexicons/vectors/<topic>/` | Test vectors in JSON that any implementation can run |
 | `third-party-lexicons/` | Lexicons we reference but do not own, locked in `lexicons.json` |
-| `docs/` | Rules and formats that a Lexicon cannot hold: [public records](docs/public-records.md), [images](docs/images.md), [address proof](docs/address-proof.md) |
+| `docs/` | Rules and formats that a Lexicon cannot hold: [public records](docs/public-records.md), [images](docs/images.md), [address proof](docs/address-proof.md). Also how to run the [registry site](docs/registry-site.md) |
 | `scripts/` | The checks and commands; `scripts/vectors/` holds the generators of test vectors |
-| `apps/registry/` | The registry site and API (empty for now) |
+| `apps/registry/` | The registry site and API ([how to run it](docs/registry-site.md)) |
 
 ## Run the checks
 
@@ -35,15 +35,17 @@ Other projects point to these paths, so do not rename them.
 bash scripts/validate.sh
 ```
 
-It needs Linux (x86_64 or arm64), Node.js 22.19 or later, git, tar and network access to the npm registry and GitHub. It needs no root, account or secret. It installs pnpm, the packages and [`goat`](https://github.com/bluesky-social/goat) (checked against a SHA-256 kept in `scripts/lib/goat.mjs`), then runs `scripts/checks.sh`: the Lexicon checks ([`docs/conventions.md`](docs/conventions.md) explains them), lint, type checks, tests and the build. It fails if a fresh build differs from the committed `dist/`. Last, `scripts/test-install.sh` installs the package from a commit into an empty project.
+It needs Linux (x86_64 or arm64), Node.js 22.19 or later, git, tar and network access to the npm registry, GitHub and Playwright's download server. It needs no root, account or secret. It installs pnpm, the packages and [`goat`](https://github.com/bluesky-social/goat) (checked against a SHA-256 kept in `scripts/lib/goat.mjs`), and a headless Chromium for the browser tests. System libraries that the browser lacks are unpacked into `.tools/` with `apt-get download`, which needs apt and current package lists; on other systems, install them first. Then it runs `scripts/checks.sh`: the Lexicon checks ([`docs/conventions.md`](docs/conventions.md) explains them), lint, type checks, tests (browser tests included) and the build. It fails if a fresh build differs from the committed `dist/`. Last, `scripts/test-install.sh` installs the package from a commit into an empty project.
 
-Slow tests belong in separate scripts that `validate.sh` does not run. There are none yet.
+Slow tests belong in separate scripts that `validate.sh` does not run:
+
+- `bash scripts/test-docker.sh` builds the image of the registry site and sends it a request. Needs Docker.
 
 ## Add or change a Lexicon
 
 The modelling rules and what each check requires are in [`docs/conventions.md`](docs/conventions.md).
 
-1. Write the JSON in `lexicons/`, in the path of its type name. Reuse a published Lexicon before defining one; [`docs/reuse.md`](docs/reuse.md) records what was reviewed, and a new type gets a row there. Give each type an entry in `lexicons/status.json`, and valid and invalid examples.
+1. Write the JSON in `lexicons/`, in the path of its type name. Reuse a published Lexicon before defining one; [`docs/reuse.md`](docs/reuse.md) records what was reviewed, and a new type gets a row there, and an entry in the rules map of the [registry site](docs/conventions.md#add-a-type). Give each type an entry in `lexicons/status.json`, and valid and invalid examples.
 2. Install the packages and build, which generates the code and writes `dist/`:
 
    ```sh

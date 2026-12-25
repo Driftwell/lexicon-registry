@@ -28,7 +28,7 @@ A table maps each type (name without namespace) to a document, or to headings in
 List entries under each `## ` heading of `CHANGELOG.md` that name the type. Match on `.<group>.<name>` as the end of a dotted name, because `set-namespace` leaves old names in the changelog.
 
 ### Search of ours
-In memory. Every word must occur (ignoring case) in the type name, definition and field names, descriptions or known values. Score by place (name, then main description, then the rest), ties by name. This puts `license.statement` first for "license".
+In memory. Every word must occur (ignoring case) in the type name, definition and field names, descriptions or known values. Score by place (name, then main description, then the rest), ties by name. The title of the type's rules (such as "License statement") is a place too, between the name and the description, and the scores of the words add up. Without it `license.copy` would come first for "license", since neither main description holds the word.
 
 ### Network source: one interface, Lexicon Garden over MCP search and XRPC resolve
 ```
@@ -37,7 +37,8 @@ resolve(nsid) -> {uri, cid, schema} | notFound
 ```
 - Search uses `search_lexicons` in `keyword` mode, limit 20: the public way to search by description. `browse` cannot do that.
 - To mark authority, ask twice in parallel, with and without `include_non_authoritative`; a result of the wider answer is authoritative when its URI is in the default one. The default answer's items are a subset, so they rank no lower there. Alternative: default only — nothing would ever be marked "no".
-- Parse strictly: the expected header, three lines per item, a valid NSID, an `at://` URI ending in it. Anything else is `unavailable`, never "no results", so a summary cannot forge an item unnoticed.
+- Parse strictly: the expected header, then items numbered from 1, each a header line with a valid NSID, any number of summary lines and an `at://` URI ending in that NSID. Real answers have items without a summary and with line breaks in it, so three lines per item would refuse ordinary answers. Anything else is `unavailable`, never "no results".
+- A summary could imitate items. In the default answer each NSID occurs once, and an imitation makes one occur twice (the forger's own header and URI then belong to different items), so duplicate NSIDs are refused there, and duplicate URIs in both. An authoritative result takes its kind and summary from the default answer. Invented items in the wider answer can only appear as not published by the authority.
 - Source links are built from the validated DID and NSID: `https://lexicon.garden/lexicon/<did>/<nsid>`.
 - A wrapper adds the timeout (`NETWORK_TIMEOUT_MS`, default 3000, covering the body), a size cap (`NETWORK_MAX_BYTES`, default 262144, counted while reading), a cache (60 s, 100 entries, successes only) and an outbound cap (60 calls a minute). Redirects are not followed.
 - `NETWORK_SOURCE_URL` (default `https://lexicon.garden`) lets tests and the local demo point at a fake server that replays the samples.

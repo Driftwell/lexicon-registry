@@ -3,7 +3,9 @@
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true
   },
   "include": [
     "*.config.js",
@@ -11,6 +13,11 @@
     "scripts/**/*.mjs",
     "tests/**/*.ts",
     "packages/*/src/**/*.ts",
-    "packages/*/test/**/*.ts"
+    "packages/*/test/**/*.ts",
+    "apps/*/*.config.ts",
+    "apps/*/src/**/*.ts",
+    "apps/*/scripts/**/*.mjs",
+    "apps/*/test/**/*.ts",
+    "apps/*/e2e/**/*.ts"
   ]
 }

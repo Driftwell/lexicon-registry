@@ -32,7 +32,12 @@ describe.skipIf(process.env[SKIP])('a second namespace on a copy of the reposito
       // Some tracked entries are symlinks, which stay links.
       cpSync(join(root, file), join(copy, file), { recursive: true, verbatimSymlinks: true });
     }
-    for (const link of ['node_modules', 'packages/lexicons/node_modules', '.tools']) {
+    for (const link of [
+      'node_modules',
+      'packages/lexicons/node_modules',
+      'apps/registry/node_modules',
+      '.tools',
+    ]) {
       symlinkSync(join(root, link), join(copy, link));
     }
 

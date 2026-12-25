@@ -1,0 +1,30 @@
+{
+  "origin": "Recorded from https://lexicon.garden/mcp",
+  "recorded": "2026-12-25",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "search_lexicons",
+      "arguments": {
+        "query": "zzqxjvwkpt",
+        "mode": "keyword",
+        "limit": 20
+      }
+    }
+  },
+  "status": 200,
+  "body": {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+      "content": [
+        {
+          "text": "# Lexicon search: zzqxjvwkpt\n\nMode: keyword\nOnly lexicons published by their NSID's DNS authority are included; pass include_non_authoritative: true for all publishers.\n\nNo lexicons matched. Try different words, or mode: \"semantic\" to search by meaning.\n",
+          "type": "text"
+        }
+      ]
+    }
+  }
+}

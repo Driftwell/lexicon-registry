@@ -1,0 +1,9 @@
+{
+  "origin": "Recorded from https://lexicon.garden/xrpc/com.atproto.lexicon.resolveLexicon?nsid=test.invalid.nothing",
+  "recorded": "2026-12-25",
+  "status": 404,
+  "body": {
+    "error": "AuthorityNotFound",
+    "message": "No authority found for NSID: test.invalid.nothing"
+  }
+}

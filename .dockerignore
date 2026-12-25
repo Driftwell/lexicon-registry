@@ -1,0 +1,13 @@
+# Only what apps/registry/Dockerfile copies goes into the build context.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!namespace.json
+!CHANGELOG.md
+!lexicons
+!docs
+!apps/registry/package.json
+!apps/registry/src
+!packages/lexicons/package.json
+!packages/lexicons/examples

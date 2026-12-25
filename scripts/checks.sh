@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The checks of validate.sh that run after its installs, without network access.
-# Needs installed packages and goat.
+# Needs installed packages, goat and the test browser.
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
@@ -38,6 +38,9 @@ tsc -p tsconfig.json
 # Includes the check of the examples.
 step 'Tests'
 vitest run
+
+step 'Browser tests'
+apps/registry/node_modules/.bin/playwright test -c apps/registry/playwright.config.ts
 
 step 'Build and compare with the committed dist/'
 node scripts/clean.mjs packages/lexicons/.build/dist

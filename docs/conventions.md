@@ -23,7 +23,8 @@ For a type named `<namespace>.group.name`, where the namespace is the value in `
 2. Add its entry to `lexicons/status.json`.
 3. Add at least one valid and one invalid example.
 4. Add a row to [`reuse.md`](reuse.md).
-5. Run `corepack pnpm run build`, record the change in `CHANGELOG.md`, then run `bash scripts/validate.sh`.
+5. Write its rules in a document in `docs/`, and say where they are in the `RULES` map of `apps/registry/src/content.ts`, so that the registry site shows them. A test fails without the entry.
+6. Run `corepack pnpm run build`, record the change in `CHANGELOG.md`, then run `bash scripts/validate.sh`.
 
 ## Checks
 
