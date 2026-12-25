@@ -2,7 +2,7 @@
 
 Shared Lexicon definitions for the Entity Layer, and a registry to find and reuse them.
 
-**`org.example.*` is a placeholder namespace until the project has a domain. Lexicons under it MUST NOT be published to the network.**
+**Until the project has a domain, our types use a placeholder namespace, kept in `namespace.json`. Lexicons under it MUST NOT be published to the network.**
 
 ## What this repository owns
 
@@ -16,13 +16,17 @@ Other projects point to these paths, so do not rename them.
 
 | Path | Content |
 | --- | --- |
-| `lexicons/` | Our Lexicon JSON, in the path of its type name (`lexicons/org/example/license/statement.json`). The only hand-written source of types |
+| `lexicons/` | Our Lexicon JSON, in the path of its type name (`lexicons/org/example/license/statement.json`). The only hand-written source of types. `status.json` in it records the group and state of each type |
+| `lexicons-released/` | A copy of `lexicons/` from the last package release, to find breaking changes (not there before the first release) |
+| `namespace.json` | The namespace of our types |
+| `lint-exceptions.json` | Lint warnings that are accepted, each with a reason |
 | `packages/lexicons/` | The types package: generated TypeScript, validators and rule functions |
 | `packages/lexicons/dist/` | The built package, committed to git |
 | `packages/lexicons/examples/<type name>/valid` and `/invalid` | Example JSON for each Lexicon |
 | `packages/lexicons/vectors/<topic>/` | Test vectors in JSON that any implementation can run |
 | `third-party-lexicons/` | Lexicons we reference but do not own, locked in `lexicons.json` |
 | `docs/` | Rules and formats that a Lexicon cannot hold |
+| `scripts/` | The checks and commands; `scripts/vectors/` holds the generators of test vectors |
 | `apps/registry/` | The registry site and API (empty for now) |
 
 ## Run the checks
@@ -31,13 +35,15 @@ Other projects point to these paths, so do not rename them.
 bash scripts/validate.sh
 ```
 
-It needs Linux (x86_64 or arm64), Node.js 22.19 or later, git, tar and network access to the npm registry and GitHub. It needs no root, account or secret. It installs pnpm, the packages and [`goat`](https://github.com/bluesky-social/goat) (checked against a SHA-256 kept in `scripts/lib/goat.mjs`), then lints, type checks, tests and builds. It fails if a fresh build differs from the committed `dist/`.
+It needs Linux (x86_64 or arm64), Node.js 22.19 or later, git, tar and network access to the npm registry and GitHub. It needs no root, account or secret. It installs pnpm, the packages and [`goat`](https://github.com/bluesky-social/goat) (checked against a SHA-256 kept in `scripts/lib/goat.mjs`), then runs `scripts/checks.sh`: the Lexicon checks ([`docs/conventions.md`](docs/conventions.md) explains them), lint, type checks, tests and the build. It fails if a fresh build differs from the committed `dist/`.
 
 Slow tests belong in separate scripts that `validate.sh` does not run. There are none yet.
 
 ## Add or change a Lexicon
 
-1. Write the JSON in `lexicons/`, in the path of its type name. Reuse a published Lexicon before defining one; [`docs/reuse.md`](docs/reuse.md) records what was reviewed, and a new type gets a row there.
+The modelling rules and what each check requires are in [`docs/conventions.md`](docs/conventions.md).
+
+1. Write the JSON in `lexicons/`, in the path of its type name. Reuse a published Lexicon before defining one; [`docs/reuse.md`](docs/reuse.md) records what was reviewed, and a new type gets a row there. Give each type an entry in `lexicons/status.json`, and valid and invalid examples.
 2. Install the packages and build, which generates the code and writes `dist/`:
 
    ```sh
@@ -49,6 +55,14 @@ Slow tests belong in separate scripts that `validate.sh` does not run. There are
 4. Run the checks, then commit the source together with `dist/`.
 
 Never edit `dist/` or `packages/lexicons/src/generated/` by hand.
+
+## Change the namespace
+
+```sh
+corepack pnpm run set-namespace <new namespace>
+```
+
+It renames the namespace everywhere except `docs/spec.md` and `CHANGELOG.md`, and rebuilds what is generated. See [`docs/conventions.md`](docs/conventions.md#the-namespace).
 
 ## Reference a third-party Lexicon
 

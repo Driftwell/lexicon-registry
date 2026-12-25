@@ -29,32 +29,8 @@ step 'Install packages'
 CI=true pnpm install --frozen-lockfile
 
 step 'Install goat'
-goat="$(node scripts/install-goat.mjs)"
+node scripts/install-goat.mjs
 
-step 'Third-party Lexicons match the lock'
-node scripts/check-lock.mjs
-
-step 'Lexicon lint'
-"$goat" lex lint lexicons
-
-step 'Generate code'
-pnpm run generate
-
-step 'Format'
-pnpm run format:check
-
-step 'Lint'
-pnpm run lint
-
-step 'Type check'
-pnpm run typecheck
-
-step 'Tests'
-pnpm run test
-
-step 'Build and compare with the committed dist/'
-node scripts/clean.mjs packages/lexicons/.build/dist
-pnpm exec tsc -p packages/lexicons/tsconfig.build.json --outDir packages/lexicons/.build/dist
-node scripts/check-dist.mjs
+bash scripts/checks.sh
 
 step 'All checks passed'

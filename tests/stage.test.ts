@@ -21,21 +21,22 @@ describe('staging Lexicons for code generation', () => {
   const sources = () => [join(temp, 'ours'), join(temp, 'theirs')];
 
   it('copies the JSON of every folder into one', () => {
-    write('ours/org/example/a.json');
+    write('ours/net/sample/a.json');
     write('ours/.gitkeep');
-    write('theirs/com/example/b.json');
+    write('ours/status.json');
+    write('theirs/com/sample/b.json');
 
     stageLexicons(sources(), join(temp, 'staged'));
 
-    expect(listFiles(join(temp, 'staged'))).toEqual(['com/example/b.json', 'org/example/a.json']);
+    expect(listFiles(join(temp, 'staged'))).toEqual(['com/sample/b.json', 'net/sample/a.json']);
   });
 
   it('fails when two folders hold the same path', () => {
-    write('ours/com/example/a.json');
-    write('theirs/com/example/a.json');
+    write('ours/com/sample/a.json');
+    write('theirs/com/sample/a.json');
 
     expect(() => stageLexicons(sources(), join(temp, 'staged'))).toThrow(
-      'com/example/a.json is in both',
+      'com/sample/a.json is in both',
     );
     expect(existsSync(join(temp, 'staged'))).toBe(false);
   });

@@ -10,7 +10,7 @@ Schemas and searches were read from [Lexicon Garden](https://lexicon.garden) on 
 - A published type that covers everything ours needs, with the same meaning, is **not** switched to here. It is listed under [For David to confirm](#for-david-to-confirm) with a recommendation.
 - “Everything ours needs” means the spec plus the fields and rules planned for the type, some of which the spec does not have.
 
-Names below are without the placeholder prefix `org.example.`.
+Names below are without the prefix of our namespace (see `namespace.json`).
 
 ## Planned types (50)
 

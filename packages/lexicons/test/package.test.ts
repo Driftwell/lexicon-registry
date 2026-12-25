@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 const { strongRef } = com.atproto.repo;
 
 const valid = {
-  uri: 'at://did:plc:abcdefghijklmnopqrstuvwx/org.example.note/3lab2c',
+  uri: 'at://did:plc:abcdefghijklmnopqrstuvwx/net.sample.note/3lab2c',
   cid: 'bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4',
 };
 
@@ -19,7 +19,7 @@ describe('com.atproto.repo.strongRef validator', () => {
   it.each([
     ['a missing uri', { cid: valid.cid }],
     ['a missing cid', { uri: valid.uri }],
-    ['a malformed uri', { ...valid, uri: 'https://example.org/note' }],
+    ['a malformed uri', { ...valid, uri: 'https://sample.net/note' }],
     ['a malformed cid', { ...valid, cid: 'not-a-cid' }],
   ])('rejects %s', (_case, value) => {
     expect(strongRef.$safeParse(value).success).toBe(false);
