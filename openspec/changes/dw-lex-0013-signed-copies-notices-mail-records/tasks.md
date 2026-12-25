@@ -1,0 +1,38 @@
+# Tasks
+
+## 1. Dependencies
+
+- [ ] 1.1 Add `@atproto/repo` 0.13.0 and `@did-plc/lib` 1.0.0 to the package and root, and `@ipld/dag-cbor` and `multiformats` (versions already locked) to the root; set the package `engines` to `>=22.18`; import the two libraries from a source file of the package and verify `corepack pnpm run build` and `bash scripts/test-install.sh` pass
+
+## 2. Signed copies
+
+- [ ] 2.1 Add `signedCopy` to `layer.defs` (widen the `signature` description) and `layer/getSignedCopy.json`, with `status.json`, valid and invalid examples (the completed spec example among them), `reuse.md` rows, a first `docs/signed-copies.md` and its registry `DOCUMENTS` and `RULES` entries; verify with `bash scripts/checks.sh` up to the tests
+- [ ] 2.2 Add `recordBytes` and `src/signed-copy.ts` (`checkSignedCopy`, `signCopy`, `verifySignedCopy`), exported; verify with tests of every reason, both curves, a record with a link and bytes, and a declaration without `service`
+- [ ] 2.3 Write the exact signing steps in `docs/signed-copies.md`, add `scripts/vectors/signed-copy.mjs` (spec example, known key, copy, bytes, signature; altered field, wrong key, wrong `cid`, wrong owner, key outside its period) and a test that runs them against the package; verify with `node scripts/generate-vectors.mjs --check`
+- [ ] 2.4 Write `scripts/verify-signed-copy.mjs` from `docs/signed-copies.md` alone, without reading or importing the package (a fresh subagent given only the document and the vector files, if available); add it to `checks.sh`; verify it passes and fails on an edited signature
+
+## 3. Copy bundles
+
+- [ ] 3.1 Add `copyBundle` and its parts to `layer.defs`, with examples; verify with `test/examples.test.ts`
+- [ ] 3.2 Add `src/copy-bundle.ts` (`verifyCopyBundle`), exported; extend the generator with the bundles: `did:plc`, account key changed later, `did:web`, declaration without `service`, no identity data, broken proof, changed log; verify with tests of each expected status, and also a missing block, another repository's proof and a log of another DID
+- [ ] 3.3 Document the bundle, its file format, the check, what stays unproven and that identity data SHOULD be added later; verify against the `copy-bundles` spec
+
+## 4. getSignedCopy and notify
+
+- [ ] 4.1 Add `layer/notify.json` (description: no content) with status, examples, `reuse.md` row and `RULES` entry; move the service token check into an internal helper and add `src/notify.ts`; verify with tests of the form, the declaration cases and every token refusal, and that the move and connect tests still pass
+- [ ] 4.2 Add `scripts/vectors/notify.mjs` for the `iss` and other token cases and the request forms, with a test; verify with `generate-vectors --check`
+- [ ] 4.3 Add a mock server and client in `test/` that complete `getSignedCopy` (delivered, `CopyNotAllowed`, `ItemNotFound`, `AccountUnavailable`) and `notify` (accept, repeat, no layer, invalid declaration); verify the tests pass
+- [ ] 4.4 Document both methods (auth, errors, order of checks, scope, retries, repeats) and update `docs/layer-methods.md` (where the other methods are) and `docs/entity-uri.md` (link for `layer.defs`); verify with the registry tests
+
+## 5. Mail records
+
+- [ ] 5.1 Add `message.json`, `mail/sent.json`, `mail/state.json` with status (`stage-5`), examples, `reuse.md` rows, `docs/mail-records.md`, `DOCUMENTS` and `RULES` entries; fix lint warnings or add a reasoned exception; verify with the status, lint and example checks
+- [ ] 5.2 Add `src/mail.ts` and the `never-shared` result of `checkChangeRequest`; verify with tests of the limits, unknown fields, newest state, share refusal, connect acceptance of both types and that a grant on messages does not cover them
+- [ ] 5.3 Add `vectors/mail/` (generator where a CID is needed) with each case valid or invalid and its reason: To only, To and Cc, Bcc only, reply, each limit reached and passed, handle, `bcc` field, send record with and without `messageUri`, state; verify with a vector test
+- [ ] 5.4 Complete `docs/mail-records.md` (fields, limits, final messages, send flow, never shared) and the `ChangeNotAllowed` rule in `docs/layer-methods.md`; verify against the `mail-records` spec
+
+## 6. Release
+
+- [ ] 6.1 Describe the functions in the package README (each `ts` block runs alone) and the new documents in the root README; verify with `bash scripts/test-install.sh`
+- [ ] 6.2 Add the changelog entries (types, exports, vectors, documents, dependencies, Node.js minimum, `never-shared`) under `## 0.10.0` and run `corepack pnpm run release 0.10.0`; verify `dist/` and `lexicons-released/`
+- [ ] 6.3 Run `corepack pnpm run format`, then verify `bash scripts/validate.sh` passes
