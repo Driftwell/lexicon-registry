@@ -57,6 +57,9 @@ const LIMITS = [
 ];
 const LISTS = ['accept', 'enum', 'knownValues'];
 
+// Anything else is left out: turning an object into text can throw.
+const isSimple = (value: unknown) => ['string', 'number', 'boolean'].includes(typeof value);
+
 function limitsOf(schema: Json): string[] {
   const out: string[] = [];
   for (const source of [schema, isObject(schema.items) ? schema.items : undefined]) {
@@ -64,12 +67,12 @@ function limitsOf(schema: Json): string[] {
     const prefix = source === schema ? '' : 'items: ';
     for (const name of LIMITS) {
       const value = source[name];
-      if (['string', 'number', 'boolean'].includes(typeof value)) {
+      if (isSimple(value)) {
         out.push(`${prefix}${name} ${String(value)}`);
       }
     }
     for (const name of LISTS) {
-      const values = Array.isArray(source[name]) ? source[name] : [];
+      const values = Array.isArray(source[name]) ? source[name].filter(isSimple) : [];
       if (values.length > 0) {
         out.push(`${prefix}${name}: ${values.slice(0, MAX_VALUES).map(String).join(', ')}`);
       }

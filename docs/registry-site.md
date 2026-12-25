@@ -67,6 +67,7 @@ Lexicon Garden, described in its [llms.txt](https://lexicon.garden/llms.txt). Se
 
 - Answers are cached in memory for 60 seconds (100 at most), and the server makes at most 60 calls a minute.
 - If the source fails, is slow, or answers in an unknown form, our Lexicons are still found and the page says that network results are missing.
+- A network schema nested more than 32 deep is not shown: its page and the lookup answer 502.
 - The answer is prose that may change. Before turning network search on, run `node apps/registry/scripts/record-samples.mjs`, then the checks.
 
 A publisher's summary is free text inside that answer and could imitate a result. The reader of the answer refuses any answer from the authority-only search in which a name occurs twice, which every such imitation causes. The wider search can still be made to list invented results, but they are marked as not published by the authority, and they cannot change what an authority's result says.

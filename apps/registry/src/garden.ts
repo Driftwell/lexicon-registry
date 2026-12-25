@@ -11,6 +11,8 @@ export type Request = (
 ) => Promise<{ status: number; body: string }>;
 
 const LIMIT = 20;
+/** Far deeper than a real Lexicon nests, and shallow enough to write out as JSON. */
+const MAX_DEPTH = 32;
 const DID = 'did:[a-z]+:[A-Za-z0-9._%-]+(?::[A-Za-z0-9._%-]+)*';
 const URI_LINE = new RegExp(
   `^ {3}(at://${DID}/com\\.atproto\\.lexicon\\.schema/([A-Za-z0-9.-]+))$`,
@@ -26,6 +28,19 @@ const parseJson = (body: string): unknown => {
     throw unreadable();
   }
 };
+
+/** Whether objects and arrays nest deeper than the limit. It does not recurse. */
+function nestsTooDeep(value: unknown): boolean {
+  const open = [{ value, depth: 1 }];
+  for (let next = open.pop(); next; next = open.pop()) {
+    if (typeof next.value !== 'object' || next.value === null) continue;
+    if (next.depth > MAX_DEPTH) return true;
+    for (const child of Object.values(next.value)) {
+      open.push({ value: child, depth: next.depth + 1 });
+    }
+  }
+  return false;
+}
 
 /**
  * Reads the Markdown of a search answer. An item is a numbered header, any number
@@ -147,7 +162,8 @@ export function gardenSource(baseUrl: string, request: Request): NetworkSource {
         !/^[a-z0-9]{10,200}$/.test(cid) ||
         !isObject(schema) ||
         schema.id !== nsid ||
-        schema.lexicon !== 1
+        schema.lexicon !== 1 ||
+        nestsTooDeep(schema)
       ) {
         throw unreadable();
       }

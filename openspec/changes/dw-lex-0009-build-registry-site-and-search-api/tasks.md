@@ -41,5 +41,5 @@
 
 ## Verification fixes
 
-- [ ] V.1 Make a hostile network schema harmless: in `gardenSource.resolve`, treat a schema nested deeper than a fixed limit (such as 32, checked without recursion) as `Unavailable`, so the page and the API answer 502; verify tests with 100,000 nested arrays and with a wide array inside 3,000 nested ones, both under `NETWORK_MAX_BYTES`, that each answers quickly and our search still works
-- [ ] V.2 Make `limitsOf` in `src/lexicon.ts` show only strings, numbers and booleans from `accept`, `enum` and `knownValues`; verify a test that a network schema with `{"toString": 1, "valueOf": 1}` in such a list gets a page with status 200
+- [x] V.1 Make a hostile network schema harmless: in `gardenSource.resolve`, treat a schema nested deeper than a fixed limit (such as 32, checked without recursion) as `Unavailable`, so the page and the API answer 502; verify tests with 100,000 nested arrays and with a wide array inside 3,000 nested ones, both under `NETWORK_MAX_BYTES`, that each answers quickly and our search still works
+- [x] V.2 Make `limitsOf` in `src/lexicon.ts` show only strings, numbers and booleans from `accept`, `enum` and `knownValues`; verify a test that a network schema with `{"toString": 1, "valueOf": 1}` in such a list gets a page with status 200

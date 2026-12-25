@@ -10,6 +10,7 @@ import {
   searchHandler,
   sendJson,
 } from './helpers.ts';
+import { loadSettings } from '../src/settings.ts';
 
 const on = (url: string, env: Record<string, string> = {}) =>
   app({ NETWORK_SEARCH: 'on', NETWORK_SOURCE_URL: url, NETWORK_TIMEOUT_MS: '500', ...env });
@@ -155,6 +156,50 @@ describe('network search on', () => {
     expect(shown.text).not.toContain('<script>');
     expect(shown.text).not.toContain('<img');
   });
+});
+
+describe('a hostile network schema', () => {
+  const found = sample('resolve-found').body;
+  const nsid: string = found.schema.id;
+
+  // The answer is written as text: these values are too deep for JSON.stringify.
+  const answering = (main: string) => {
+    const body = `{"uri":"${found.uri}","cid":"${found.cid}","schema":{"lexicon":1,"id":"${nsid}","defs":{"main":${main}}}}`;
+    expect(body.length).toBeLessThan(loadSettings({}).networkMaxBytes);
+    return fakeServer((_request, _body, response) => {
+      response.writeHead(200, { 'content-type': 'application/json' });
+      response.end(body);
+    });
+  };
+  const nested = (depth: number, inside = '') =>
+    `${'['.repeat(depth)}${inside}${']'.repeat(depth)}`;
+
+  it.each([
+    ['100,000 nested arrays', nested(100_000)],
+    ['a wide array inside 3,000 nested ones', nested(3_000, Array(100_000).fill(1).join())],
+  ])('is refused quickly with %s', async (_case, value) => {
+    const source = await answering(`{"type":"token","x":${value}}`);
+    const site = on(source.url);
+    const started = performance.now();
+    expect((await page(site, `/lexicons/${nsid}`)).status).toBe(502);
+    expect(await lookup(site, nsid)).toMatchObject({
+      status: 502,
+      body: { error: 'UpstreamFailure' },
+    });
+    expect(performance.now() - started).toBeLessThan(2_000);
+    expect((await search(site)).body.results[0].nsid).toBe(statement);
+  });
+
+  it.each(['accept', 'enum', 'knownValues'])(
+    'gets a page that shows only the simple values of %s',
+    async (list) => {
+      const values = '[{"toString":1,"valueOf":1},["inner"],null,"plain",7,true]';
+      const source = await answering(`{"type":"string","${list}":${values}}`);
+      const { status, text } = await page(on(source.url), `/lexicons/${nsid}`);
+      expect(status).toBe(200);
+      expect(text).toContain(`${list}: plain, 7, true`);
+    },
+  );
 });
 
 describe('the API', () => {

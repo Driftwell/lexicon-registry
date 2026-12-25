@@ -51,7 +51,7 @@ When the network source fails, answers late, answers with something that cannot 
 - **THEN** the same happens
 
 ### Requirement: Network answers are untrusted
-The system SHALL show network text, including schemas, only as escaped text, never as HTML or as a link target of its choosing, and SHALL refuse an answer over a size limit.
+The system SHALL show network text, including schemas, only as escaped text, never as HTML or as a link target of its choosing, and SHALL refuse an answer over a size limit and a schema nested deeper than a fixed limit.
 
 #### Scenario: HTML in a schema
 - **WHEN** a description in a network result or schema contains HTML
@@ -60,6 +60,10 @@ The system SHALL show network text, including schemas, only as escaped text, nev
 #### Scenario: Oversized answer
 - **WHEN** an answer is larger than the limit
 - **THEN** it is not read further and network results count as missing
+
+#### Scenario: Deeply nested schema
+- **WHEN** a network schema is nested deeper than the limit
+- **THEN** its page and the lookup answer that the source cannot show it, and our Lexicons stay searchable
 
 ### Requirement: Network answers are cached briefly
 The system SHALL reuse a successful network answer for the same request for a short time, keep a bounded number of them in memory only, and not cache failures.

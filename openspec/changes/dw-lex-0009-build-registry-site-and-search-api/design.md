@@ -41,6 +41,7 @@ resolve(nsid) -> {uri, cid, schema} | notFound
 - A summary could imitate items. In the default answer each NSID occurs once, and an imitation makes one occur twice (the forger's own header and URI then belong to different items), so duplicate NSIDs are refused there, and duplicate URIs in both. An authoritative result takes its kind and summary from the default answer. Invented items in the wider answer can only appear as not published by the authority.
 - Source links are built from the validated DID and NSID: `https://lexicon.garden/lexicon/<did>/<nsid>`.
 - A wrapper adds the timeout (`NETWORK_TIMEOUT_MS`, default 3000, covering the body), a size cap (`NETWORK_MAX_BYTES`, default 262144, counted while reading), a cache (60 s, 100 entries, successes only) and an outbound cap (60 calls a minute). Redirects are not followed.
+- A resolved schema that nests objects and arrays more than 32 deep is `unavailable`. The size cap alone is not enough: writing a deep schema out as indented JSON overflows the stack or blocks the server for seconds.
 - `NETWORK_SOURCE_URL` (default `https://lexicon.garden`) lets tests and the local demo point at a fake server that replays the samples.
 - The User-Agent is a generic client name with no contact details.
 
