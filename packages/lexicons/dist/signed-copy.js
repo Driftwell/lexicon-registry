@@ -79,7 +79,8 @@ export async function signCopy(copy, signer) {
 /**
  * Checks a copy with the owner's declaration: everything that `checkSignedCopy`
  * checks, that `sig.key` is a layer key that was valid at `deliveredAt`, and the
- * signature. A declaration without `service` is as good as any. It does not say
+ * signature. Of the declaration it reads only `$type`, `createdAt` and `keys`, so
+ * one without `service` is as good as any. It does not say
  * that the declaration is the owner's: get it from their repository, or use
  * `verifyCopyBundle`.
  */
@@ -89,7 +90,10 @@ export async function verifySignedCopy(copy, declarationRecord) {
         return check;
     const { sig, deliveredAt } = copy;
     const fail = (reason) => ({ valid: false, reason });
-    const declared = declaration.main.$safeParse(declarationRecord);
+    // Only what the check uses, so that another field, such as an invalid
+    // `service`, cannot make an old copy unprovable.
+    const { $type, createdAt, keys } = (declarationRecord ?? {});
+    const declared = declaration.main.$safeParse({ $type, createdAt, keys });
     if (!declared.success)
         return fail('declaration');
     if (!declared.value.keys.some((entry) => entry.key === sig.key))

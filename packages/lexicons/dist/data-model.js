@@ -14,6 +14,8 @@ const isPlainObject = (value) => {
     const prototype = Object.getPrototypeOf(value);
     return prototype === Object.prototype || prototype === null;
 };
+// Node also decodes the URL-safe alphabet, which other runtimes refuse.
+const URL_SAFE = /[-_]/;
 const text = (value) => value.isWellFormed() ? value : refuse('text holds half of a surrogate pair');
 /**
  * The value in its JSON form, so that decoded links and bytes are read in the
@@ -39,6 +41,9 @@ function toJson(value, depth) {
     return Object.fromEntries(Object.entries(value).flatMap(([key, item]) => {
         if (key === '__proto__')
             return refuse('a "__proto__" key');
+        if (key === '$bytes' && typeof item === 'string' && URL_SAFE.test(item)) {
+            return refuse('"$bytes" is not in the standard alphabet of base64');
+        }
         // Left out, as `JSON.stringify` does.
         return item === undefined ? [] : [[text(key), toJson(item, depth + 1)]];
     }));

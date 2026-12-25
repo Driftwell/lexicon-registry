@@ -41,7 +41,8 @@ export declare function signCopy(copy: {
 /**
  * Checks a copy with the owner's declaration: everything that `checkSignedCopy`
  * checks, that `sig.key` is a layer key that was valid at `deliveredAt`, and the
- * signature. A declaration without `service` is as good as any. It does not say
+ * signature. Of the declaration it reads only `$type`, `createdAt` and `keys`, so
+ * one without `service` is as good as any. It does not say
  * that the declaration is the owner's: get it from their repository, or use
  * `verifyCopyBundle`.
  */

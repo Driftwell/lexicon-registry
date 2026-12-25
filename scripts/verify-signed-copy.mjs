@@ -16,10 +16,15 @@ import { create as createDigest } from 'multiformats/hashes/digest';
 
 /** @typedef {Record<string, unknown>} JsonObject */
 /** @typedef {{ valid: true } | { valid: false, reason: string }} Result */
-/** @typedef {{ seconds: number, fraction: string }} Instant */
 /** @typedef {{ name: string, copy: unknown, declaration: unknown, bytes?: string, expected: Result }} Case */
 
 const SHA_256 = 0x12;
+const RAW = 0x55;
+
+// The limits of the data model.
+const MAX_LEVELS = 257;
+const MAX_ENTRIES = 131072;
+const MAX_KEY_BYTES = 8192;
 
 // Each curve: the multicodec prefix of its did:key, the DER header of a
 // SubjectPublicKeyInfo holding a compressed point, and the order of the curve.
@@ -57,11 +62,11 @@ function isDid(value) {
 }
 
 /**
- * An AT Protocol datetime as a point in time that keeps every fraction digit,
- * or undefined when the value is not one.
+ * An AT Protocol datetime in milliseconds, or undefined when the value is not
+ * one. A day that the month lacks, up to 31, counts into the next month.
  *
  * @param {unknown} value
- * @returns {Instant | undefined}
+ * @returns {number | undefined}
  */
 function parseDatetime(value) {
   if (typeof value !== 'string' || value.length > 64) return undefined;
@@ -73,27 +78,17 @@ function parseDatetime(value) {
     .map(Number);
   const offsetHour = Number(match[9] ?? 0);
   const offsetMinute = Number(match[10] ?? 0);
+  if (month < 1 || month > 12 || day < 1 || day > 31) return undefined;
   if (hour > 23 || minute > 59 || second > 59 || offsetHour > 23 || offsetMinute > 59) {
     return undefined;
   }
   const date = new Date(0);
   date.setUTCFullYear(year, month - 1, day);
-  if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return undefined;
-  date.setUTCHours(hour, minute, second);
-  const offset = (match[8] === '-' ? -1 : 1) * (offsetHour * 3600 + offsetMinute * 60);
-  return {
-    seconds: date.getTime() / 1000 - offset,
-    fraction: (match[7] ?? '').replace(/0+$/, ''),
-  };
-}
-
-/**
- * @param {Instant} a
- * @param {Instant} b
- */
-function isBefore(a, b) {
-  // Without trailing zeros, fractions order correctly as text.
-  return a.seconds === b.seconds ? a.fraction < b.fraction : a.seconds < b.seconds;
+  date.setUTCHours(hour, minute, second, Number((match[7] ?? '').slice(0, 3).padEnd(3, '0')));
+  const offset = (match[8] === '-' ? -1 : 1) * (offsetHour * 60 + offsetMinute);
+  const time = date.getTime() - offset * 60_000;
+  const utcYear = new Date(time).getUTCFullYear();
+  return utcYear >= 0 && utcYear <= 9999 ? time : undefined;
 }
 
 /**
@@ -102,9 +97,10 @@ function isBefore(a, b) {
  * Throws on a value outside the data model.
  *
  * @param {unknown} value
+ * @param {number} [level] of this value, if it is an array or object
  * @returns {unknown}
  */
-function toIpld(value) {
+function toIpld(value, level = 1) {
   if (value === null || typeof value === 'boolean') return value;
   if (typeof value === 'number') {
     if (!Number.isSafeInteger(value)) throw new Error('not a safe integer');
@@ -114,14 +110,28 @@ function toIpld(value) {
     if (/\p{Surrogate}/u.test(value)) throw new Error('lone surrogate');
     return value;
   }
-  if (Array.isArray(value)) return value.map(toIpld);
+  if (Array.isArray(value)) {
+    if (level > MAX_LEVELS) throw new Error('nested too deeply');
+    if (value.length > MAX_ENTRIES) throw new Error('too many entries');
+    return value.map((item) => toIpld(item, level + 1));
+  }
   if (!isObject(value)) throw new Error('not a JSON value');
 
   const keys = Object.keys(value);
+  if (keys.length > MAX_ENTRIES) throw new Error('too many entries');
   if (keys.includes('$link')) {
     const link = value['$link'];
     if (keys.length !== 1 || typeof link !== 'string') throw new Error('bad $link');
-    return CID.parse(link);
+    const cid = link.length <= 128 ? CID.parse(link) : undefined;
+    if (
+      cid?.version !== 1 ||
+      (cid.code !== dagCbor.code && cid.code !== RAW) ||
+      cid.multihash.code !== SHA_256 ||
+      cid.multihash.digest.length !== 32
+    ) {
+      throw new Error('bad link');
+    }
+    return cid;
   }
   if (keys.includes('$bytes')) {
     const text = value['$bytes'];
@@ -136,6 +146,8 @@ function toIpld(value) {
     }
     return new Uint8Array(Buffer.from(bare, 'base64'));
   }
+  // A link or bytes is not a level; a map is.
+  if (level > MAX_LEVELS) throw new Error('nested too deeply');
   if (keys.includes('$type')) {
     const type = value['$type'];
     if (typeof type !== 'string' || type === '') throw new Error('bad $type');
@@ -145,8 +157,10 @@ function toIpld(value) {
         keys.length !== 4 ||
         !isObject(ref) ||
         !('$link' in ref) ||
+        typeof ref['$link'] !== 'string' ||
+        CID.parse(ref['$link']).code !== RAW ||
         typeof mimeType !== 'string' ||
-        mimeType === '' ||
+        !mimeType.includes('/') ||
         typeof size !== 'number' ||
         !Number.isSafeInteger(size) ||
         size < 0
@@ -158,8 +172,9 @@ function toIpld(value) {
   return new Map(
     keys.map((key) => {
       if (key === '__proto__') throw new Error('key __proto__');
+      if (Buffer.byteLength(key) > MAX_KEY_BYTES) throw new Error('key too long');
       toIpld(key);
-      return [key, toIpld(value[key])];
+      return [key, toIpld(value[key], level + 1)];
     }),
   );
 }
@@ -181,10 +196,9 @@ function signedBytes(copy) {
 
 /** @param {unknown} value */
 function isCidText(value) {
-  if (typeof value !== 'string') return false;
+  if (typeof value !== 'string' || value.length > 128) return false;
   try {
-    CID.parse(value);
-    return true;
+    return CID.parse(value).toString() === value;
   } catch {
     return false;
   }
@@ -198,46 +212,85 @@ function cidOfRecord(record) {
   return CID.createV1(dagCbor.code, createDigest(SHA_256, digest)).toString();
 }
 
+/** @param {unknown} value */
+function isUri(value) {
+  return (
+    typeof value === 'string' &&
+    Buffer.byteLength(value) <= 3072 &&
+    /^[A-Za-z][A-Za-z0-9+.-]*:(?:\/\/)?[^\s/][^\s]*$/.test(value)
+  );
+}
+
+/** @param {string} did the owner of an address, in normal form */
+function isOwner(did) {
+  if (did.length > 2048) return false;
+  if (/^did:plc:[a-z2-7]+$/.test(did)) return true;
+  const web = /^did:web:([a-z0-9.-]+)(?:%3A([1-9][0-9]{0,4}))?$/.exec(did);
+  if (!web) return false;
+  const [, host = '', port] = web;
+  const parts = host.split('.');
+  return (
+    host.length <= 253 &&
+    parts.every((part) => /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(part)) &&
+    /^[a-z]/.test(parts.at(-1) ?? '') &&
+    (port === undefined || (Number(port) <= 65535 && port !== '443'))
+  );
+}
+
+/** @param {string} type an NSID with its domain part in lowercase */
+function isType(type) {
+  const nsid =
+    /^[a-zA-Z]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+\.[a-zA-Z][a-zA-Z0-9]{0,62}$/;
+  const domain = type.slice(0, type.lastIndexOf('.'));
+  return type.length <= 317 && nsid.test(type) && domain === domain.toLowerCase();
+}
+
 /**
- * Whether `uri` is `entity://<DID>/<type>/<key>`, with the type an NSID and the
- * key a record key. Returns the DID.
+ * The DID of `entity://<DID>/<type>/<key>` in normal form, or undefined.
  *
  * @param {string} uri
  * @returns {string | undefined}
  */
 function entityDid(uri) {
-  const match = /^entity:\/\/([^/?#]+)\/([^/?#]+)\/([A-Za-z0-9._~:-]{1,512})$/.exec(uri);
+  const match = /^entity:\/\/([^/]+)\/([^/]+)\/([A-Za-z0-9._~:-]{1,512})$/.exec(uri);
   if (!match) return undefined;
-  const [, did, type = '', key] = match;
-  const nsid =
-    /^[a-zA-Z]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+\.[a-zA-Z][a-zA-Z0-9]{0,62}$/;
-  if (!isDid(did) || type.length > 317 || !nsid.test(type) || key === '.' || key === '..') {
-    return undefined;
-  }
-  return did;
+  const [, did = '', type = '', key] = match;
+  return isOwner(did) && isType(type) && key !== '.' && key !== '..' ? did : undefined;
+}
+
+/**
+ * The objects of the definitions may name only their own `$type`.
+ *
+ * @param {JsonObject} object
+ * @param {string} name
+ */
+function hasTypeOf(object, name) {
+  return object['$type'] === undefined || object['$type'] === name;
 }
 
 /**
  * The entries of `keys`, or undefined when the declaration does not match.
  *
  * @param {unknown} declaration
- * @returns {{ key: string, from: Instant, until: Instant | undefined }[] | undefined}
+ * @returns {{ key: string, from: number, until: number | undefined }[] | undefined}
  */
 function declaredKeys(declaration) {
   if (!isObject(declaration) || declaration['$type'] !== 'org.example.layer.declaration') {
     return undefined;
   }
-  if (!parseDatetime(declaration['createdAt'])) return undefined;
+  if (parseDatetime(declaration['createdAt']) === undefined) return undefined;
   const keys = declaration['keys'];
-  if (!Array.isArray(keys) || keys.length === 0) return undefined;
+  if (!Array.isArray(keys) || keys.length === 0 || keys.length > 1000) return undefined;
   const entries = [];
   for (const entry of /** @type {unknown[]} */ (keys)) {
-    if (!isObject(entry)) return undefined;
+    if (!isObject(entry) || !hasTypeOf(entry, 'org.example.layer.declaration#key')) {
+      return undefined;
+    }
     const key = entry['key'];
     const from = parseDatetime(entry['validFrom']);
     const ended = entry['validUntil'] !== undefined;
     const until = ended ? parseDatetime(entry['validUntil']) : undefined;
-    if (!isDid(key) || !from || (ended && !until)) return undefined;
+    if (!isDid(key) || from === undefined || (ended && until === undefined)) return undefined;
     entries.push({ key, from, until });
   }
   return entries;
@@ -292,28 +345,27 @@ function checkCopy(copy, declaration) {
   if (
     !isDid(owner) ||
     !isDid(recipient) ||
-    typeof uri !== 'string' ||
+    !isUri(uri) ||
     typeof cid !== 'string' ||
     !isCidText(cid) ||
     !isObject(record) ||
     '$link' in record ||
     '$bytes' in record ||
-    !deliveredAt ||
-    !isObject(sig)
+    deliveredAt === undefined ||
+    !isObject(sig) ||
+    !hasTypeOf(copy, 'org.example.layer.defs#signedCopy') ||
+    !hasTypeOf(sig, 'org.example.layer.defs#signature')
   ) {
     return refused('malformed');
   }
   const { key, value } = sig;
-  if (!isDid(key) || typeof value !== 'string') return refused('malformed');
-  const bytes = signedBytes(copy);
-  try {
-    toIpld(sig);
-  } catch {
+  if (!isDid(key) || typeof value !== 'string' || Buffer.byteLength(value) > 1024) {
     return refused('malformed');
   }
+  const bytes = signedBytes(copy);
   if (!bytes) return refused('malformed');
 
-  if (entityDid(uri) !== owner) return refused('owner');
+  if (entityDid(/** @type {string} */ (uri)) !== owner) return refused('owner');
   if (cidOfRecord(record) !== cid) return refused('cid');
 
   const entries = declaredKeys(declaration);
@@ -321,7 +373,7 @@ function checkCopy(copy, declaration) {
   const ofKey = entries.filter((entry) => entry.key === key);
   if (ofKey.length === 0) return refused('unknown-key');
   const covered = ofKey.some(
-    ({ from, until }) => !isBefore(deliveredAt, from) && (!until || isBefore(deliveredAt, until)),
+    ({ from, until }) => deliveredAt >= from && (until === undefined || deliveredAt < until),
   );
   if (!covered) return refused('key-not-valid');
   return isSignature(key, value, bytes) ? { valid: true } : refused('signature');

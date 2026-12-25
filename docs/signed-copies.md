@@ -34,7 +34,7 @@ The object `layer.defs#signedCopy`.
 
 The signed bytes are one DAG-CBOR map: **the copy with every member except `sig`**.
 
-1. Take the copy as an object. Remove the member `sig`, and nothing else. Every other member stays, also a `$type` and fields that a later version added, so that nothing can be added or removed unnoticed. A member that is absent is not added.
+1. Take the copy as an object. Remove the member `sig`, and nothing else. Every other member stays, also a [`$type`](#forms-of-the-fields) and fields that a later version added, so that nothing can be added or removed unnoticed. A member that is absent is not added.
 2. Encode the object as DAG-CBOR under the [AT Protocol data model](https://atproto.com/specs/data-model). `uri`, `cid`, `owner`, `recipient` and `deliveredAt` are text strings, exactly as written: `cid` is **not** a CBOR link.
 3. In every member, so also inside `record`, at any depth:
    - `{"$link": "<CID>"}` is a link: CBOR tag 42 around a byte string of one zero byte followed by the binary CID.
@@ -44,7 +44,20 @@ The signed bytes are one DAG-CBOR map: **the copy with every member except `sig`
 
 DAG-CBOR has one encoding of each value: definite lengths, the shortest form of each number, and map keys ordered by the length of their UTF-8 bytes, then by those bytes. So the order of the members in the JSON does not matter. Strings are taken as they are, without Unicode normalization.
 
-A blob has no other members, and `$link` and `$bytes` are the only member of their object. A copy that holds a value outside the data model has no bytes and is refused as `malformed`: a number that is not a whole number from -(2^53-1) to 2^53-1, text with a lone surrogate, a key `__proto__`, or a `$link`, `$bytes`, `$type` or blob of the wrong form.
+A copy whose signed members hold a value outside the data model has no bytes and is refused as `malformed`:
+
+- A number that is not a whole number from -(2^53-1) to 2^53-1.
+- Text, in a value or a key, with a lone surrogate.
+- A key `__proto__`, or a key of more than 8192 bytes in UTF-8.
+- An array or object of more than 131072 entries.
+- More than 257 arrays and objects one inside another, the copy itself counted. A link and bytes are not counted.
+- A `$type` that is not text or is empty.
+- A `$link` or `$bytes` that is not the only member of its object, or is not text.
+- A `$link` that is not a CIDv1 of codec DAG-CBOR (`0x71`) or raw (`0x55`) with a SHA-256 hash, as text of at most 128 characters.
+- A `$bytes` that is not base64 of the standard alphabet. Padding, if present, is complete.
+- A blob without exactly `$type`, `ref` (a link of codec raw), `mimeType` (text with a `/`) and `size` (a whole number, not negative).
+
+`sig` is not signed, so members of `sig` other than `key` and `value` are ignored.
 
 ### CID
 
@@ -62,19 +75,32 @@ A check needs the copy and the owner's [layer declaration](layer-records.md#laye
 
 | Reason | The copy is refused when |
 | --- | --- |
-| `malformed` | A required field is missing or has the wrong form (`owner` and `recipient` are DIDs, `uri` a string, `cid` a CID, `record` an object that is not a link or bytes, `deliveredAt` a datetime, `sig.key` a DID, `sig.value` a string), or it holds a value outside the data model |
-| `owner` | `uri` is not an `entity://` address, or its DID is not `owner` |
+| `malformed` | A required field is missing or has the wrong [form](#forms-of-the-fields), or the copy holds a value outside the [data model](#signed-bytes) |
+| `owner` | `uri` is not an `entity://` address in [normal form](entity-uri.md#address-of-a-private-item), or its DID is not `owner` |
 | `cid` | `cid` is not the CID of `record` |
-| `declaration` | The declaration does not match its schema: it needs `$type` (`<namespace>.layer.declaration`), `createdAt` and `keys`, at least one entry, each with `key` (a DID) and `validFrom` (a datetime) and, once ended, `validUntil` (a datetime) |
+| `declaration` | The declaration does not match its schema: it needs `$type` (`<namespace>.layer.declaration`), `createdAt` and `keys`, at least one entry, and at most 1000, each with `key` (a DID) and `validFrom` (a datetime) and, once ended, `validUntil` (a datetime) |
 | `unknown-key` | `sig.key` is not the `key` of any entry of `keys` |
 | `key-not-valid` | No entry of this key covers `deliveredAt`: from `validFrom` up to, but not including, `validUntil` |
 | `signature` | `sig.value` is not a signature of the [signed bytes](#signed-bytes) by `sig.key`, in the form [above](#signature) |
 
-Other fields of the declaration do not count, and datetimes are compared as instants, to the millisecond. A `sig.key` that is listed but is no P-256 or secp256k1 key gives `signature`.
+Other fields of the declaration, such as `service` and `updatedAt`, are not read, so a wrong value in them changes nothing. Datetimes are compared as instants, to the millisecond: further digits are cut off. A `sig.key` that is listed but is no P-256 or secp256k1 key gives `signature`.
 
-The check uses **only `keys`** of the declaration. A declaration without `service` is as good as any: its owner has left their layer, and old copies stay provable.
+Apart from its form, the check uses **only `keys`** of the declaration. A declaration without `service` is as good as any: its owner has left their layer, and old copies stay provable.
 
 The recipient SHOULD keep the copy together with the owner's declaration and its repository proof, as a [bundle](#copy-bundle), so that it can be checked if the owner's account disappears.
+
+### Forms of the fields
+
+| Field | Form |
+| --- | --- |
+| `owner`, `recipient`, `sig.key` | A DID: `^did:[a-z]+:[A-Za-z0-9._:%-]*[A-Za-z0-9._-]$`, at most 2048 characters |
+| `uri` | A URI: `^[A-Za-z][A-Za-z0-9+.-]*:(?://)?[^\s/][^\s]*$` (`\s` is any white space, as in JavaScript), at most 3072 bytes in UTF-8 |
+| `cid` | A CID of at most 128 characters, written in its usual way: CIDv1 in base32 with the prefix `b`, or CIDv0 (`Qm...`) |
+| `record` | An object that is not a link or bytes |
+| `deliveredAt` and the datetimes of the declaration | An AT Protocol datetime: `YYYY-MM-DDTHH:MM:SS`, an optional fraction, then `Z` or `+HH:MM` or `-HH:MM` (not `-00:00`), at most 64 characters. Month 01 to 12, day 01 to 31, hour 00 to 23, minute and second 00 to 59. A day that the month lacks counts into the next month, as the AT Protocol libraries read it. In UTC the year is 0000 to 9999 |
+| `sig.value` | Text of at most 1024 bytes in UTF-8 |
+
+A `$type` is not needed in the copy, in `sig` or in an entry of `keys`. If there is one, it names the definition: `org.example.layer.defs#signedCopy`, `org.example.layer.defs#signature` or `org.example.layer.declaration#key`. Another value gives `malformed`, and in `keys` gives `declaration`.
 
 `checkSignedCopy` makes the first three checks, `verifySignedCopy` all of them, and `signCopy` signs.
 

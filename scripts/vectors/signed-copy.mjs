@@ -87,6 +87,21 @@ const declarationOf = (keypairs, period = {}) => ({
 const without = (value, name) =>
   Object.fromEntries(Object.entries(value).filter(([key]) => key !== name));
 
+/** @param {unknown} value In its JSON form. */
+const digestOf = (value) =>
+  createHash('sha256')
+    .update(encode(lex(value)))
+    .digest();
+
+/** Base58btc without a prefix, for CIDs written in unusual ways. */
+function base58(/** @type {Buffer} */ bytes) {
+  const alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+  let number = BigInt(`0x${bytes.toString('hex')}`);
+  let out = '';
+  for (; number > 0n; number /= 58n) out = alphabet[Number(number % 58n)] + out;
+  return out;
+}
+
 async function cases() {
   const p256 = await testKey(P256Keypair, 'layer key');
   const k256 = await testKey(Secp256k1Keypair, 'layer key');
@@ -128,6 +143,37 @@ async function cases() {
   };
 
   const wrongKey = await signed(other, fields);
+
+  /**
+   * A copy of another address, signed, so that only the address is wrong.
+   *
+   * @param {string} owner
+   * @param {string} [type]
+   */
+  const at = (owner, type = MESSAGE) =>
+    signed(p256, { ...fields, owner, uri: `entity://${owner}/${type}/3lab7x` });
+  /**
+   * A case without signed bytes: the copy has none, or the form is refused first.
+   *
+   * @param {string} name
+   * @param {object} changes To the copy.
+   */
+  const malformed = (name, changes) => ({
+    name,
+    copy: { ...copy, ...changes },
+    declaration,
+    expected: { valid: false, reason: 'malformed' },
+  });
+  /**
+   * @param {number} levels
+   * @param {unknown} [leaf]
+   */
+  const nested = (levels, leaf = 1) => {
+    let value = leaf;
+    for (let i = 0; i < levels; i += 1) value = [value];
+    return value;
+  };
+  const digest = digestOf(record);
 
   return {
     keys: [
@@ -190,6 +236,72 @@ async function cases() {
         'signature with padding',
         { ...copy, sig: { ...copy.sig, value: `${copy.sig.value}==` } },
         'signature',
+      ),
+      given('declaration with an invalid service', copy, undefined, {
+        ...declaration,
+        service: 5,
+      }),
+      given('declaration with an invalid updatedAt', copy, undefined, {
+        ...declaration,
+        updatedAt: 'junk',
+      }),
+      given('declaration with more than 1000 keys', copy, 'declaration', {
+        ...declaration,
+        keys: Array.from({ length: 1001 }, () => declaration.keys[0]),
+      }),
+      malformed('uri that is no URI', { uri: 'x' }),
+      malformed('uri longer than 3072 bytes', { uri: `${URI}${'x'.repeat(3072)}` }),
+      given('address of another DID method', await at('did:example:ana'), 'owner'),
+      given('address with an uppercase did:plc', await at('did:plc:ANA'), 'owner'),
+      given('address with an IP address as did:web', await at('did:web:127.0.0.1'), 'owner'),
+      given(
+        'address with an uppercase type domain',
+        await at(OWNER, MESSAGE.charAt(0).toUpperCase() + MESSAGE.slice(1)),
+        'owner',
+      ),
+      given('member of sig that is not in the data model', {
+        ...copy,
+        sig: { ...copy.sig, extra: 1.5 },
+      }),
+      malformed('sig.value longer than 1024 bytes', {
+        sig: { ...copy.sig, value: 'A'.repeat(1025) },
+      }),
+      malformed('cid in base58', {
+        cid: `z${base58(Buffer.from([1, 0x71, 0x12, 32, ...digest]))}`,
+      }),
+      malformed('CIDv0 as a link', {
+        record: { link: { $link: base58(Buffer.from([0x12, 32, ...digest])) } },
+      }),
+      malformed('blob whose ref is not raw', {
+        record: { blob: { $type: 'blob', ref: { $link: fields.cid }, mimeType: 'a/b', size: 1 } },
+      }),
+      malformed('bytes in the URL-safe alphabet', { record: { data: { $bytes: '-_8' } } }),
+      malformed('number that is not whole', { record: { n: 1.5 } }),
+      malformed('$type of another definition', { $type: 'org.example.layer.defs' }),
+      given(
+        'link at the deepest level',
+        await signed(p256, {
+          ...fields,
+          extra: nested(256, { $link: fields.cid }),
+        }),
+      ),
+      malformed('nested too deeply', { extra: nested(257) }),
+      given(
+        'day that the month lacks',
+        await signed(p256, { ...fields, deliveredAt: '2027-02-29T10:06:00Z' }),
+      ),
+      malformed('datetime before the year 0000', { deliveredAt: '0000-01-01T00:00:00+01:00' }),
+      given(
+        'key that ended less than a millisecond after deliveredAt',
+        copy,
+        'key-not-valid',
+        declarationOf([p256], { validUntil: '2026-12-23T10:06:00.0001Z' }),
+      ),
+      given(
+        'key valid from less than a millisecond after deliveredAt',
+        copy,
+        undefined,
+        declarationOf([p256], { validFrom: '2026-12-23T10:06:00.0001Z' }),
       ),
     ],
   };
