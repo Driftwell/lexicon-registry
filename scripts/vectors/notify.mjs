@@ -57,6 +57,17 @@ function requests() {
     given('type that differs from the address', { ...notice, collection: TASK }, 'malformed'),
     given('public record', { ...notice, uri: `at://${SENDER}/${MESSAGE}/3lab7x` }, 'malformed'),
     given('content', { ...notice, text: 'It is booked.' }, 'malformed'),
+    // The schema library takes such an object for a link, and would read it as text.
+    given(
+      'object with content as event',
+      { ...notice, event: { '/': 1, bytes: 1, content: 'It is booked.' } },
+      'malformed',
+    ),
+    given(
+      'object with a toString member as event',
+      { ...notice, event: { '/': 1, bytes: 1, toString: 1 } },
+      'malformed',
+    ),
   ];
 }
 

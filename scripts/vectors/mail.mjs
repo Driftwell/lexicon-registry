@@ -78,6 +78,10 @@ export async function generate() {
   const recipients = (count) =>
     dids(count).map((did, index) => ({ ...recipient, did, requestId: `share-${index}` }));
 
+  // The schema library takes such an object for a link, and would read it as text.
+  const link = { '/': 1, bytes: 1 };
+  const notText = 'an object is not text';
+
   const share = {
     requestId: '01JFTB3K5F',
     operation: 'share',
@@ -184,6 +188,28 @@ export async function generate() {
       { ...state, message: { uri: `at://${ANA}/${MESSAGE}/3lab7x`, cid } },
       'malformed',
       'the message is a private item',
+    ),
+
+    m('object as text', { text: link }, 'malformed', notText),
+    m(
+      'object with a bcc list as subject',
+      { subject: { ...link, bcc: [BEN] } },
+      'malformed',
+      notText,
+    ),
+    m(
+      'object with a toString member as text',
+      { text: { ...link, toString: 1 } },
+      'malformed',
+      notText,
+    ),
+    s('object as requestId of a send record', { requestId: link }, 'malformed', notText),
+    given(
+      STATE,
+      'object as updatedAt of a state',
+      { ...state, updatedAt: link },
+      'malformed',
+      notText,
     ),
   ];
 

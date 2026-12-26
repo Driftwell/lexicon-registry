@@ -6,6 +6,7 @@ import * as defs from './generated/org/example/layer/defs.defs.js';
 import * as sent from './generated/org/example/mail/sent.defs.js';
 import * as state from './generated/org/example/mail/state.defs.js';
 import * as message from './generated/org/example/message.defs.js';
+import { parseText } from './parse-text.js';
 
 /** `recipients` counts To, Cc and Bcc together. */
 export const MAIL_LIMITS = Object.freeze({
@@ -36,9 +37,9 @@ const isClosedRef = (ref: object): boolean => hasOnly(ref, ['uri', 'cid'], defs.
 export function checkMessage(record: unknown): MessageCheck {
   const { to, cc } = (record ?? {}) as { to?: unknown; cc?: unknown };
   if (length(to) + length(cc) > MAIL_LIMITS.recipients) return 'too-many-recipients';
-  const parsed = message.main.$safeParse(record);
-  if (!parsed.success) return 'malformed';
-  const { reply } = parsed.value;
+  const parsed = parseText<message.Main>(message.main, record);
+  if (!parsed) return 'malformed';
+  const { reply } = parsed;
   if (reply && !(isEntityUri(reply.root.uri) && isEntityUri(reply.parent.uri))) {
     return 'malformed';
   }
@@ -64,9 +65,9 @@ const STATES = ['sending', 'waiting', 'sent', 'refused', 'failed'];
 export function checkSendRecord(record: unknown): SendRecordCheck {
   const { recipients } = (record ?? {}) as { recipients?: unknown };
   if (length(recipients) > MAIL_LIMITS.recipients) return 'too-many-recipients';
-  const parsed = sent.main.$safeParse(record);
-  if (!parsed.success) return 'malformed';
-  const { requestId, messageUri, recipients: list } = parsed.value;
+  const parsed = parseText<sent.Main>(sent.main, record);
+  if (!parsed) return 'malformed';
+  const { requestId, messageUri, recipients: list } = parsed;
   const ok =
     isRequestId(requestId) &&
     (messageUri === undefined || isEntityUri(messageUri)) &&
@@ -79,8 +80,8 @@ export function checkSendRecord(record: unknown): SendRecordCheck {
 
 /** Checks a message state (`mail.state`). */
 export function checkMessageState(record: unknown): 'valid' | 'malformed' {
-  const parsed = state.main.$safeParse(record);
-  return parsed.success && isEntityUri(parsed.value.message.uri) ? 'valid' : 'malformed';
+  const parsed = parseText<state.Main>(state.main, record);
+  return parsed && isEntityUri(parsed.message.uri) ? 'valid' : 'malformed';
 }
 
 /**

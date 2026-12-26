@@ -5,6 +5,7 @@ import { layerEndpoint } from './did-document.js';
 import { parseEntityUri } from './entity-uri.js';
 import * as notify from './generated/org/example/layer/notify.defs.js';
 import { readDeclaration } from './layer-records.js';
+import { parseText } from './parse-text.js';
 import { checkServiceToken, } from './service-token.js';
 /** Lengths are in characters, times in seconds. */
 export const NOTICE_LIMITS = Object.freeze({
@@ -27,11 +28,11 @@ const FIELDS = ['event', 'uri', 'collection', 'noticeId'];
  * so that it carries no content. Refuse a `malformed` one with `InvalidRequest`.
  */
 export function checkNoticeRequest(input) {
-    const parsed = notify.$input.schema.safeParse(input);
-    if (!parsed.success || !Object.keys(input).every((name) => FIELDS.includes(name))) {
+    const parsed = parseText(notify.$input.schema, input);
+    if (!parsed || !Object.keys(input).every((name) => FIELDS.includes(name))) {
         return 'malformed';
     }
-    const { uri, collection, noticeId } = parsed.value;
+    const { uri, collection, noticeId } = parsed;
     try {
         return parseEntityUri(uri).type === collection && isRequestId(noticeId) ? 'valid' : 'malformed';
     }

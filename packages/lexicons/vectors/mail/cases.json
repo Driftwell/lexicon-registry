@@ -1475,6 +1475,107 @@
       },
       "check": "malformed",
       "reason": "the message is a private item"
+    },
+    {
+      "name": "object as text",
+      "type": "org.example.message",
+      "record": {
+        "$type": "org.example.message",
+        "to": [
+          "did:plc:ben"
+        ],
+        "subject": "Venue",
+        "text": {
+          "/": 1,
+          "bytes": 1
+        },
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "malformed",
+      "reason": "an object is not text"
+    },
+    {
+      "name": "object with a bcc list as subject",
+      "type": "org.example.message",
+      "record": {
+        "$type": "org.example.message",
+        "to": [
+          "did:plc:ben"
+        ],
+        "subject": {
+          "/": 1,
+          "bytes": 1,
+          "bcc": [
+            "did:plc:ben"
+          ]
+        },
+        "text": "It is booked.",
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "malformed",
+      "reason": "an object is not text"
+    },
+    {
+      "name": "object with a toString member as text",
+      "type": "org.example.message",
+      "record": {
+        "$type": "org.example.message",
+        "to": [
+          "did:plc:ben"
+        ],
+        "subject": "Venue",
+        "text": {
+          "/": 1,
+          "bytes": 1,
+          "toString": 1
+        },
+        "createdAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "malformed",
+      "reason": "an object is not text"
+    },
+    {
+      "name": "object as requestId of a send record",
+      "type": "org.example.mail.sent",
+      "record": {
+        "$type": "org.example.mail.sent",
+        "messageCid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu",
+        "requestId": {
+          "/": 1,
+          "bytes": 1
+        },
+        "recipients": [
+          {
+            "did": "did:plc:ben",
+            "role": "to",
+            "requestId": "01JFTB3K5E",
+            "state": "sending"
+          }
+        ],
+        "createdAt": "2026-12-23T10:05:00Z",
+        "updatedAt": "2026-12-23T10:05:00Z"
+      },
+      "check": "malformed",
+      "reason": "an object is not text"
+    },
+    {
+      "name": "object as updatedAt of a state",
+      "type": "org.example.mail.state",
+      "record": {
+        "$type": "org.example.mail.state",
+        "message": {
+          "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+          "cid": "bafyreicaw7rzjsgl76yyvmmm6kov422gzabw7foobctpqbzy64jmgptivu"
+        },
+        "read": true,
+        "archived": false,
+        "updatedAt": {
+          "/": 1,
+          "bytes": 1
+        }
+      },
+      "check": "malformed",
+      "reason": "an object is not text"
     }
   ],
   "checkShare": [
