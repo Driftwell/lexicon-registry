@@ -1,34 +1,20 @@
-Result: FAIL
+Result: PASS
 
 # Verification of dw-lex-0013-signed-copies-notices-mail-records
 
-Third verification, after V.5 to V.7, of commit 97006ed. The signed copy problems are fixed. The writer checks of mail records and notices accept values that the specs forbid.
+Fourth verification, after V.8, of commit 58fc5fc. V.8 is fixed. No requirement or scenario of the change's specs was found to fail.
 
 ## Checks run
 
 - `openspec validate dw-lex-0013-signed-copies-notices-mail-records --strict`: passes.
-- `bash scripts/validate.sh` on a fresh local clone: passes (exit 0; 1368 tests, 16 browser tests, "All checks passed"), 26 min 35 s.
-- `node scripts/generate-vectors.mjs --check`: exit 0. `node scripts/verify-signed-copy.mjs`: 50 cases match, 33 with identical signed bytes.
-- 1472 mutations of a valid copy and its declaration: `verifySignedCopy` never throws and the second checker gives the same result for each.
-- Mutations of a valid bundle: `verifyCopyBundle` never throws and accepts none of them.
-- Mutations of a valid message, send record, message state and notice: the problem below.
+- `bash scripts/validate.sh` on a fresh local clone: passes (exit 0; 1408 tests, 16 browser tests, "All checks passed"), 19 min 15 s.
+- All items in tasks.md are checked. For V.8 the guard, its tests and the new vectors are in the commit.
+- V.8 probe: 1134 altered messages, send records, message states and notices, with link-like and other wrong values at every position. None of the four checks threw, and no text field accepted an object. Unlisted fields are refused in messages and notices; send records and states accept them, which the specs allow.
+- Altered bundle vectors: `verifyCopyBundle` did not throw.
+- The signed copy and bundle code did not change in V.8, so the comparison with the second checker from the third verification was not repeated (the vector checks are part of `validate.sh`).
 
-All items in tasks.md are done.
+## Follow-up, not blocking
 
-## Problem: the mail and notice checks take some objects for text
+`findNoticeTarget` throws `TypeError: cid.toString is not a function`, instead of returning `invalid`, when the recipient's declaration holds `{"/":1,"bytes":1,"toString":1}` as `service`, `createdAt`, `keys[].key` or `keys[].validFrom`. The declaration comes from another account's server, so a sender's server should not rely on the function returning.
 
-The schema library reads an object whose members `/` and `bytes` are equal as a link, and accepts it where it expects text. `checkMessage`, `checkSendRecord`, `checkMessageState` and `checkNoticeRequest` rely on it.
-
-Accepted as `valid`, although the field must be text:
-
-- `checkNoticeRequest`: `event` as `{"/":1,"bytes":1,"content":"<200000 characters>"}`. So a notice can carry content; the `copy-notices` spec says it carries none and a field in another form is `InvalidRequest`.
-- `checkMessage`: `text` as the same object, so the limit of 100,000 bytes does not apply.
-- `checkMessage`: `subject` as `{"/":1,"bytes":1,"bcc":["did:plc:x"]}`. The `mail-records` spec forbids any hint of Bcc and requires the writer's check to refuse unlisted fields.
-
-With a `toString` member as well (`{"/":1,"bytes":1,"toString":1}`) all four functions throw `TypeError: cid.toString is not a function` instead of returning `malformed`, for almost every text field. A server that answers a notice with `checkNoticeRequest` would fail with a server error on input from another server.
-
-The apply step for V.5 to V.7 reported the `checkMessage` case as outside its tasks. It is inside this change: these functions and their specs are new here. `verifySignedCopy` already guards against the same quirk.
-
-## Notes, no action needed here
-
-- Other checks of the package that use the same schema library, from earlier changes, may behave the same way. Not tested; worth a separate task.
+Why it does not fail this change: the `copy-notices` scenario "Invalid declaration" asks that no server is contacted, and a throw contacts none. The cause is `readDeclaration`, added by DW-LEX-0011. Suggested: a separate task that guards `readDeclaration` and checks the other schema checks of earlier changes for the same library behavior (only `readDeclaration`, through `findNoticeTarget`, was probed here).
