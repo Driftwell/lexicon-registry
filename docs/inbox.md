@@ -91,7 +91,7 @@ A `notice` and a `deletedMarker` hold **no content**. The schemas accept unknown
 
 A **known sender** is someone the owner accepted, or someone the owner sent or shared something with. All others go to the requests list, unless the sender rule lets them in. **The layer decides, not the app.**
 
-"Sent or shared something with" is kept as a decision: when the owner **first** sends or shares an item with an account that has no decision, the layer records it as `accepted`. It never replaces a decision, so a blocked account that the owner shares with stays blocked. This way it is exported, and removing a grant does not make someone a stranger again. So `listSenders` also shows accounts that the owner shared other things with, such as tasks. Approving an app on `/connect` records nothing.
+"Sent or shared something with" is kept as a decision: when the owner **first** sends or shares an item with an account that has no decision, the layer records it as `accepted`. It then does with their waiting notices what it does [on an accept](#accepting-a-stranger). It never replaces a decision, so a blocked account that the owner shares with stays blocked. This way it is exported, and removing a grant does not make someone a stranger again. So `listSenders` also shows accounts that the owner shared other things with, such as tasks. Approving an app on `/connect` records nothing.
 
 ### Where a notice goes
 
@@ -116,7 +116,7 @@ The requests list does not show a blocked sender's notices, nor a declined sende
 
 ## Accepting a stranger
 
-On `accepted`, the layer moves that sender's requests notices to the inbox and then fetches and stores the waiting copies. Before that, **nothing of a stranger's item is stored**.
+When a sender becomes `accepted`, by `setSender` or by a [first share](#known-senders), the layer moves that sender's requests notices to the inbox and then fetches and stores the waiting copies. Before that, **nothing of a stranger's item is stored**.
 
 An app MAY show a preview first: it calls [`layer.getSignedCopy`](signed-copies.md#get-a-signed-copy-layergetsignedcopy) on the sender's layer as the owner, with the owner's sign-in, and stores nothing.
 

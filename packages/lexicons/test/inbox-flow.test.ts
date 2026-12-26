@@ -90,6 +90,23 @@ describe('a request from a stranger', () => {
     });
   });
 
+  it('moves to the inbox and is fetched when the owner shares with the sender', async () => {
+    const { inbox, app, ana, notices, copies } = await setup();
+    const uri = ana.write(MESSAGE, '3lab7x', TEXT);
+    await inbox.receive(ana, notice(uri, 'n1'));
+    expect(await notices('requests')).toHaveLength(1);
+
+    await inbox.share(ana.did);
+    expect(await notices('requests')).toEqual([]);
+    expect(await notices()).toMatchObject([{ sender: ana.did, uri }]);
+
+    const [entry] = await copies();
+    const read = body<{ bundle: unknown }>(
+      await app.call(inbox, 'getReceivedCopy', { uri: entry?.uri }),
+    );
+    expect(await verifyCopyBundle(read.bundle)).toMatchObject({ status: 'verified' });
+  });
+
   it('keeps the sender accepted when the copy is no longer available', async () => {
     const { inbox, app, ana, copies, decide } = await setup();
     const uri = ana.write(MESSAGE, '3lab7x', TEXT);
@@ -200,13 +217,13 @@ describe('decisions and the sender rule', () => {
         decision,
       }));
     expect(await senders()).toEqual([]);
-    inbox.share(ana.did);
+    await inbox.share(ana.did);
     expect(await senders()).toEqual([{ did: ana.did, decision: 'accepted' }]);
     await inbox.receive(ana, notice(ana.write(MESSAGE, 'a', TEXT), 'n1'));
     expect(await notices()).toHaveLength(1);
 
     await decide('blocked');
-    inbox.share(ana.did);
+    await inbox.share(ana.did);
     expect(await senders()).toEqual([{ did: ana.did, decision: 'blocked' }]);
   });
 });

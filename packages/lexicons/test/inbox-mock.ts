@@ -241,8 +241,10 @@ export class Inbox {
   }
 
   /** The owner sends or shares an item with an account. */
-  share(did: string): void {
-    if (!this.decisionOf(did)) this.decide(did, 'accepted');
+  async share(did: string): Promise<void> {
+    if (this.decisionOf(did)) return;
+    this.decide(did, 'accepted');
+    await this.accept(did);
   }
 
   /** One try of a sender's notice. */

@@ -31,5 +31,5 @@
 
 ## Verification fixes
 
-- [ ] V.1 When a first share records a sender as `accepted`, move their requests notices to the inbox and fetch the waiting copies, as after `setSender`: say so in `docs/inbox.md` ("Known senders", "Accepting a stranger") and the `inbox-senders` spec, do it in `share` of `test/inbox-mock.ts`, and add a flow test (stranger's notice, then share: the notice is in `inbox`, not in `requests`, and the copy verifies); verify with `bash scripts/validate.sh`
-- [ ] V.2 Correct the order of checks in `design.md` ("Method shapes") to the implemented one in `docs/inbox.md`: form, token, account and waiting permission, permission, move hold, data; verify with `openspec validate dw-lex-0016-owner-only-inbox-methods --strict`
+- [x] V.1 When a first share records a sender as `accepted`, move their requests notices to the inbox and fetch the waiting copies, as after `setSender`: say so in `docs/inbox.md` ("Known senders", "Accepting a stranger") and the `inbox-senders` spec, do it in `share` of `test/inbox-mock.ts`, and add a flow test (stranger's notice, then share: the notice is in `inbox`, not in `requests`, and the copy verifies); verify with `bash scripts/validate.sh`
+- [x] V.2 Correct the order of checks in `design.md` ("Method shapes") to the implemented one in `docs/inbox.md`: form, token, account and waiting permission, permission, move hold, data; verify with `openspec validate dw-lex-0016-owner-only-inbox-methods --strict`

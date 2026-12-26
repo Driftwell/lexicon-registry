@@ -13,7 +13,7 @@ See proposal.md. Reused: `layer.defs#copyBundle` and `verifyCopyBundle`, `itemRe
 ## Decisions
 
 ### Method shapes
-Procedures take `owner` in the query, as `requestChange` does. All eight declare `Forbidden` (HTTP 403, as `vouch.getPaths`) and `AccountUnavailable`. Order of checks: form (`InvalidRequest`), imported permission waiting (`AccountUnavailable`), token and permission (`Forbidden`), move hold for procedures, then the data.
+Procedures take `owner` in the query, as `requestChange` does. All eight declare `Forbidden` (HTTP 403, as `vouch.getPaths`) and `AccountUnavailable`. Order of checks: form (`InvalidRequest`), token (`Forbidden`), account on this server and imported permission not waiting (`AccountUnavailable`), permission (`Forbidden`), move hold for procedures (`AccountUnavailable`), then the data. The token comes first, because the layer must know the caller to know whether its permission waits.
 
 | Method | Input | Output |
 | --- | --- | --- |

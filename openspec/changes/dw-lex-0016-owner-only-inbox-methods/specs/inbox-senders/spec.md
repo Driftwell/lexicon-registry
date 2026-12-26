@@ -22,11 +22,15 @@ The layer SHALL put a notice in the inbox when the sender is accepted, or has no
 - **THEN** the notice is in requests
 
 ### Requirement: Sharing makes a sender known
-When the owner first sends or shares an item with an account that has no decision, the layer SHALL record it as `accepted`. It MUST NOT replace a decision, and approving an app on `/connect` MUST NOT record one.
+When the owner first sends or shares an item with an account that has no decision, the layer SHALL record it as `accepted`, and then move and fetch what waited, as on any accept. It MUST NOT replace a decision, and approving an app on `/connect` MUST NOT record one.
 
 #### Scenario: Reply to a shared message
 - **WHEN** the owner sent someone a message and they write back
 - **THEN** the notice is in the inbox and they are listed as `accepted`
+
+#### Scenario: Share with a waiting stranger
+- **WHEN** the owner shares with a stranger whose notice is in requests
+- **THEN** the notice is in the inbox, not in requests, and a stored copy verifies offline
 
 #### Scenario: Blocked before
 - **WHEN** the owner shares with a blocked account
