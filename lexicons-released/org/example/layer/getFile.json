@@ -1,0 +1,49 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.getFile",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Reads a file that the current version of a private item uses. Whoever can read the item now can read its files; the fields of a grant play no part, and the copy mode of the item covers them. Returns the raw bytes. The answer carries the stored content type, Content-Length, 'X-Content-Type-Options: nosniff', 'Content-Disposition: attachment', \"Content-Security-Policy: default-src 'none'; sandbox\" and 'Cache-Control: no-store'. The caller SHOULD check that the bytes match 'cid'. Files of public records stay on the PDS. Needs AT Protocol service authentication: the caller is the issuer of the token.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner", "uri", "cid"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "The 'entity://' address of the private item."
+          },
+          "cid": {
+            "type": "string",
+            "format": "cid",
+            "description": "CID of the file."
+          }
+        }
+      },
+      "output": {
+        "encoding": "*/*"
+      },
+      "errors": [
+        {
+          "name": "ItemNotFound",
+          "description": "No such item, or no grant lets the caller read it. The answer is the same, so that existence is not revealed."
+        },
+        {
+          "name": "FileNotFound",
+          "description": "The current version of the item does not use the file."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, or the caller's imported access still waits for the owner's confirmation."
+        }
+      ]
+    }
+  }
+}

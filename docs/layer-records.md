@@ -162,6 +162,8 @@ When the request is accepted, rejected or out of date, or its item is deleted, `
 
 The other fields stay, so a repeated request gets its original result, also after a move. For this, a layer MUST keep the `resultCid` that it computes in the suggestion of a held `create` or `update`, also when the request had none, and after the outcome ([repeats](layer-methods.md#request-ids-and-repeats)). An accepted `create` has `item` and `resultCid`, and an accepted `update` has `resultCid`. The outcome has no free-text reason, which could quote content. An outcome with a patch, record or message is invalid, and so is a form of `status` that is not one of these two.
 
+A pending suggestion keeps the [files](files.md#files-in-change-requests) that its change adds until it is decided, also after their hold would have ended.
+
 Check a record with `isSuggestion`.
 
 ## Draft link: `layer.publication`

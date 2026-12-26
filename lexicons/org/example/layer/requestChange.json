@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "procedure",
-      "description": "Asks the owner's layer to create, change, delete or share an item. A delete is final: there is no trash and no undo. 'update' takes item, baseCid and patch; 'delete' item and baseCid; 'create' collection and record; 'share' item and grant. All take requestId and may take message and sig; create and update may take resultCid, and SHOULD. Any other field is refused with InvalidRequest, which the schema cannot say: use checkChangeRequest of the types package. A request refused at once does not use up its requestId. A StaleBase error also carries 'currentCid', the CID of the current version, beside 'error' and 'message'; a caller that does not get it reads the item with getItem. Needs AT Protocol service authentication: the caller is the issuer of the token.",
+      "description": "Asks the owner's layer to create, change, delete or share an item. A delete is final: there is no trash and no undo. 'update' takes item, baseCid and patch; 'delete' item and baseCid; 'create' collection and record; 'share' item and grant. All take requestId and may take message and sig; create and update may take resultCid, and SHOULD. Any other field is refused with InvalidRequest, which the schema cannot say: use checkChangeRequest of the types package. A request refused at once does not use up its requestId. A StaleBase error also carries 'currentCid', the CID of the current version, beside 'error' and 'message'; a caller that does not get it reads the item with getItem. A file that the change adds to a private item must be one that the caller uploaded with uploadFile and still holds, or one that the caller can read in an item of the same owner, with the same type and size. A change may not add a file to a public record. Needs AT Protocol service authentication: the caller is the issuer of the token.",
       "parameters": {
         "type": "params",
         "required": ["owner"],
@@ -115,7 +115,7 @@
         },
         {
           "name": "ChangeNotAllowed",
-          "description": "The caller can read the item, but no single grant allows this change."
+          "description": "The caller can read the item, but no single grant allows this change, or the change adds a file to a public record."
         },
         {
           "name": "StaleBase",
@@ -123,11 +123,11 @@
         },
         {
           "name": "InvalidRecord",
-          "description": "The result does not match its Lexicon."
+          "description": "The result does not match its Lexicon, or the type or size in a new file reference is not that of the stored file."
         },
         {
           "name": "FileNotFound",
-          "description": "The change refers to a file that the caller may not use."
+          "description": "The change adds a file that the caller neither holds nor can read in an item of this owner. The answer is the same whether the file exists or not."
         },
         {
           "name": "AccountUnavailable",

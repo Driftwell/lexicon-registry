@@ -1,0 +1,2346 @@
+{
+  "cases": [
+    {
+      "name": "upload, create, read",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "accepted"
+          }
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+            "type": "text/plain"
+          }
+        },
+        {
+          "do": "wait",
+          "seconds": 172800
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+            "type": "text/plain"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a held file cannot be read, not even by the uploader",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "accepted"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "error": "FileNotFound"
+          }
+        }
+      ]
+    },
+    {
+      "name": "never used: gone after expiresAt",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "wait",
+          "seconds": 86399
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": true
+        },
+        {
+          "do": "wait",
+          "seconds": 1
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": false
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "FileNotFound"
+          }
+        }
+      ]
+    },
+    {
+      "name": "uploading again extends the hold",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "wait",
+          "seconds": 3600
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T11:00:00.000Z"
+          }
+        },
+        {
+          "do": "wait",
+          "seconds": 86399
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a suggestion older than expiresAt is accepted",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "suggest",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "pending"
+          }
+        },
+        {
+          "do": "wait",
+          "seconds": 172800
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": true
+        },
+        {
+          "do": "decide",
+          "requestId": "request-1",
+          "accept": true,
+          "expected": {
+            "status": "accepted"
+          }
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+            "type": "text/plain"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a suggestion older than expiresAt is refused",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "suggest",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "pending"
+          }
+        },
+        {
+          "do": "wait",
+          "seconds": 172800
+        },
+        {
+          "do": "decide",
+          "requestId": "request-1",
+          "accept": false,
+          "expected": {
+            "status": "rejected"
+          }
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "name": "a suggestion takes over the hold",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "suggest",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "pending"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-2",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "FileNotFound"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a new upload survives the refusal of a suggestion",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "suggest",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "pending"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "decide",
+          "requestId": "request-1",
+          "accept": false,
+          "expected": {
+            "status": "rejected"
+          }
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": true
+        }
+      ]
+    },
+    {
+      "name": "a suggestion is out of date when its item is deleted",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": []
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "suggest",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "update",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "pending"
+          }
+        },
+        {
+          "do": "delete",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c"
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": false
+        },
+        {
+          "do": "decide",
+          "requestId": "request-1",
+          "accept": true,
+          "expected": {
+            "status": "stale"
+          }
+        }
+      ]
+    },
+    {
+      "name": "waiting suggestions reach the limit",
+      "limits": {
+        "heldFiles": 2
+      },
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "suggest",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "pending"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "cGxhbiBvZiB0aGUgdmVudWU=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreifkebssve5ifedxvdmsfuoog3okxowldizcr6cmakf4ox5rt3pc6e"
+              },
+              "mimeType": "text/plain",
+              "size": 17
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-2",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2d",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreifkebssve5ifedxvdmsfuoog3okxowldizcr6cmakf4ox5rt3pc6e"
+              },
+              "mimeType": "text/plain",
+              "size": 17
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "pending"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/html",
+          "body": "PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==",
+          "expected": {
+            "error": "UploadLimitReached"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "decide",
+          "requestId": "request-2",
+          "accept": false,
+          "expected": {
+            "status": "rejected"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/html",
+          "body": "PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreic4cqgtlxfunjrc4lhn6xxvzq3drtp72harrsjtd6giizu7bn2hqm"
+              },
+              "mimeType": "text/html",
+              "size": 25
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "the limit of bytes",
+      "limits": {
+        "heldBytes": 30
+      },
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "cGxhbiBvZiB0aGUgdmVudWU=",
+          "expected": {
+            "error": "UploadLimitReached"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "accepted"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "cGxhbiBvZiB0aGUgdmVudWU=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreifkebssve5ifedxvdmsfuoog3okxowldizcr6cmakf4ox5rt3pc6e"
+              },
+              "mimeType": "text/plain",
+              "size": 17
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        }
+      ]
+    },
+    {
+      "name": "the item stops using the file",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "accepted"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-2",
+          "operation": "update",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "accepted"
+          }
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "error": "FileNotFound"
+          }
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "name": "a file stays while another item uses it",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+                },
+                "mimeType": "text/plain",
+                "size": 20
+              }
+            }
+          ]
+        },
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2d",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Two",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+                },
+                "mimeType": "text/plain",
+                "size": 20
+              }
+            }
+          ]
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "delete",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c"
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": true
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2d",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+            "type": "text/plain"
+          }
+        },
+        {
+          "do": "delete",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2d"
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "name": "a file that the caller can read goes into a second item",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+                },
+                "mimeType": "text/plain",
+                "size": 20
+              }
+            }
+          ]
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2d",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Two",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "accepted"
+          }
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2d",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+            "type": "text/plain"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a grant with field limits reads every file",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+                },
+                "mimeType": "text/plain",
+                "size": 20
+              }
+            }
+          ]
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "update"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z",
+            "fields": [
+              "/status"
+            ]
+          }
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+            "type": "text/plain"
+          }
+        }
+      ]
+    },
+    {
+      "name": "grant removed between upload and use",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "revoke",
+          "id": "app"
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": false
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "FileNotFound"
+          }
+        }
+      ]
+    },
+    {
+      "name": "held files go when the grant expires",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z",
+            "expiresAt": "2026-12-26T11:00:00.000Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "wait",
+          "seconds": 3600
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "name": "losing one of two grants deletes nothing",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "grant",
+          "id": "second",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "revoke",
+          "id": "app"
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a guessed CID",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2d",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Secret",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreifkebssve5ifedxvdmsfuoog3okxowldizcr6cmakf4ox5rt3pc6e"
+              },
+              "mimeType": "text/plain",
+              "size": 17
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "cGxhbiBvZiB0aGUgdmVudWU=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreifkebssve5ifedxvdmsfuoog3okxowldizcr6cmakf4ox5rt3pc6e"
+                },
+                "mimeType": "text/plain",
+                "size": 17
+              }
+            }
+          ]
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "access": "write",
+            "operations": [
+              "update"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z",
+            "items": [
+              "entity://did:plc:ana/org.example.task/3lab2c"
+            ]
+          }
+        },
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": []
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreifkebssve5ifedxvdmsfuoog3okxowldizcr6cmakf4ox5rt3pc6e",
+          "expected": {
+            "error": "FileNotFound"
+          }
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "error": "FileNotFound"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "update",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreifkebssve5ifedxvdmsfuoog3okxowldizcr6cmakf4ox5rt3pc6e"
+              },
+              "mimeType": "text/plain",
+              "size": 17
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "FileNotFound"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "update",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "FileNotFound"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a file held by another caller",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "grant",
+          "id": "other",
+          "audience": "did:web:other.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:other.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:other.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "FileNotFound"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a file held for another owner",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "grant",
+          "id": "dan",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "owner": "did:plc:dan"
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:dan",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "FileNotFound"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a changed type or size, then corrected",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/html",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "InvalidRecord"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 1
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "InvalidRecord"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Book the venue",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "status": "accepted"
+          }
+        }
+      ]
+    },
+    {
+      "name": "the type of one upload does not change another",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+                },
+                "mimeType": "text/plain",
+                "size": 20
+              }
+            }
+          ]
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "Text/HTML; charset=utf-8",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/html",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+            "type": "text/plain"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a grant with only read access",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "read",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "error": "ChangeNotAllowed"
+          }
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "name": "a grant with only delete",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "error": "ChangeNotAllowed"
+          }
+        },
+        {
+          "do": "stored",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": false
+        }
+      ]
+    },
+    {
+      "name": "no new file in a public record",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "at://did:plc:ana/org.example.article/3lab2e",
+          "record": {
+            "$type": "org.example.article",
+            "title": "News"
+          },
+          "files": []
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "update",
+          "uri": "at://did:plc:ana/org.example.article/3lab2e",
+          "record": {
+            "$type": "org.example.article",
+            "title": "News",
+            "image": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            }
+          },
+          "expected": {
+            "error": "ChangeNotAllowed"
+          }
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "at://did:plc:ana/org.example.article/3lab2e",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "error": "InvalidRequest"
+          }
+        }
+      ]
+    }
+  ]
+}

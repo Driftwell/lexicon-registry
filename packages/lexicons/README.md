@@ -330,6 +330,28 @@ if (!result.success) {
 
 The rules are in [`docs/layer-methods.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/layer-methods.md).
 
+## Files of private items
+
+`layer.getFile` and `layer.uploadFile` read and upload the files of private items, with service authentication. The bytes go unchanged both ways: pass a `Uint8Array` as the body of an upload, with its content type as `encoding`. Put the returned `blob` into the record unchanged, with `layer.requestChange`, before `expiresAt`. Check that the bytes of a download match the CID:
+
+```ts
+import { checkNewFiles, fileCid, normalizeFileType } from '@driftwell/lexicons';
+
+const bytes = new TextEncoder().encode('notes of the meeting');
+const file = {
+  cid: await fileCid(bytes),
+  mimeType: normalizeFileType('text/plain; charset=utf-8') ?? '',
+  size: bytes.length,
+};
+const blob = { $type: 'blob', ref: { $link: file.cid }, mimeType: file.mimeType, size: file.size };
+
+// The layer: the caller holds the file, so the change may add it.
+const result = checkNewFiles({ next: { file: blob }, isPublic: false, usable: [file] });
+if (result !== 'valid') throw new Error(result);
+```
+
+A layer server also uses `allowsUpload`, `checkUploadSize`, `fitsUploadLimit`, `holdExpiry`, `fileResponseHeaders` and `FILE_LIMITS`. The rules are in [`docs/files.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/files.md).
+
 ## Planned moves
 
 `layer.confirmMove` is the procedure by which the new layer server of a planned move asks the old one. The new server uses `findMoveSource`, `readMoveAnswer` and `takeOverDeclaration`, and needs the OAuth scope `MOVE_SCOPE`. The old server uses `checkMoveToken`, `checkMoveRequest`, `answerMove`, `cancelMove`, `renewDeclaration` and `acceptsChangesDuringMove`. Only `open: true` allows a planned move. Never log the `moveId`.

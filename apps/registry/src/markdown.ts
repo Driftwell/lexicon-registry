@@ -13,6 +13,7 @@ export const DOCUMENTS = [
   'vouches',
   'layer-records',
   'layer-methods',
+  'files',
   'move',
   'signed-copies',
   'mail-records',

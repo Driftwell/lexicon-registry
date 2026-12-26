@@ -1,0 +1,699 @@
+{
+  "cases": [
+    {
+      "name": "getFile: ItemNotFound",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+                },
+                "mimeType": "text/plain",
+                "size": 20
+              }
+            }
+          ]
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "error": "ItemNotFound"
+          }
+        }
+      ],
+      "method": "getFile",
+      "error": "ItemNotFound"
+    },
+    {
+      "name": "getFile: FileNotFound",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+                },
+                "mimeType": "text/plain",
+                "size": 20
+              }
+            }
+          ]
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreifkebssve5ifedxvdmsfuoog3okxowldizcr6cmakf4ox5rt3pc6e",
+          "expected": {
+            "error": "FileNotFound"
+          }
+        }
+      ],
+      "method": "getFile",
+      "error": "FileNotFound"
+    },
+    {
+      "name": "getFile: AccountUnavailable",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+                },
+                "mimeType": "text/plain",
+                "size": 20
+              }
+            }
+          ]
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "account",
+          "state": "unavailable"
+        },
+        {
+          "do": "get",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "cid": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm",
+          "expected": {
+            "error": "AccountUnavailable"
+          }
+        }
+      ],
+      "method": "getFile",
+      "error": "AccountUnavailable"
+    },
+    {
+      "name": "uploadFile: ChangeNotAllowed",
+      "steps": [
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "error": "ChangeNotAllowed"
+          }
+        }
+      ],
+      "method": "uploadFile",
+      "error": "ChangeNotAllowed"
+    },
+    {
+      "name": "uploadFile: FileTooLarge",
+      "limits": {
+        "maxSize": 19
+      },
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "error": "FileTooLarge"
+          }
+        }
+      ],
+      "method": "uploadFile",
+      "error": "FileTooLarge"
+    },
+    {
+      "name": "uploadFile: UploadLimitReached",
+      "limits": {
+        "heldFiles": 1
+      },
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "cGxhbiBvZiB0aGUgdmVudWU=",
+          "expected": {
+            "error": "UploadLimitReached"
+          }
+        }
+      ],
+      "method": "uploadFile",
+      "error": "UploadLimitReached"
+    },
+    {
+      "name": "uploadFile: InvalidFile",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "",
+          "expected": {
+            "error": "InvalidFile"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "declared": 21,
+          "expected": {
+            "error": "InvalidFile"
+          }
+        }
+      ],
+      "method": "uploadFile",
+      "error": "InvalidFile"
+    },
+    {
+      "name": "uploadFile: AccountUnavailable",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "account",
+          "state": "moving"
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "error": "AccountUnavailable"
+          }
+        }
+      ],
+      "method": "uploadFile",
+      "error": "AccountUnavailable"
+    },
+    {
+      "name": "requestChange: ItemNotFound",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+                },
+                "mimeType": "text/plain",
+                "size": 20
+              }
+            }
+          ]
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "update",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Two",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "ItemNotFound"
+          }
+        }
+      ],
+      "method": "requestChange",
+      "error": "ItemNotFound"
+    },
+    {
+      "name": "requestChange: FileNotFound",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "FileNotFound"
+          }
+        }
+      ],
+      "method": "requestChange",
+      "error": "FileNotFound"
+    },
+    {
+      "name": "requestChange: ChangeNotAllowed",
+      "steps": [
+        {
+          "do": "item",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "files": [
+            {
+              "bytes": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+              "blob": {
+                "$type": "blob",
+                "ref": {
+                  "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+                },
+                "mimeType": "text/plain",
+                "size": 20
+              }
+            }
+          ]
+        },
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "read",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "update",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "Two",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "ChangeNotAllowed"
+          }
+        }
+      ],
+      "method": "requestChange",
+      "error": "ChangeNotAllowed"
+    },
+    {
+      "name": "requestChange: AccountUnavailable",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "waiting": true
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "AccountUnavailable"
+          }
+        }
+      ],
+      "method": "requestChange",
+      "error": "AccountUnavailable"
+    },
+    {
+      "name": "requestChange: InvalidRecord",
+      "steps": [
+        {
+          "do": "grant",
+          "id": "app",
+          "audience": "did:web:app.example",
+          "record": {
+            "$type": "org.example.layer.grant",
+            "audience": "did:web:app.example",
+            "collections": [
+              "org.example.task",
+              "org.example.article"
+            ],
+            "access": "write",
+            "operations": [
+              "create",
+              "update",
+              "delete"
+            ],
+            "createdAt": "2026-12-26T10:00:00Z"
+          }
+        },
+        {
+          "do": "upload",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "type": "text/plain",
+          "body": "bm90ZXMgb2YgdGhlIG1lZXRpbmc=",
+          "expected": {
+            "blob": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 20
+            },
+            "expiresAt": "2026-12-27T10:00:00.000Z"
+          }
+        },
+        {
+          "do": "change",
+          "caller": "did:web:app.example",
+          "owner": "did:plc:ana",
+          "requestId": "request-1",
+          "operation": "create",
+          "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+          "record": {
+            "$type": "org.example.task",
+            "title": "One",
+            "file": {
+              "$type": "blob",
+              "ref": {
+                "$link": "bafkreiep55bgy4gvmnem63rduoq2uddkhmtdmmoc4i6v27vdrupjlj43dm"
+              },
+              "mimeType": "text/plain",
+              "size": 21
+            },
+            "createdAt": "2026-12-26T10:00:00Z"
+          },
+          "expected": {
+            "error": "InvalidRecord"
+          }
+        }
+      ],
+      "method": "requestChange",
+      "error": "InvalidRecord"
+    }
+  ]
+}

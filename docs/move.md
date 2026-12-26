@@ -14,7 +14,7 @@ The types package has a function for each rule that code can check. None of them
 
 ## What the export must carry
 
-The format of an export is defined elsewhere. A planned move needs three things from it:
+The format of an export is defined elsewhere. It has the [files](files.md#removal) of current items and waiting suggestions, and no held uploads. A planned move needs three things from it:
 
 - the **move ID** (`moveId`): at least 128 random bits as 22 to 128 base64url characters. The old server makes it for this export (`createMoveId`) and stores it with the CID of the manifest
 - a **manifest** whose CID (`manifestCid`) identifies exactly this export

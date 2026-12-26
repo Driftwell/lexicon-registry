@@ -31,6 +31,10 @@
     "group": "stage-1",
     "state": "ready"
   },
+  "org.example.layer.getFile": {
+    "group": "stage-4",
+    "state": "ready"
+  },
   "org.example.layer.getItem": {
     "group": "stage-4",
     "state": "ready"
@@ -68,6 +72,10 @@
     "state": "ready"
   },
   "org.example.layer.suggestion": {
+    "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.uploadFile": {
     "group": "stage-4",
     "state": "ready"
   },

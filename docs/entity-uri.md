@@ -87,7 +87,7 @@ Read JSON text with duplicate keys as an error. A parsed object no longer shows 
 
 ## Files
 
-A record refers to a file with the normal `blob` type, which names the file by the hash of its bytes.
+A record refers to a file with the normal `blob` type, which names the file by the hash of its bytes. How the files of private items are uploaded, read and removed is in [files of private items](files.md).
 
 ## Test vectors
 

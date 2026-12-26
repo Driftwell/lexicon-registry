@@ -17,6 +17,7 @@ export * from './json-patch.js';
 export * from './change-requests.js';
 export * from './change-signature.js';
 export * from './move.js';
+export * from './files.js';
 export * from './signed-copy.js';
 export * from './copy-bundle.js';
 export * from './notify.js';

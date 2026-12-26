@@ -2,7 +2,7 @@
 
 The methods by which others read an owner's shared items and ask for changes to them: `layer.getItem`, `layer.listShared`, `layer.requestChange`, `layer.getRequest` and `layer.listGrants`. Names are given without the prefix of our namespace (see `namespace.json`). The background is in [the spec](spec.md#api), and the records that these methods work with are in [layer records](layer-records.md). These rules were chosen on 2026-12-24 and can change until the types are published to the network.
 
-The spec has ten public methods. The other five are defined separately: `getSignedCopy` and `notify` are in [signed copies and notices](signed-copies.md), and `confirmMove` is in [planned moves](move.md).
+The spec has ten public methods. The other five are defined separately: `getSignedCopy` and `notify` are in [signed copies and notices](signed-copies.md), and `confirmMove` is in [planned moves](move.md). The methods for the files of items, `getFile` and `uploadFile`, are in [files of private items](files.md).
 
 The types package has a function for each rule that code can check. None of them uses the network.
 
@@ -98,7 +98,7 @@ The layer checks in this order and answers with the first that fails.
 6. `baseCid` against the current record: `StaleBase`.
 7. The patch is applied and `resultCid`, if present, is compared: `InvalidRequest`.
 8. The result against its Lexicon, also a changed `$type`: `InvalidRecord`.
-9. Files that the result refers to: `FileNotFound`.
+9. Files that the result adds, as in [files of private items](files.md#files-in-change-requests): `ChangeNotAllowed` for a public record, then `FileNotFound`, then `InvalidRecord` for a wrong type or size.
 10. The signature: `InvalidRequest`.
 
 With `write` access the change is saved. With `suggest` it waits for the owner as a [suggestion](layer-records.md#suggestion-layersuggestion), and steps 5 to 9 are done again before it is saved. The layer handles requests for one item one at a time.

@@ -1,0 +1,7 @@
+{
+  "params": {
+    "owner": "did:plc:ana",
+    "uri": "entity://did:plc:ana/org.example.task/3lab2c",
+    "cid": "file-1"
+  }
+}

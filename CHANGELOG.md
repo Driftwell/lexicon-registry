@@ -2,6 +2,19 @@
 
 Changes to published paths and types.
 
+## 0.11.0 - 2026-12-26
+
+### Added
+
+- The query `org.example.layer.getFile` and the procedure `org.example.layer.uploadFile` (group `stage-4`, state `ready`), with the new errors `FileTooLarge`, `UploadLimitReached` and `InvalidFile`.
+- The exports `FILE_LIMITS`, `FILE_RESPONSE_HEADERS`, `fileResponseHeaders`, `fileCid`, `normalizeFileType`, `allowsUpload`, `checkUploadSize`, `fitsUploadLimit`, `holdExpiry`, `findFileRefs`, `newFileRefs`, `checkNewFiles`, `FileRef`, `UploadSizeCheck` and `NewFilesCheck` of `@driftwell/lexicons`, and the exports of the two new types under `org.example` and `layer`.
+- Test vectors in `packages/lexicons/vectors/files/`.
+- `docs/files.md`, served by the registry site at `/docs/files`.
+
+### Changed
+
+- `org.example.layer.requestChange` has rules for files: a new file in a private item must be held by the caller or readable by it, with the same type and size (`FileNotFound`, `InvalidRecord`), and a new file in a public record is refused with `ChangeNotAllowed`. Only its descriptions changed, not its schema.
+
 ## 0.10.0 - 2026-12-25
 
 ### Added

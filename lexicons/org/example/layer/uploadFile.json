@@ -1,0 +1,64 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.uploadFile",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Uploads a file for a later requestChange. The body is the raw bytes, with Content-Type. It needs an active grant of this owner with 'write' or 'suggest' access and 'create' or 'update' in its operations. The file is held, not saved: it is kept for this caller and owner only, nobody can read it, and it is deleted at 'expiresAt' unless a change request has used it. Uploading the same bytes again extends the time. The answer never says that the owner already has the file. Needs AT Protocol service authentication: the caller is the issuer of the token.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          }
+        }
+      },
+      "input": {
+        "encoding": "*/*"
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["blob", "expiresAt"],
+          "properties": {
+            "blob": {
+              "type": "blob",
+              "description": "The reference to put in the record, unchanged. The server may have corrected the content type."
+            },
+            "expiresAt": {
+              "type": "string",
+              "format": "datetime",
+              "description": "When the server deletes the file if it is not used: 24 hours after the upload by default, and never less than 1 hour."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "ChangeNotAllowed",
+          "description": "No grant of the caller allows adding a file."
+        },
+        {
+          "name": "FileTooLarge",
+          "description": "The file is longer than the server accepts. Every server accepts at least 10,000,000 bytes."
+        },
+        {
+          "name": "UploadLimitReached",
+          "description": "The caller has as many files or bytes waiting for this owner as the server keeps."
+        },
+        {
+          "name": "InvalidFile",
+          "description": "The body is empty, or its length differs from the declared one."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, changes are stopped by a confirmed move, or the caller's imported access still waits for the owner's confirmation."
+        }
+      ]
+    }
+  }
+}

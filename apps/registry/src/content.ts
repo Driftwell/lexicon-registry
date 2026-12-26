@@ -65,6 +65,8 @@ const RULES: Record<string, { document: DocumentName; sections?: string[] }> = {
       'Signed summary',
     ],
   },
+  'layer.getFile': { document: 'files' },
+  'layer.uploadFile': { document: 'files' },
   'layer.getRequest': {
     document: 'layer-methods',
     sections: ['Calls and authentication', 'Check a request'],
