@@ -1,0 +1,57 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.setSenderRule",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Turns on or off the rule that lets in people vouched for by a trusted contact. It is off by default. Notices that already arrived stay where they are. Owner-only: the caller is an app that the owner approved on /connect for inboxManage, with AT Protocol service authentication.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          }
+        }
+      },
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["enabled"],
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Whether vouched senders go to the inbox."
+            }
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["enabled"],
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Whether vouched senders go to the inbox."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "Forbidden",
+          "description": "HTTP status 403. The caller is not an app that the owner approved for inboxManage, or sent no valid token. The same answer for everyone without the permission."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, the caller's imported permission still waits for the owner's confirmation, or a confirmed move stops changes."
+        }
+      ]
+    }
+  }
+}

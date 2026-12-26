@@ -1,0 +1,61 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.deleteReceivedCopy",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Deletes one stored received copy for good. It is final: there is no trash and no undo. The sender's original and other people's copies are not affected. The layer keeps only a marker with the item's address, CID and time, so that the same version is not fetched again. Each stored version has its own address. Deleting an address with no copy, also again, succeeds and changes nothing. A copy of a record type that the owner did not approve for the app is refused with Forbidden. Owner-only: the caller is an app that the owner approved on /connect for inboxDelete, with AT Protocol service authentication.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          }
+        }
+      },
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["uri"],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 3072,
+              "description": "The address of the stored copy: an 'entity://' address of a receivedCopy record of the owner."
+            }
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["uri"],
+          "properties": {
+            "uri": {
+              "type": "string",
+              "format": "uri",
+              "maxLength": 3072,
+              "description": "The address of the stored copy: an 'entity://' address of a receivedCopy record of the owner."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "Forbidden",
+          "description": "HTTP status 403. The caller is not an app that the owner approved for inboxDelete, or sent no valid token. The same answer for everyone without the permission."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, the caller's imported permission still waits for the owner's confirmation, or a confirmed move stops changes."
+        }
+      ]
+    }
+  }
+}

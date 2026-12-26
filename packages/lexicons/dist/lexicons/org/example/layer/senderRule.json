@@ -1,0 +1,26 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.senderRule",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "literal:self",
+      "description": "Private item of a layer: the rule that lets in people vouched for by a trusted contact. Without this record the rule is off.",
+      "record": {
+        "type": "object",
+        "required": ["enabled", "updatedAt"],
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether vouched senders go to the inbox."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the rule was last set."
+          }
+        }
+      }
+    }
+  }
+}

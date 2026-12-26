@@ -2,7 +2,7 @@
 
 The methods by which others read an owner's shared items and ask for changes to them: `layer.getItem`, `layer.listShared`, `layer.requestChange`, `layer.getRequest` and `layer.listGrants`. Names are given without the prefix of our namespace (see `namespace.json`). The background is in [the spec](spec.md#api), and the records that these methods work with are in [layer records](layer-records.md). These rules were chosen on 2026-12-24 and can change until the types are published to the network.
 
-The spec has ten public methods. The other five are defined separately: `getSignedCopy` and `notify` are in [signed copies and notices](signed-copies.md), and `confirmMove` is in [planned moves](move.md). The methods for the files of items, `getFile` and `uploadFile`, are in [files of private items](files.md).
+The spec has ten public methods. The other five are defined separately: `getSignedCopy` and `notify` are in [signed copies and notices](signed-copies.md), and `confirmMove` is in [planned moves](move.md). The methods for the files of items, `getFile` and `uploadFile`, are in [files of private items](files.md). The owner-only methods, which the spec does not count among the ten, are in [the inbox](inbox.md).
 
 The types package has a function for each rule that code can check. None of them uses the network.
 

@@ -1,0 +1,108 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.listReceivedCopies",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Lists the stored signed copies, newest first, without content, only of the record types that the owner approved for the app. Owner-only: the caller is an app that the owner approved on /connect for inboxRead, with AT Protocol service authentication.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          },
+          "collection": {
+            "type": "string",
+            "format": "nsid",
+            "description": "Only this record type."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["copies"],
+          "properties": {
+            "copies": {
+              "type": "array",
+              "maxLength": 100,
+              "items": {
+                "type": "ref",
+                "ref": "#copy"
+              },
+              "description": "The stored copies."
+            },
+            "cursor": {
+              "type": "string",
+              "maxLength": 1024,
+              "description": "Missing when nothing is left."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "Forbidden",
+          "description": "HTTP status 403. The caller is not an app that the owner approved for inboxRead, or sent no valid token. The same answer for everyone without the permission."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, or the caller's imported permission still waits for the owner's confirmation."
+        }
+      ]
+    },
+    "copy": {
+      "type": "object",
+      "required": ["uri", "sender", "itemUri", "collection", "cid", "receivedAt"],
+      "properties": {
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 3072,
+          "description": "The address of the stored copy, for getReceivedCopy and deleteReceivedCopy."
+        },
+        "sender": {
+          "type": "string",
+          "format": "did",
+          "description": "Who sent the item."
+        },
+        "itemUri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 3072,
+          "description": "The 'entity://' address of the sender's item."
+        },
+        "collection": {
+          "type": "string",
+          "format": "nsid",
+          "description": "Type of the item."
+        },
+        "cid": {
+          "type": "string",
+          "format": "cid",
+          "description": "CID of the received version."
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the copy was received."
+        }
+      },
+      "description": "One stored copy. It holds no content."
+    }
+  }
+}

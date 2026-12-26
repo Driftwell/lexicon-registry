@@ -35,7 +35,7 @@ The type declarations of the `@atproto` packages need the DOM types. Set one of 
 
 ## Validate a record
 
-Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `layer.declaration`, `layer.grant`, `layer.change`, `layer.suggestion`, `layer.publication`, `task`, `vouch.person`, `vouch.accept`, `vouch.ignore`, `message`, `mail.sent` and `mail.state`. Each gives the validator, the type name (`$type`) and the type (`Main`). The service listing is `registry.service`. The queries of the registry are under `registry`, those of vouches under `vouch`, and the methods of a layer under `layer` (see below).
+Our types are exported by group and name: `license.statement`, `license.copy`, `content.origin`, `content.images`, `content.addressProof`, `layer.editor`, `layer.declaration`, `layer.grant`, `layer.change`, `layer.suggestion`, `layer.publication`, `layer.receivedCopy`, `layer.deletedMarker`, `layer.notice`, `layer.senderDecision`, `layer.senderRule`, `task`, `vouch.person`, `vouch.accept`, `vouch.ignore`, `message`, `mail.sent` and `mail.state`. Each gives the validator, the type name (`$type`) and the type (`Main`). The service listing is `registry.service`. The queries of the registry are under `registry`, those of vouches under `vouch`, and the methods of a layer under `layer` (see below).
 
 ```ts
 import { license } from '@driftwell/lexicons';
@@ -450,6 +450,32 @@ if (checkMessage({ ...draft, bcc: [] }) !== 'unknown-field') throw new Error('bc
 
 The rules are in [`docs/mail-records.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/mail-records.md).
 
+## The inbox
+
+The owner-only methods of a mail app are queries `layer.listNotices`, `layer.listReceivedCopies`, `layer.getReceivedCopy`, `layer.listSenders` and `layer.getSenderRule` (permission `inboxRead`), and procedures `layer.setSender`, `layer.setSenderRule` (`inboxManage`) and `layer.deleteReceivedCopy` (`inboxDelete`, final). The app asks for the permissions on `/connect`, and for access to the record types that it shows. It calls with service authentication and names the owner in the `owner` parameter. Check a copy that you read with `verifyCopyBundle`.
+
+A layer server uses `INBOX_METHODS`, `inboxTypes`, `isReceivedCopyUri`, `placeNotice`, `isListedRequest` and `COPY_SCOPE`, and checks its records with `isInboxNotice` and `isDeletedMarker`:
+
+```ts
+import { INBOX_METHODS, inboxTypes, layer, message, placeNotice } from '@driftwell/lexicons';
+
+const owner = 'did:plc:ben';
+const grant = {
+  $type: layer.grant.$type,
+  audience: 'did:web:mail.example',
+  collections: [message.$type],
+  access: 'read',
+  createdAt: '2026-12-23T10:00:00Z',
+};
+
+if (INBOX_METHODS[layer.deleteReceivedCopy.$lxm] !== 'inboxDelete') throw new Error('permission');
+if (!inboxTypes([grant], owner, new Date()).includes(message.$type)) throw new Error('types');
+// A stranger goes to requests, also when vouched for, until the owner turns the rule on.
+if (placeNotice({ ruleOn: false, vouched: true }) !== 'requests') throw new Error('placement');
+```
+
+The rules are in [`docs/inbox.md`](https://github.com/Driftwell/lexicon-registry/blob/main/docs/inbox.md).
+
 ## Connect requests
 
 A service asks for access to private data by sending the person to their layer's `/connect` page with a signed request. The service uses `findConnectPage`, `createConnectRequest`, `connectUrl` and `readConnectResponse`; the layer uses `readConnectIssuer`, `checkConnectRequest` and `buildConnectResponse`. You pass in the DID documents and a store of used IDs.
@@ -526,6 +552,8 @@ The package holds the Lexicon JSON of our types, in the path of each type name, 
 @driftwell/lexicons/vectors/connect/cases.json
 @driftwell/lexicons/vectors/entity-uri/cases.json
 @driftwell/lexicons/vectors/entity-uri/item-uri.json
+@driftwell/lexicons/vectors/inbox/cases.json
+@driftwell/lexicons/vectors/inbox/received-copy.json
 @driftwell/lexicons/vectors/layer-records/declaration.json
 @driftwell/lexicons/vectors/layer-records/grant.json
 @driftwell/lexicons/vectors/layer-records/records.json

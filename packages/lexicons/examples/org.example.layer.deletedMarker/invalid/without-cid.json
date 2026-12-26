@@ -1,0 +1,5 @@
+{
+  "$type": "org.example.layer.deletedMarker",
+  "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+  "deletedAt": "2026-12-24T10:00:00Z"
+}

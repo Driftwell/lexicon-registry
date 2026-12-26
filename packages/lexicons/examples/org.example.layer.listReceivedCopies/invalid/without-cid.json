@@ -1,0 +1,13 @@
+{
+  "output": {
+    "copies": [
+      {
+        "uri": "entity://did:plc:ben/org.example.layer.receivedCopy/3lab9c",
+        "sender": "did:plc:ana",
+        "itemUri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "collection": "org.example.message",
+        "receivedAt": "2026-12-24T10:00:00Z"
+      }
+    ]
+  }
+}

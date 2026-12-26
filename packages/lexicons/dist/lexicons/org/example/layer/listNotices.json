@@ -1,0 +1,122 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.listNotices",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Lists the notices of the inbox or of the requests list, newest first, without content, only of the record types that the owner approved for the app. A known sender is someone the owner accepted, or someone the owner sent or shared something with. All others go to requests, unless the sender rule lets them in. The layer decides, not the app. Owner-only: the caller is an app that the owner approved on /connect for inboxRead, with AT Protocol service authentication.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          },
+          "folder": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["inbox", "requests"],
+            "description": "Which list; 'inbox' if missing. Another value is refused with InvalidRequest.",
+            "default": "inbox"
+          },
+          "collection": {
+            "type": "string",
+            "format": "nsid",
+            "description": "Only this record type."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["notices"],
+          "properties": {
+            "notices": {
+              "type": "array",
+              "maxLength": 100,
+              "items": {
+                "type": "ref",
+                "ref": "#notice"
+              },
+              "description": "The notices."
+            },
+            "cursor": {
+              "type": "string",
+              "maxLength": 1024,
+              "description": "Missing when nothing is left."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "Forbidden",
+          "description": "HTTP status 403. The caller is not an app that the owner approved for inboxRead, or sent no valid token. The same answer for everyone without the permission."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, or the caller's imported permission still waits for the owner's confirmation."
+        }
+      ]
+    },
+    "notice": {
+      "type": "object",
+      "required": ["sender", "event", "uri", "collection", "noticeId", "receivedAt", "folder"],
+      "properties": {
+        "sender": {
+          "type": "string",
+          "format": "did",
+          "description": "Who sent the notice."
+        },
+        "event": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["shared", "updated", "deleted", "unshared"],
+          "description": "What happened to the item."
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 3072,
+          "description": "The 'entity://' address of the item."
+        },
+        "collection": {
+          "type": "string",
+          "format": "nsid",
+          "description": "Type of the item."
+        },
+        "noticeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "The sender's ID of the notice."
+        },
+        "receivedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When the notice arrived."
+        },
+        "folder": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["inbox", "requests"],
+          "description": "The list that holds it."
+        }
+      },
+      "description": "One notice. It holds no content."
+    }
+  }
+}

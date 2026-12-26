@@ -27,6 +27,14 @@
     "group": "stage-4",
     "state": "ready"
   },
+  "org.example.layer.deleteReceivedCopy": {
+    "group": "stage-5",
+    "state": "ready"
+  },
+  "org.example.layer.deletedMarker": {
+    "group": "stage-5",
+    "state": "ready"
+  },
   "org.example.layer.editor": {
     "group": "stage-1",
     "state": "ready"
@@ -39,8 +47,16 @@
     "group": "stage-4",
     "state": "ready"
   },
+  "org.example.layer.getReceivedCopy": {
+    "group": "stage-5",
+    "state": "ready"
+  },
   "org.example.layer.getRequest": {
     "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.getSenderRule": {
+    "group": "stage-5",
     "state": "ready"
   },
   "org.example.layer.getSignedCopy": {
@@ -55,8 +71,24 @@
     "group": "stage-4",
     "state": "ready"
   },
+  "org.example.layer.listNotices": {
+    "group": "stage-5",
+    "state": "ready"
+  },
+  "org.example.layer.listReceivedCopies": {
+    "group": "stage-5",
+    "state": "ready"
+  },
+  "org.example.layer.listSenders": {
+    "group": "stage-5",
+    "state": "ready"
+  },
   "org.example.layer.listShared": {
     "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.notice": {
+    "group": "stage-5",
     "state": "ready"
   },
   "org.example.layer.notify": {
@@ -67,8 +99,28 @@
     "group": "stage-4",
     "state": "ready"
   },
+  "org.example.layer.receivedCopy": {
+    "group": "stage-5",
+    "state": "ready"
+  },
   "org.example.layer.requestChange": {
     "group": "stage-4",
+    "state": "ready"
+  },
+  "org.example.layer.senderDecision": {
+    "group": "stage-5",
+    "state": "ready"
+  },
+  "org.example.layer.senderRule": {
+    "group": "stage-5",
+    "state": "ready"
+  },
+  "org.example.layer.setSender": {
+    "group": "stage-5",
+    "state": "ready"
+  },
+  "org.example.layer.setSenderRule": {
+    "group": "stage-5",
     "state": "ready"
   },
   "org.example.layer.suggestion": {

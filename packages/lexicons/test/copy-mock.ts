@@ -63,6 +63,11 @@ export class Layer {
     };
   }
 
+  /** As after the time for which `noticeId`s are remembered. */
+  forgetNoticeIds(): void {
+    this.seen.clear();
+  }
+
   /** `caller` is the issuer of a token that was checked already. */
   async getSignedCopy(caller: string, query: Record<string, string>): Promise<Answer> {
     const params = getSignedCopy.$params.safeParse(query);

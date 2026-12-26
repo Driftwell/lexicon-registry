@@ -264,6 +264,14 @@ describe('checkConnectRequest', () => {
     expect(await reason(await changed({ types }))).toBe('layer-type');
   });
 
+  it.each(['deletedMarker', 'notice', 'receivedCopy', 'senderDecision', 'senderRule'])(
+    'refuses a request for the inbox record %s',
+    async (name) => {
+      const types = [{ ...readTasks, type: GRANT.replace(/grant$/, name) }];
+      expect(await reason(await changed({ types }))).toBe('layer-type');
+    },
+  );
+
   it('allows 60 seconds of clock skew for iat and none for exp', async () => {
     const token = await request(keypair);
     expect(await reason(token, { now: at(-60) })).toBe('valid');

@@ -1,0 +1,44 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.getSenderRule",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Gets whether people vouched for by a trusted contact are let into the inbox. False until the owner or an app turns it on. Owner-only: the caller is an app that the owner approved on /connect for inboxRead, with AT Protocol service authentication.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["enabled"],
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "description": "Whether the rule is on."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "Forbidden",
+          "description": "HTTP status 403. The caller is not an app that the owner approved for inboxRead, or sent no valid token. The same answer for everyone without the permission."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, or the caller's imported permission still waits for the owner's confirmation."
+        }
+      ]
+    }
+  }
+}

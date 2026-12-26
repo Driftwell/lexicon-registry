@@ -1,0 +1,76 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.setSender",
+  "defs": {
+    "main": {
+      "type": "procedure",
+      "description": "Accepts, declines or blocks one sender, replacing the earlier decision. On 'accepted' the layer moves the sender's requests to the inbox and fetches the waiting copies. A declined or blocked sender's waiting requests are hidden, and nothing more is stored from a blocked one. No stored copy is deleted. The sender is never told. Owner-only: the caller is an app that the owner approved on /connect for inboxManage, with AT Protocol service authentication.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          }
+        }
+      },
+      "input": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["did", "decision"],
+          "properties": {
+            "did": {
+              "type": "string",
+              "format": "did",
+              "description": "The sender."
+            },
+            "decision": {
+              "type": "string",
+              "maxLength": 64,
+              "knownValues": ["accepted", "declined", "blocked"],
+              "description": "'accepted', 'declined' or 'blocked'. Another value is refused with InvalidRequest."
+            }
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["did", "decision", "decidedAt"],
+          "properties": {
+            "did": {
+              "type": "string",
+              "format": "did",
+              "description": "The sender."
+            },
+            "decision": {
+              "type": "string",
+              "maxLength": 64,
+              "knownValues": ["accepted", "declined", "blocked"],
+              "description": "The decision."
+            },
+            "decidedAt": {
+              "type": "string",
+              "format": "datetime",
+              "description": "When it was decided."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "Forbidden",
+          "description": "HTTP status 403. The caller is not an app that the owner approved for inboxManage, or sent no valid token. The same answer for everyone without the permission."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, the caller's imported permission still waits for the owner's confirmation, or a confirmed move stops changes."
+        }
+      ]
+    }
+  }
+}

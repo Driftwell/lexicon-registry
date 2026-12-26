@@ -204,12 +204,17 @@ No grant, [connect request](connect.md) or change request may name a type of the
 
 - `layer.change`
 - `layer.declaration`
+- `layer.deletedMarker`
 - `layer.editor`
 - `layer.grant`
+- `layer.notice`
 - `layer.publication`
+- `layer.receivedCopy`
+- `layer.senderDecision`
+- `layer.senderRule`
 - `layer.suggestion`
 
-A new layer record type MUST be added to it; a test fails otherwise. `task` and `vouch.ignore` are not protected.
+The records of the [inbox](inbox.md) are among them. A new layer record type MUST be added to it; a test fails otherwise. `task` and `vouch.ignore` are not protected.
 
 ## Test vectors
 

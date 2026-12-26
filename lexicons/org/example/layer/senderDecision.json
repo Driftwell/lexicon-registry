@@ -1,0 +1,33 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.senderDecision",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Private item of a layer: the owner's decision about one sender. There is at most one record for each DID. The layer also writes 'accepted' when the owner first sends or shares an item with an account that has no decision.",
+      "record": {
+        "type": "object",
+        "required": ["did", "decision", "decidedAt"],
+        "properties": {
+          "did": {
+            "type": "string",
+            "format": "did",
+            "description": "The sender."
+          },
+          "decision": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["accepted", "declined", "blocked"],
+            "description": "The decision."
+          },
+          "decidedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When it was decided."
+          }
+        }
+      }
+    }
+  }
+}

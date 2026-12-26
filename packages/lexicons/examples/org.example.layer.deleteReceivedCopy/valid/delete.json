@@ -1,0 +1,11 @@
+{
+  "params": {
+    "owner": "did:plc:ben"
+  },
+  "input": {
+    "uri": "entity://did:plc:ben/org.example.layer.receivedCopy/3lab9c"
+  },
+  "output": {
+    "uri": "entity://did:plc:ben/org.example.layer.receivedCopy/3lab9c"
+  }
+}

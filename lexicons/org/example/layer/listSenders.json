@@ -1,0 +1,87 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.listSenders",
+  "defs": {
+    "main": {
+      "type": "query",
+      "description": "Lists the owner's decisions about senders, the newest decision first. It includes accounts that are accepted because the owner first sent or shared something with them. Owner-only: the caller is an app that the owner approved on /connect for inboxRead, with AT Protocol service authentication.",
+      "parameters": {
+        "type": "params",
+        "required": ["owner"],
+        "properties": {
+          "owner": {
+            "type": "string",
+            "format": "did",
+            "description": "DID of the account whose layer is called."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 50
+          },
+          "cursor": {
+            "type": "string",
+            "maxLength": 1024
+          }
+        }
+      },
+      "output": {
+        "encoding": "application/json",
+        "schema": {
+          "type": "object",
+          "required": ["senders"],
+          "properties": {
+            "senders": {
+              "type": "array",
+              "maxLength": 100,
+              "items": {
+                "type": "ref",
+                "ref": "#sender"
+              },
+              "description": "The senders with a decision."
+            },
+            "cursor": {
+              "type": "string",
+              "maxLength": 1024,
+              "description": "Missing when nothing is left."
+            }
+          }
+        }
+      },
+      "errors": [
+        {
+          "name": "Forbidden",
+          "description": "HTTP status 403. The caller is not an app that the owner approved for inboxRead, or sent no valid token. The same answer for everyone without the permission."
+        },
+        {
+          "name": "AccountUnavailable",
+          "description": "The owner's account is not on this server, or the caller's imported permission still waits for the owner's confirmation."
+        }
+      ]
+    },
+    "sender": {
+      "type": "object",
+      "required": ["did", "decision", "decidedAt"],
+      "properties": {
+        "did": {
+          "type": "string",
+          "format": "did",
+          "description": "The sender."
+        },
+        "decision": {
+          "type": "string",
+          "maxLength": 64,
+          "knownValues": ["accepted", "declined", "blocked"],
+          "description": "The decision."
+        },
+        "decidedAt": {
+          "type": "string",
+          "format": "datetime",
+          "description": "When it was decided."
+        }
+      },
+      "description": "The decision about one sender."
+    }
+  }
+}

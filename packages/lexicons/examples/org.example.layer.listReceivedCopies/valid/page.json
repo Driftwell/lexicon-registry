@@ -1,0 +1,20 @@
+{
+  "params": {
+    "owner": "did:plc:ben",
+    "collection": "org.example.message",
+    "limit": 1
+  },
+  "output": {
+    "copies": [
+      {
+        "uri": "entity://did:plc:ben/org.example.layer.receivedCopy/3lab9c",
+        "sender": "did:plc:ana",
+        "itemUri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "collection": "org.example.message",
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "receivedAt": "2026-12-24T10:00:00Z"
+      }
+    ],
+    "cursor": "7"
+  }
+}

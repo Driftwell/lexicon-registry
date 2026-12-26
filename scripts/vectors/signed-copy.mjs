@@ -328,7 +328,7 @@ async function cases() {
  * @param {import('@atproto/crypto').Keypair} keypair
  * @param {any} declaration
  */
-async function proofOf(did, keypair, declaration) {
+export async function proofOf(did, keypair, declaration) {
   const blocks = new BlockMap();
   const storage = new MemoryBlockstore();
   let data = await MST.create(storage);
@@ -354,7 +354,7 @@ async function proofOf(did, keypair, declaration) {
   return Buffer.concat(parts);
 }
 
-async function bundles() {
+export async function bundles() {
   const layer = await testKey(P256Keypair, 'layer key');
   const account = await testKey(Secp256k1Keypair, 'account key');
   const next = await testKey(Secp256k1Keypair, 'next account key');

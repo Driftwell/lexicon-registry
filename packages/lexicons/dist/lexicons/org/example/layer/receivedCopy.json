@@ -1,0 +1,22 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.receivedCopy",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Private item of a layer: one version of an item that another account sent to the owner, with the proof to check it offline. There is one record for each received version. It is stored only after the copy verifies for this owner, sender and item. An app can delete one but never change one.",
+      "record": {
+        "type": "object",
+        "required": ["bundle"],
+        "properties": {
+          "bundle": {
+            "type": "ref",
+            "ref": "org.example.layer.defs#copyBundle",
+            "description": "The signed copy and its evidence. 'receivedAt' of the bundle is the time of receipt."
+          }
+        }
+      }
+    }
+  }
+}

@@ -2,6 +2,20 @@
 
 Changes to published paths and types.
 
+## 0.12.0 - 2026-12-26
+
+### Added
+
+- The queries `org.example.layer.listNotices`, `listReceivedCopies`, `getReceivedCopy`, `listSenders` and `getSenderRule`, the procedures `org.example.layer.setSender`, `setSenderRule` and `deleteReceivedCopy`, and the private records `org.example.layer.receivedCopy`, `deletedMarker`, `notice`, `senderDecision` and `senderRule` (group `stage-5`, state `ready`), with the new error `CopyNotFound`.
+- The exports `INBOX_METHODS`, `COPY_SCOPE`, `inboxTypes`, `isReceivedCopyUri`, `placeNotice`, `NoticePlacement`, `isListedRequest`, `isInboxNotice` and `isDeletedMarker` of `@driftwell/lexicons`, and the exports of the new types under `org.example` and `layer`.
+- Test vectors in `packages/lexicons/vectors/inbox/`.
+- `docs/inbox.md`, served by the registry site at `/docs/inbox`.
+
+### Changed
+
+- `PROTECTED_TYPES` also holds the five new record types, so `isProtectedType`, `checkGrant`, `checkConnectRequest` and `checkChangeRequest` refuse them.
+- `docs/connect.md` names the methods that each owner-only permission opens. The connect request did not change.
+
 ## 0.11.0 - 2026-12-26
 
 ### Added

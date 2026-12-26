@@ -1,0 +1,56 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.notice",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Private item of a layer: a notice that another account sent to the owner, and where the layer put it. It MUST NOT hold content. The schema accepts unknown fields, so a reader MUST use the rule function isInboxNotice of the types package.",
+      "record": {
+        "type": "object",
+        "required": ["sender", "event", "uri", "collection", "noticeId", "receivedAt", "folder"],
+        "properties": {
+          "sender": {
+            "type": "string",
+            "format": "did",
+            "description": "Who sent the notice."
+          },
+          "event": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["shared", "updated", "deleted", "unshared"],
+            "description": "What happened to the item."
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "The 'entity://' address of the item. Its owner is the sender."
+          },
+          "collection": {
+            "type": "string",
+            "format": "nsid",
+            "description": "Type of the item, the same as in uri."
+          },
+          "noticeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "The sender's ID of the notice."
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the notice arrived."
+          },
+          "folder": {
+            "type": "string",
+            "maxLength": 64,
+            "knownValues": ["inbox", "requests"],
+            "description": "Where the layer put it."
+          }
+        }
+      }
+    }
+  }
+}

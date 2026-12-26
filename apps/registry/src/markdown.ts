@@ -17,6 +17,7 @@ export const DOCUMENTS = [
   'move',
   'signed-copies',
   'mail-records',
+  'inbox',
   'connect',
   'conventions',
   'reuse',

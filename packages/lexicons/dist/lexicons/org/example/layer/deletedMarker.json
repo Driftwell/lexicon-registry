@@ -1,0 +1,33 @@
+{
+  "lexicon": 1,
+  "id": "org.example.layer.deletedMarker",
+  "defs": {
+    "main": {
+      "type": "record",
+      "key": "tid",
+      "description": "Private item of a layer: what is left of a deleted received copy, so that the same version is not fetched again. It MUST NOT hold a subject, a text or other content. The schema accepts unknown fields, so a reader MUST use the rule function isDeletedMarker of the types package.",
+      "record": {
+        "type": "object",
+        "required": ["uri", "cid", "deletedAt"],
+        "properties": {
+          "uri": {
+            "type": "string",
+            "format": "uri",
+            "maxLength": 3072,
+            "description": "The 'entity://' address of the sender's item."
+          },
+          "cid": {
+            "type": "string",
+            "format": "cid",
+            "description": "CID of the deleted version."
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the copy was deleted."
+          }
+        }
+      }
+    }
+  }
+}

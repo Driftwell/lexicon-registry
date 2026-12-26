@@ -1,0 +1,20 @@
+{
+  "params": {
+    "owner": "did:plc:ben",
+    "limit": 50
+  },
+  "output": {
+    "senders": [
+      {
+        "did": "did:plc:ana",
+        "decision": "accepted",
+        "decidedAt": "2026-12-24T10:00:00Z"
+      },
+      {
+        "did": "did:plc:cyn",
+        "decision": "blocked",
+        "decidedAt": "2026-12-24T10:00:00Z"
+      }
+    ]
+  }
+}

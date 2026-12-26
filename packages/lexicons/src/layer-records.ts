@@ -2,15 +2,21 @@
 // docs/layer-records.md. The functions take data and make no network calls.
 import { isDatetimeString, isValidDid } from '@atproto/syntax';
 import { isEntityUri } from './entity-uri.js';
+import { hasOnly } from './has-only.js';
 import { isItemUri } from './item-uri.js';
 import { parseServiceRef } from './service-ref.js';
 import * as strongRef from './generated/com/atproto/repo/strongRef.defs.js';
 import * as change from './generated/org/example/layer/change.defs.js';
 import * as declaration from './generated/org/example/layer/declaration.defs.js';
 import * as defs from './generated/org/example/layer/defs.defs.js';
+import { $type as DELETED_MARKER } from './generated/org/example/layer/deletedMarker.defs.js';
 import { $type as EDITOR } from './generated/org/example/layer/editor.defs.js';
 import * as grant from './generated/org/example/layer/grant.defs.js';
+import { $type as NOTICE } from './generated/org/example/layer/notice.defs.js';
 import * as publication from './generated/org/example/layer/publication.defs.js';
+import { $type as RECEIVED_COPY } from './generated/org/example/layer/receivedCopy.defs.js';
+import { $type as SENDER_DECISION } from './generated/org/example/layer/senderDecision.defs.js';
+import { $type as SENDER_RULE } from './generated/org/example/layer/senderRule.defs.js';
 import * as suggestion from './generated/org/example/layer/suggestion.defs.js';
 
 /** What a declaration says about the layer of an account. */
@@ -67,9 +73,14 @@ export function findDeclaredKey(
 export const PROTECTED_TYPES: readonly string[] = Object.freeze([
   change.$type,
   declaration.$type,
+  DELETED_MARKER,
   EDITOR,
   grant.$type,
+  NOTICE,
   publication.$type,
+  RECEIVED_COPY,
+  SENDER_DECISION,
+  SENDER_RULE,
   suggestion.$type,
 ]);
 
@@ -142,17 +153,6 @@ export function grantTerms(record: unknown, owner: string, now: Date): GrantTerm
 
 // The records below may keep no content, under any name. The schemas accept
 // unknown fields, so each check holds the closed list of the field names.
-
-/**
- * Whether an object has only these fields. `$type` is allowed only with the
- * name of the object's own type, so that it cannot carry anything else.
- */
-function hasOnly(value: object, names: readonly string[], type: string): boolean {
-  return Object.entries(value).every(
-    ([name, field]) =>
-      field === undefined || (name === '$type' ? field === type : names.includes(name)),
-  );
-}
 
 const PROPOSED_GRANT = defs.proposedGrant.$type;
 const SIGNATURE = defs.signature.$type;

@@ -35,6 +35,55 @@ const RULES: Record<string, { document: DocumentName; sections?: string[] }> = {
   },
   task: { document: 'layer-records', sections: ['Task'] },
   'layer.confirmMove': { document: 'move' },
+  'layer.receivedCopy': { document: 'inbox', sections: ['Records', 'Deletion'] },
+  'layer.deletedMarker': { document: 'inbox', sections: ['Records', 'Deletion'] },
+  'layer.notice': { document: 'inbox', sections: ['Records', 'Known senders'] },
+  'layer.senderDecision': { document: 'inbox', sections: ['Records', 'Known senders'] },
+  'layer.senderRule': { document: 'inbox', sections: ['Records', 'Known senders'] },
+  'layer.listNotices': {
+    document: 'inbox',
+    sections: ['Who may call', 'Approved record types', 'Methods', 'Known senders'],
+  },
+  'layer.listReceivedCopies': {
+    document: 'inbox',
+    sections: ['Who may call', 'Approved record types', 'Methods'],
+  },
+  'layer.getReceivedCopy': {
+    document: 'inbox',
+    sections: ['Who may call', 'Approved record types', 'Methods'],
+  },
+  'layer.listSenders': {
+    document: 'inbox',
+    sections: ['Who may call', 'Methods', 'Known senders'],
+  },
+  'layer.getSenderRule': {
+    document: 'inbox',
+    sections: ['Who may call', 'Methods', 'Known senders'],
+  },
+  'layer.setSender': {
+    document: 'inbox',
+    sections: [
+      'Who may call',
+      'Methods',
+      'Known senders',
+      'Accepting a stranger',
+      'What a sender never learns',
+    ],
+  },
+  'layer.setSenderRule': {
+    document: 'inbox',
+    sections: ['Who may call', 'Methods', 'Known senders'],
+  },
+  'layer.deleteReceivedCopy': {
+    document: 'inbox',
+    sections: [
+      'Who may call',
+      'Approved record types',
+      'Methods',
+      'Deletion',
+      'What a sender never learns',
+    ],
+  },
   'layer.getSignedCopy': {
     document: 'signed-copies',
     sections: ['Get a signed copy', 'Signed copy', 'Signed bytes', 'Signature', 'Checking a copy'],

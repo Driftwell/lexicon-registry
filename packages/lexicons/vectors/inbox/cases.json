@@ -1,0 +1,752 @@
+{
+  "permissions": [
+    {
+      "name": "listNotices with no permission",
+      "method": "org.example.layer.listNotices",
+      "permissions": [],
+      "expected": false
+    },
+    {
+      "name": "listNotices with inboxRead",
+      "method": "org.example.layer.listNotices",
+      "permissions": [
+        "inboxRead"
+      ],
+      "expected": true
+    },
+    {
+      "name": "listNotices with inboxManage",
+      "method": "org.example.layer.listNotices",
+      "permissions": [
+        "inboxManage"
+      ],
+      "expected": false
+    },
+    {
+      "name": "listNotices with inboxDelete",
+      "method": "org.example.layer.listNotices",
+      "permissions": [
+        "inboxDelete"
+      ],
+      "expected": false
+    },
+    {
+      "name": "listReceivedCopies with no permission",
+      "method": "org.example.layer.listReceivedCopies",
+      "permissions": [],
+      "expected": false
+    },
+    {
+      "name": "listReceivedCopies with inboxRead",
+      "method": "org.example.layer.listReceivedCopies",
+      "permissions": [
+        "inboxRead"
+      ],
+      "expected": true
+    },
+    {
+      "name": "listReceivedCopies with inboxManage",
+      "method": "org.example.layer.listReceivedCopies",
+      "permissions": [
+        "inboxManage"
+      ],
+      "expected": false
+    },
+    {
+      "name": "listReceivedCopies with inboxDelete",
+      "method": "org.example.layer.listReceivedCopies",
+      "permissions": [
+        "inboxDelete"
+      ],
+      "expected": false
+    },
+    {
+      "name": "getReceivedCopy with no permission",
+      "method": "org.example.layer.getReceivedCopy",
+      "permissions": [],
+      "expected": false
+    },
+    {
+      "name": "getReceivedCopy with inboxRead",
+      "method": "org.example.layer.getReceivedCopy",
+      "permissions": [
+        "inboxRead"
+      ],
+      "expected": true
+    },
+    {
+      "name": "getReceivedCopy with inboxManage",
+      "method": "org.example.layer.getReceivedCopy",
+      "permissions": [
+        "inboxManage"
+      ],
+      "expected": false
+    },
+    {
+      "name": "getReceivedCopy with inboxDelete",
+      "method": "org.example.layer.getReceivedCopy",
+      "permissions": [
+        "inboxDelete"
+      ],
+      "expected": false
+    },
+    {
+      "name": "listSenders with no permission",
+      "method": "org.example.layer.listSenders",
+      "permissions": [],
+      "expected": false
+    },
+    {
+      "name": "listSenders with inboxRead",
+      "method": "org.example.layer.listSenders",
+      "permissions": [
+        "inboxRead"
+      ],
+      "expected": true
+    },
+    {
+      "name": "listSenders with inboxManage",
+      "method": "org.example.layer.listSenders",
+      "permissions": [
+        "inboxManage"
+      ],
+      "expected": false
+    },
+    {
+      "name": "listSenders with inboxDelete",
+      "method": "org.example.layer.listSenders",
+      "permissions": [
+        "inboxDelete"
+      ],
+      "expected": false
+    },
+    {
+      "name": "getSenderRule with no permission",
+      "method": "org.example.layer.getSenderRule",
+      "permissions": [],
+      "expected": false
+    },
+    {
+      "name": "getSenderRule with inboxRead",
+      "method": "org.example.layer.getSenderRule",
+      "permissions": [
+        "inboxRead"
+      ],
+      "expected": true
+    },
+    {
+      "name": "getSenderRule with inboxManage",
+      "method": "org.example.layer.getSenderRule",
+      "permissions": [
+        "inboxManage"
+      ],
+      "expected": false
+    },
+    {
+      "name": "getSenderRule with inboxDelete",
+      "method": "org.example.layer.getSenderRule",
+      "permissions": [
+        "inboxDelete"
+      ],
+      "expected": false
+    },
+    {
+      "name": "setSender with no permission",
+      "method": "org.example.layer.setSender",
+      "permissions": [],
+      "expected": false
+    },
+    {
+      "name": "setSender with inboxRead",
+      "method": "org.example.layer.setSender",
+      "permissions": [
+        "inboxRead"
+      ],
+      "expected": false
+    },
+    {
+      "name": "setSender with inboxManage",
+      "method": "org.example.layer.setSender",
+      "permissions": [
+        "inboxManage"
+      ],
+      "expected": true
+    },
+    {
+      "name": "setSender with inboxDelete",
+      "method": "org.example.layer.setSender",
+      "permissions": [
+        "inboxDelete"
+      ],
+      "expected": false
+    },
+    {
+      "name": "setSenderRule with no permission",
+      "method": "org.example.layer.setSenderRule",
+      "permissions": [],
+      "expected": false
+    },
+    {
+      "name": "setSenderRule with inboxRead",
+      "method": "org.example.layer.setSenderRule",
+      "permissions": [
+        "inboxRead"
+      ],
+      "expected": false
+    },
+    {
+      "name": "setSenderRule with inboxManage",
+      "method": "org.example.layer.setSenderRule",
+      "permissions": [
+        "inboxManage"
+      ],
+      "expected": true
+    },
+    {
+      "name": "setSenderRule with inboxDelete",
+      "method": "org.example.layer.setSenderRule",
+      "permissions": [
+        "inboxDelete"
+      ],
+      "expected": false
+    },
+    {
+      "name": "deleteReceivedCopy with no permission",
+      "method": "org.example.layer.deleteReceivedCopy",
+      "permissions": [],
+      "expected": false
+    },
+    {
+      "name": "deleteReceivedCopy with inboxRead",
+      "method": "org.example.layer.deleteReceivedCopy",
+      "permissions": [
+        "inboxRead"
+      ],
+      "expected": false
+    },
+    {
+      "name": "deleteReceivedCopy with inboxManage",
+      "method": "org.example.layer.deleteReceivedCopy",
+      "permissions": [
+        "inboxManage"
+      ],
+      "expected": false
+    },
+    {
+      "name": "deleteReceivedCopy with inboxDelete",
+      "method": "org.example.layer.deleteReceivedCopy",
+      "permissions": [
+        "inboxDelete"
+      ],
+      "expected": true
+    }
+  ],
+  "types": [
+    {
+      "name": "no grant",
+      "owner": "did:plc:ben",
+      "now": "2026-12-25T10:00:00Z",
+      "grants": [],
+      "expected": []
+    },
+    {
+      "name": "one type",
+      "owner": "did:plc:ben",
+      "now": "2026-12-25T10:00:00Z",
+      "grants": [
+        {
+          "$type": "org.example.layer.grant",
+          "audience": "did:web:mail.example",
+          "access": "read",
+          "createdAt": "2026-12-01T00:00:00Z",
+          "collections": [
+            "org.example.message"
+          ]
+        }
+      ],
+      "expected": [
+        "org.example.message"
+      ]
+    },
+    {
+      "name": "two grants, each type once",
+      "owner": "did:plc:ben",
+      "now": "2026-12-25T10:00:00Z",
+      "grants": [
+        {
+          "$type": "org.example.layer.grant",
+          "audience": "did:web:mail.example",
+          "access": "read",
+          "createdAt": "2026-12-01T00:00:00Z",
+          "collections": [
+            "org.example.message"
+          ]
+        },
+        {
+          "$type": "org.example.layer.grant",
+          "audience": "did:web:mail.example",
+          "access": "write",
+          "createdAt": "2026-12-01T00:00:00Z",
+          "collections": [
+            "org.example.message",
+            "org.example.task"
+          ]
+        }
+      ],
+      "expected": [
+        "org.example.message",
+        "org.example.task"
+      ]
+    },
+    {
+      "name": "expired grant",
+      "owner": "did:plc:ben",
+      "now": "2026-12-25T10:00:00Z",
+      "grants": [
+        {
+          "$type": "org.example.layer.grant",
+          "audience": "did:web:mail.example",
+          "access": "read",
+          "createdAt": "2026-12-01T00:00:00Z",
+          "collections": [
+            "org.example.message"
+          ],
+          "expiresAt": "2026-12-25T10:00:00Z"
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "unknown access",
+      "owner": "did:plc:ben",
+      "now": "2026-12-25T10:00:00Z",
+      "grants": [
+        {
+          "$type": "org.example.layer.grant",
+          "audience": "did:web:mail.example",
+          "access": "own",
+          "createdAt": "2026-12-01T00:00:00Z",
+          "collections": [
+            "org.example.message"
+          ]
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "grant on a type of the layer",
+      "owner": "did:plc:ben",
+      "now": "2026-12-25T10:00:00Z",
+      "grants": [
+        {
+          "$type": "org.example.layer.grant",
+          "audience": "did:web:mail.example",
+          "access": "read",
+          "createdAt": "2026-12-01T00:00:00Z",
+          "collections": [
+            "org.example.layer.receivedCopy"
+          ]
+        }
+      ],
+      "expected": []
+    },
+    {
+      "name": "grant on single items",
+      "owner": "did:plc:ben",
+      "now": "2026-12-25T10:00:00Z",
+      "grants": [
+        {
+          "$type": "org.example.layer.grant",
+          "audience": "did:web:mail.example",
+          "access": "read",
+          "createdAt": "2026-12-01T00:00:00Z",
+          "items": [
+            "entity://did:plc:ben/org.example.task/3lab2c"
+          ]
+        }
+      ],
+      "expected": []
+    }
+  ],
+  "placement": [
+    {
+      "name": "no decision, rule off, not vouched",
+      "ruleOn": false,
+      "vouched": false,
+      "expected": "requests"
+    },
+    {
+      "name": "no decision, rule off, vouched",
+      "ruleOn": false,
+      "vouched": true,
+      "expected": "requests"
+    },
+    {
+      "name": "no decision, rule on, not vouched",
+      "ruleOn": true,
+      "vouched": false,
+      "expected": "requests"
+    },
+    {
+      "name": "no decision, rule on, vouched",
+      "ruleOn": true,
+      "vouched": true,
+      "expected": "inbox"
+    },
+    {
+      "name": "accepted, rule off, not vouched",
+      "decision": "accepted",
+      "ruleOn": false,
+      "vouched": false,
+      "expected": "inbox"
+    },
+    {
+      "name": "accepted, rule on, vouched",
+      "decision": "accepted",
+      "ruleOn": true,
+      "vouched": true,
+      "expected": "inbox"
+    },
+    {
+      "name": "declined, rule off, not vouched",
+      "decision": "declined",
+      "ruleOn": false,
+      "vouched": false,
+      "expected": "requests"
+    },
+    {
+      "name": "declined, rule on, vouched",
+      "decision": "declined",
+      "ruleOn": true,
+      "vouched": true,
+      "expected": "requests"
+    },
+    {
+      "name": "blocked, rule off, not vouched",
+      "decision": "blocked",
+      "ruleOn": false,
+      "vouched": false,
+      "expected": "drop"
+    },
+    {
+      "name": "blocked, rule on, vouched",
+      "decision": "blocked",
+      "ruleOn": true,
+      "vouched": true,
+      "expected": "drop"
+    },
+    {
+      "name": "muted, rule off, not vouched",
+      "decision": "muted",
+      "ruleOn": false,
+      "vouched": false,
+      "expected": "requests"
+    },
+    {
+      "name": "muted, rule on, vouched",
+      "decision": "muted",
+      "ruleOn": true,
+      "vouched": true,
+      "expected": "requests"
+    }
+  ],
+  "requests": [
+    {
+      "name": "no decision",
+      "receivedAt": "2026-12-23T10:07:00Z",
+      "expected": true
+    },
+    {
+      "name": "blocked, before the decision",
+      "receivedAt": "2026-12-23T10:07:00Z",
+      "decision": {
+        "decision": "blocked",
+        "decidedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": false
+    },
+    {
+      "name": "blocked, after the decision",
+      "receivedAt": "2026-12-23T10:07:01Z",
+      "decision": {
+        "decision": "blocked",
+        "decidedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": false
+    },
+    {
+      "name": "declined, at the time of the decision",
+      "receivedAt": "2026-12-23T10:07:00Z",
+      "decision": {
+        "decision": "declined",
+        "decidedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": false
+    },
+    {
+      "name": "declined, after the decision",
+      "receivedAt": "2026-12-23T10:07:01Z",
+      "decision": {
+        "decision": "declined",
+        "decidedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": true
+    },
+    {
+      "name": "unknown decision",
+      "receivedAt": "2026-12-23T10:07:00Z",
+      "decision": {
+        "decision": "muted",
+        "decidedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": true
+    }
+  ],
+  "addresses": [
+    {
+      "name": "received copy of the owner",
+      "uri": "entity://did:plc:ben/org.example.layer.receivedCopy/3lab9c",
+      "owner": "did:plc:ben",
+      "expected": true
+    },
+    {
+      "name": "copy of another owner",
+      "uri": "entity://did:plc:ana/org.example.layer.receivedCopy/3lab9c",
+      "owner": "did:plc:ben",
+      "expected": false
+    },
+    {
+      "name": "item of another type",
+      "uri": "entity://did:plc:ben/org.example.message/3lab9c",
+      "owner": "did:plc:ben",
+      "expected": false
+    },
+    {
+      "name": "at:// address",
+      "uri": "at://did:plc:ben/org.example.layer.receivedCopy/3lab9c",
+      "owner": "did:plc:ben",
+      "expected": false
+    },
+    {
+      "name": "address without a key",
+      "uri": "entity://did:plc:ben/org.example.layer.receivedCopy",
+      "owner": "did:plc:ben",
+      "expected": false
+    }
+  ],
+  "notices": [
+    {
+      "name": "its fields only",
+      "record": {
+        "$type": "org.example.layer.notice",
+        "sender": "did:plc:ana",
+        "event": "shared",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "collection": "org.example.message",
+        "noticeId": "01JFTB3K5D",
+        "receivedAt": "2026-12-23T10:07:00Z",
+        "folder": "requests"
+      },
+      "expected": true
+    },
+    {
+      "name": "a subject",
+      "record": {
+        "$type": "org.example.layer.notice",
+        "sender": "did:plc:ana",
+        "event": "shared",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "collection": "org.example.message",
+        "noticeId": "01JFTB3K5D",
+        "receivedAt": "2026-12-23T10:07:00Z",
+        "folder": "requests",
+        "subject": "Venue"
+      },
+      "expected": false
+    },
+    {
+      "name": "a text",
+      "record": {
+        "$type": "org.example.layer.notice",
+        "sender": "did:plc:ana",
+        "event": "shared",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "collection": "org.example.message",
+        "noticeId": "01JFTB3K5D",
+        "receivedAt": "2026-12-23T10:07:00Z",
+        "folder": "requests",
+        "text": "It is booked."
+      },
+      "expected": false
+    },
+    {
+      "name": "another $type",
+      "record": {
+        "$type": "org.example.layer.grant",
+        "sender": "did:plc:ana",
+        "event": "shared",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "collection": "org.example.message",
+        "noticeId": "01JFTB3K5D",
+        "receivedAt": "2026-12-23T10:07:00Z",
+        "folder": "requests"
+      },
+      "expected": false
+    },
+    {
+      "name": "item of another account",
+      "record": {
+        "$type": "org.example.layer.notice",
+        "sender": "did:plc:ben",
+        "event": "shared",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "collection": "org.example.message",
+        "noticeId": "01JFTB3K5D",
+        "receivedAt": "2026-12-23T10:07:00Z",
+        "folder": "requests"
+      },
+      "expected": false
+    },
+    {
+      "name": "another collection",
+      "record": {
+        "$type": "org.example.layer.notice",
+        "sender": "did:plc:ana",
+        "event": "shared",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "collection": "org.example.task",
+        "noticeId": "01JFTB3K5D",
+        "receivedAt": "2026-12-23T10:07:00Z",
+        "folder": "requests"
+      },
+      "expected": false
+    },
+    {
+      "name": "content as noticeId",
+      "record": {
+        "$type": "org.example.layer.notice",
+        "sender": "did:plc:ana",
+        "event": "shared",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "collection": "org.example.message",
+        "noticeId": "It is booked.",
+        "receivedAt": "2026-12-23T10:07:00Z",
+        "folder": "requests"
+      },
+      "expected": false
+    }
+  ],
+  "markers": [
+    {
+      "name": "its fields only",
+      "record": {
+        "$type": "org.example.layer.deletedMarker",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "deletedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": true
+    },
+    {
+      "name": "a subject",
+      "record": {
+        "$type": "org.example.layer.deletedMarker",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "deletedAt": "2026-12-23T10:07:00Z",
+        "subject": "Venue"
+      },
+      "expected": false
+    },
+    {
+      "name": "a text",
+      "record": {
+        "$type": "org.example.layer.deletedMarker",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "deletedAt": "2026-12-23T10:07:00Z",
+        "text": "It is booked."
+      },
+      "expected": false
+    },
+    {
+      "name": "another $type",
+      "record": {
+        "$type": "org.example.layer.grant",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "bafyreifrkdbnkvfjujntdaeigolnrjj3srrs53tfixjhmacclps72qlov4",
+        "deletedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": false
+    },
+    {
+      "name": "a cid that is none",
+      "record": {
+        "$type": "org.example.layer.deletedMarker",
+        "uri": "entity://did:plc:ana/org.example.message/3lab7x",
+        "cid": "x",
+        "deletedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": false
+    }
+  ],
+  "decisions": [
+    {
+      "name": "its fields",
+      "record": {
+        "$type": "org.example.layer.senderDecision",
+        "did": "did:plc:ana",
+        "decision": "accepted",
+        "decidedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": true
+    },
+    {
+      "name": "a handle as did",
+      "record": {
+        "$type": "org.example.layer.senderDecision",
+        "did": "ana.example",
+        "decision": "accepted",
+        "decidedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": false
+    },
+    {
+      "name": "no time",
+      "record": {
+        "$type": "org.example.layer.senderDecision",
+        "did": "did:plc:ana",
+        "decision": "accepted"
+      },
+      "expected": false
+    }
+  ],
+  "senderRules": [
+    {
+      "name": "its fields",
+      "record": {
+        "$type": "org.example.layer.senderRule",
+        "enabled": true,
+        "updatedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": true
+    },
+    {
+      "name": "text as enabled",
+      "record": {
+        "$type": "org.example.layer.senderRule",
+        "enabled": "yes",
+        "updatedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": false
+    },
+    {
+      "name": "no enabled",
+      "record": {
+        "$type": "org.example.layer.senderRule",
+        "updatedAt": "2026-12-23T10:07:00Z"
+      },
+      "expected": false
+    }
+  ]
+}

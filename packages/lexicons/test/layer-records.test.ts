@@ -115,6 +115,26 @@ describe('protected types', () => {
   });
 });
 
+describe('the inbox records', () => {
+  const inbox = ['deletedMarker', 'notice', 'receivedCopy', 'senderDecision', 'senderRule'].map(
+    (name) => CHANGE.replace(/change$/, name),
+  );
+
+  it.each(inbox)('%s is protected and no grant may name it', (type) => {
+    expect(isProtectedType(type)).toBe(true);
+    const grant = {
+      $type: GRANT,
+      audience: 'did:web:mail.example',
+      access: 'read',
+      createdAt: '2026-12-24T10:00:00Z',
+    };
+    const item = `entity://did:plc:ana/${type}/3lab2c`;
+    for (const target of [{ collections: [type] }, { items: [item] }]) {
+      expect(checkGrant({ ...grant, ...target }, 'did:plc:ana')).toBe('layer-type');
+    }
+  });
+});
+
 describe('vectors of history, suggestions and links', () => {
   it.each(records.cases)('$name', ({ kind, record, valid }) => {
     expect(checks[kind](jsonToLex(record as never, { strict: true }))).toBe(valid);

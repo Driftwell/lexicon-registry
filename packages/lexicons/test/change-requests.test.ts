@@ -105,6 +105,16 @@ describe('the form of a request', () => {
     }
   });
 
+  it.each(['deletedMarker', 'notice', 'receivedCopy', 'senderDecision', 'senderRule'])(
+    'names a request on the inbox record %s',
+    (name) => {
+      const type = GRANT.replace(/grant$/, name);
+      const item = `entity://did:plc:ana/${type}/3lab2c`;
+      expect(checkChangeRequest({ ...requests.create, collection: type })).toBe('layer-type');
+      expect(checkChangeRequest({ ...requests.delete, item })).toBe('layer-type');
+    },
+  );
+
   it('knows the characters and length of a requestId', () => {
     expect(isRequestId('Az09._~:-')).toBe(true);
     expect(isRequestId('a'.repeat(128))).toBe(true);

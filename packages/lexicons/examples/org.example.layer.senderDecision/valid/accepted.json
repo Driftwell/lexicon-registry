@@ -1,0 +1,6 @@
+{
+  "$type": "org.example.layer.senderDecision",
+  "did": "did:plc:ana",
+  "decision": "accepted",
+  "decidedAt": "2026-12-24T10:00:00Z"
+}

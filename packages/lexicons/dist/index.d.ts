@@ -22,3 +22,4 @@ export * from './signed-copy.js';
 export * from './copy-bundle.js';
 export * from './notify.js';
 export * from './mail.js';
+export * from './inbox.js';

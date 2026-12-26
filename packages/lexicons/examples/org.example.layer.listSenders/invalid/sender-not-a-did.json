@@ -1,0 +1,11 @@
+{
+  "output": {
+    "senders": [
+      {
+        "did": "ana.example",
+        "decision": "accepted",
+        "decidedAt": "2026-12-24T10:00:00Z"
+      }
+    ]
+  }
+}

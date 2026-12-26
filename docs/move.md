@@ -105,7 +105,7 @@ A positive answer holds the move for its `newService` until `heldUntil`, 5 minut
 
 ### No changes after confirming
 
-From its first positive answer, the old server **accepts no changes** until the move is cancelled by a successful declaration write (`acceptsChangesDuringMove`). `requestChange` then answers `AccountUnavailable`. **Time alone does not lift this**, also after `heldUntil`: the new server's write could still arrive. A move that was given up stays stopped until the owner cancels it.
+From its first positive answer, the old server **accepts no changes** until the move is cancelled by a successful declaration write (`acceptsChangesDuringMove`). `requestChange` then answers `AccountUnavailable`, and so do the [inbox](inbox.md) procedures `setSender`, `setSenderRule` and `deleteReceivedCopy`. **Time alone does not lift this**, also after `heldUntil`: the new server's write could still arrive. A move that was given up stays stopped until the owner cancels it.
 
 ### Cancelling
 

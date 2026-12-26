@@ -1,0 +1,11 @@
+{
+  "params": {
+    "owner": "did:plc:ben"
+  },
+  "input": {
+    "enabled": true
+  },
+  "output": {
+    "enabled": true
+  }
+}

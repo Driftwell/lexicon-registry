@@ -107,7 +107,17 @@ Each entry has `name` and `reason` (1 to 300 characters), and no other field. A 
 | `inboxManage` | Managing the inbox |
 | `inboxDelete` | Deleting from the inbox, which is final |
 
-The methods that each one opens are defined with the inbox methods. The owner approves or refuses **each one**, and `inboxDelete` is always a separate choice. A layer that does not know a name refuses that permission and shows this; it MUST NOT treat it as another one. The rest of the request can still be approved. `checkConnectRequest` gives such entries apart, in `unknownMethods`. `createConnectRequest` makes no request with one.
+The methods that each one opens are [inbox methods](inbox.md#who-may-call):
+
+| Name | Methods |
+| --- | --- |
+| `inboxRead` | `layer.listNotices`, `layer.listReceivedCopies`, `layer.getReceivedCopy`, `layer.listSenders`, `layer.getSenderRule` |
+| `inboxManage` | `layer.setSender`, `layer.setSenderRule` |
+| `inboxDelete` | `layer.deleteReceivedCopy` |
+
+A permission says nothing about record types. Notices and copies are limited to the [types that the owner approved](inbox.md#approved-record-types) for the service, so a mail app also asks in `types` for access to messages.
+
+The owner approves or refuses **each one**, and `inboxDelete` is always a separate choice. A layer that does not know a name refuses that permission and shows this; it MUST NOT treat it as another one. The rest of the request can still be approved. `checkConnectRequest` gives such entries apart, in `unknownMethods`. `createConnectRequest` makes no request with one.
 
 ## Checks of the layer
 
