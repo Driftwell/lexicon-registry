@@ -18,6 +18,7 @@ Changes to published paths and types.
 - `checkChangeRequest` has a new result, `never-shared`, for a `share` of an `org.example.mail.sent` or `org.example.mail.state` item. A layer refuses it with `ChangeNotAllowed`.
 - The description of `org.example.layer.defs#signature` also covers signed copies. Its schema did not change.
 - `recordCid`, and so every check that uses it, refuses a `$bytes` in the URL-safe alphabet of base64. It was accepted before on some runtimes and refused on others.
+- `recordCid`, and so every check that uses it, refuses a `$bytes` with incomplete padding, such as `AA=`. It was accepted before, as `AA==`.
 
 ## 0.9.0 - 2026-12-25
 

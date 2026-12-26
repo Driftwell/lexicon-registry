@@ -54,7 +54,8 @@ A copy whose signed members hold a value outside the data model has no bytes and
 - A `$type` that is not text or is empty.
 - A `$link` or `$bytes` that is not the only member of its object, or is not text.
 - A `$link` that is not a CIDv1 of codec DAG-CBOR (`0x71`) or raw (`0x55`) with a SHA-256 hash, as text of at most 128 characters.
-- A `$bytes` that is not base64 of the standard alphabet. Padding, if present, is complete.
+- A `$bytes` that is not base64 of the standard alphabet. Padding may be left out, but if present it is complete: `AA` and `AA==` are accepted, `AA=` is not.
+- An object whose members `/` and `bytes` are equal and are both text, both numbers or both booleans, whatever else it holds. AT Protocol libraries take it for a link. With `null`, arrays or objects, or with two different values, it is an ordinary map.
 - A blob without exactly `$type`, `ref` (a link of codec raw), `mimeType` (text with a `/`) and `size` (a whole number, not negative).
 
 `sig` is not signed, so members of `sig` other than `key` and `value` are ignored.
@@ -98,7 +99,7 @@ The recipient SHOULD keep the copy together with the owner's declaration and its
 | `cid` | A CID of at most 128 characters, written in its usual way: CIDv1 in base32 with the prefix `b`, or CIDv0 (`Qm...`) |
 | `record` | An object that is not a link or bytes |
 | `deliveredAt` and the datetimes of the declaration | An AT Protocol datetime: `YYYY-MM-DDTHH:MM:SS`, an optional fraction, then `Z` or `+HH:MM` or `-HH:MM` (not `-00:00`), at most 64 characters. Month 01 to 12, day 01 to 31, hour 00 to 23, minute and second 00 to 59. A day that the month lacks counts into the next month, as the AT Protocol libraries read it. In UTC the year is 0000 to 9999 |
-| `sig.value` | Text of at most 1024 bytes in UTF-8 |
+| `sig.value` | Text without a lone surrogate, of at most 1024 bytes in UTF-8 |
 
 A `$type` is not needed in the copy, in `sig` or in an entry of `keys`. If there is one, it names the definition: `org.example.layer.defs#signedCopy`, `org.example.layer.defs#signature` or `org.example.layer.declaration#key`. Another value gives `malformed`, and in `keys` gives `declaration`.
 

@@ -33,6 +33,20 @@ function signedBytes(copy: object): Uint8Array {
   return recordBytes(Object.fromEntries(Object.entries(copy).filter(([name]) => name !== 'sig')));
 }
 
+/** The value by the schema, or undefined. */
+function parse<T>(schema: { $safeParse(value: unknown): { success: boolean; value?: T } }) {
+  return (value: unknown): T | undefined => {
+    // The library throws, instead of failing, on some objects that it takes
+    // for a link where it expects text.
+    try {
+      const parsed = schema.$safeParse(value);
+      return parsed.success ? parsed.value : undefined;
+    } catch {
+      return undefined;
+    }
+  };
+}
+
 const ownsAddress = (owner: string, uri: string): boolean => {
   try {
     return parseEntityUri(uri).did === owner;
@@ -48,9 +62,11 @@ const ownsAddress = (owner: string, uri: string): boolean => {
  */
 export async function checkSignedCopy(copy: unknown): Promise<SignedCopyCheck> {
   const fail = (reason: SignedCopyFailure): SignedCopyCheck => ({ valid: false, reason });
-  const parsed = defs.signedCopy.$safeParse(copy);
-  if (!parsed.success) return fail('malformed');
-  const { owner, uri, cid, record } = parsed.value;
+  const parsed = parse<SignedCopy>(defs.signedCopy)(copy);
+  // The library reads an object that it takes for a link as text. `sig.value`
+  // has no format that would then refuse it.
+  if (!parsed || typeof (copy as SignedCopy).sig.value !== 'string') return fail('malformed');
+  const { owner, uri, cid, record } = parsed;
   let actual: string;
   try {
     // Refuses a value outside the data model, in any member.
@@ -124,10 +140,10 @@ export async function verifySignedCopy(
   // Only what the check uses, so that another field, such as an invalid
   // `service`, cannot make an old copy unprovable.
   const { $type, createdAt, keys } = (declarationRecord ?? {}) as Record<string, unknown>;
-  const declared = declaration.main.$safeParse({ $type, createdAt, keys });
-  if (!declared.success) return fail('declaration');
-  if (!declared.value.keys.some((entry) => entry.key === sig.key)) return fail('unknown-key');
-  if (!findDeclaredKey(declared.value, sig.key, new Date(deliveredAt))) {
+  const declared = parse<declaration.Main>(declaration.main)({ $type, createdAt, keys });
+  if (!declared) return fail('declaration');
+  if (!declared.keys.some((entry) => entry.key === sig.key)) return fail('unknown-key');
+  if (!findDeclaredKey(declared, sig.key, new Date(deliveredAt))) {
     return fail('key-not-valid');
   }
   try {

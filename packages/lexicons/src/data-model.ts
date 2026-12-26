@@ -19,6 +19,8 @@ const isPlainObject = (value: unknown): value is Record<string, unknown> => {
 
 // Node also decodes the URL-safe alphabet, which other runtimes refuse.
 const URL_SAFE = /[-_]/;
+// The libraries also decode `AA=`, which is padded only in part.
+const partlyPadded = (value: string): boolean => value.endsWith('=') && value.length % 4 !== 0;
 
 const text = (value: string): string =>
   value.isWellFormed() ? value : refuse('text holds half of a surrogate pair');
@@ -42,6 +44,9 @@ function toJson(value: unknown, depth: number): JsonValue {
       if (key === '__proto__') return refuse('a "__proto__" key');
       if (key === '$bytes' && typeof item === 'string' && URL_SAFE.test(item)) {
         return refuse('"$bytes" is not in the standard alphabet of base64');
+      }
+      if (key === '$bytes' && typeof item === 'string' && partlyPadded(item)) {
+        return refuse('the padding of "$bytes" is not complete');
       }
       // Left out, as `JSON.stringify` does.
       return item === undefined ? [] : [[text(key), toJson(item, depth + 1)]];

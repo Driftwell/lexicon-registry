@@ -276,6 +276,19 @@ async function cases() {
         record: { blob: { $type: 'blob', ref: { $link: fields.cid }, mimeType: 'a/b', size: 1 } },
       }),
       malformed('bytes in the URL-safe alphabet', { record: { data: { $bytes: '-_8' } } }),
+      malformed('bytes with incomplete padding', { record: { data: { $bytes: 'AA=' } } }),
+      malformed('equal / and bytes', { record: { v: { '/': 'a', bytes: 'a' } } }),
+      given(
+        '/ and bytes that are both null',
+        await signed(p256, { ...fields, extra: { '/': null, bytes: null } }),
+      ),
+      malformed('sig.value that is not text', {
+        sig: { ...copy.sig, value: { '/': 1, bytes: 1 } },
+      }),
+      malformed('sig.value that the library cannot read as text', {
+        sig: { ...copy.sig, value: { '/': 1, bytes: 1, toString: 1 } },
+      }),
+      malformed('sig.value with a lone surrogate', { sig: { ...copy.sig, value: '\ud800' } }),
       malformed('number that is not whole', { record: { n: 1.5 } }),
       malformed('$type of another definition', { $type: 'org.example.layer.defs' }),
       given(

@@ -119,6 +119,10 @@ function toIpld(value, level = 1) {
 
   const keys = Object.keys(value);
   if (keys.length > MAX_ENTRIES) throw new Error('too many entries');
+  const slash = value['/'];
+  if (['string', 'number', 'boolean'].includes(typeof slash) && slash === value['bytes']) {
+    throw new Error('equal / and bytes');
+  }
   if (keys.includes('$link')) {
     const link = value['$link'];
     if (keys.length !== 1 || typeof link !== 'string') throw new Error('bad $link');
@@ -359,7 +363,12 @@ function checkCopy(copy, declaration) {
     return refused('malformed');
   }
   const { key, value } = sig;
-  if (!isDid(key) || typeof value !== 'string' || Buffer.byteLength(value) > 1024) {
+  if (
+    !isDid(key) ||
+    typeof value !== 'string' ||
+    /\p{Surrogate}/u.test(value) ||
+    Buffer.byteLength(value) > 1024
+  ) {
     return refused('malformed');
   }
   const bytes = signedBytes(copy);

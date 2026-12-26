@@ -42,6 +42,11 @@ describe('the CID of a record', () => {
     expect(await recordCid({ a: '\u00e9' })).not.toBe(await recordCid({ a: 'e\u0301' }));
   });
 
+  it('takes $bytes with complete padding or none', async () => {
+    const cid = await recordCid({ a: { $bytes: 'AA' } });
+    expect(await recordCid({ a: { $bytes: 'AA==' } })).toBe(cid);
+  });
+
   it('does not change the record', async () => {
     const record = { a: { $link: link }, b: undefined, c: new Uint8Array([1]) };
     await recordCid(record);
@@ -73,6 +78,8 @@ describe('the CID of a record', () => {
     ['an empty $type', { $type: '' }],
     ['a $type that is not text', { a: { $type: 1 } }],
     ['a bad $link', { a: { $link: 'x' } }],
+    ['$bytes with incomplete padding', { a: { $bytes: 'AA=' } }],
+    ['an object with equal / and bytes', { a: { '/': 'a', bytes: 'a' } }],
     ['a $link with another field', { a: { $link: link, b: 1 } }],
     ['bad $bytes', { a: { $bytes: '!' } }],
     ['a blob without a size', { a: { ...blob, size: undefined } }],
