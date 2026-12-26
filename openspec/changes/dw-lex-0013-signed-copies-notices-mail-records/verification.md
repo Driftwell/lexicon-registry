@@ -2,50 +2,40 @@ Result: FAIL
 
 # Verification of dw-lex-0013-signed-copies-notices-mail-records
 
+Second verification, after V.1 to V.4. What is left is narrow: unusual inputs on which the package and `docs/signed-copies.md` disagree. No ordinary copy is affected.
+
 ## Checks run
 
 - `openspec validate dw-lex-0013-signed-copies-notices-mail-records --strict`: passes.
-- `bash scripts/validate.sh` on a fresh local clone of the committed branch: passes (exit 0; 62 test files with 1336 tests, 16 browser tests, `dist/` comparison, install from a commit). It took about 34 minutes, inside the 60-minute budget.
-- Read the Lexicons, sources, both documents, the second vector checker and the vector case names against the four specs, the design and the task. Ran probes comparing `verifySignedCopy` with `scripts/verify-signed-copy.mjs`.
+- `bash scripts/validate.sh` on a fresh local clone of the committed branch, Node.js 22.22.2: passes (exit 0, "All checks passed", install from a commit included). It took 26 min 39 s.
+- `node scripts/verify-signed-copy.mjs`: 44 cases match, 32 with identical signed bytes. `node scripts/generate-vectors.mjs --check`: run, no failure reported.
+- Compared `verifySignedCopy` with the second checker on 1581 generated inputs: 1570 agree. The 11 others come from the three problems below.
+- The inputs of the first verification (V.1 to V.3) are covered by the added rules and vectors.
+- Read the notice, mail and change request sources, their Lexicons and `docs/mail-records.md`: no gap found.
 
-All items in tasks.md are done, apart from the gaps below in 2.3 (exact steps in the document) and 2.4 (the independent check). No other gap was found in the `copy-bundles`, `copy-notices` or `mail-records` specs.
+All items in tasks.md are done, except that V.4 ("close the other differences") is not complete.
 
 ## Problems
 
-The `signed-copies` spec requires that a program using only `docs/signed-copies.md` and general libraries gets the same results. The current vectors match, but the inputs below do not. In each case the package refuses the copy as intended or more strictly, and the second checker disagrees.
+The `signed-copies` spec requires that a program using only `docs/signed-copies.md` and general libraries gets the same results.
 
-### 1. Declaration fields that the document says do not count
+### 1. `$bytes` with incomplete padding is accepted
 
-`docs/signed-copies.md` ("Checking a copy") lists `$type`, `createdAt` and `keys` for the `declaration` reason and says "Other fields of the declaration do not count". `verifySignedCopy` parses the whole declaration schema.
+The document says "Padding, if present, is complete". `recordCid({ v: { $bytes: "AA=" } })` gives the same CID as for `AA==`, and `signCopy` and `verifySignedCopy` accept such a record. The second checker refuses it as `malformed`. So the package can sign a copy that an implementation built from the document rejects. `AAA==`, `A=` and `AA===` are refused as they should be.
 
-| Change to the declaration of the first vector | Package | Second checker |
+### 2. An object with equal `/` and `bytes` members is refused
+
+`{"/": 1, "bytes": 1}` or `{"/": "a", "bytes": "a"}`, anywhere in the signed members, is a plain map by the document. The package refuses it (`Invalid $link object`, so `malformed`), because a library reads it as a link. The second checker accepts it.
+
+### 3. `sig.value` forms
+
+| `sig.value` | Package | Second checker |
 | --- | --- | --- |
-| `service: 5` | `declaration` | valid |
-| `service` of 3000 characters | `declaration` | valid |
-| `updatedAt: "junk"` | `declaration` | valid |
-| 1001 entries in `keys` | `declaration` | valid |
+| `{"/": 1, "bytes": 1}`, not text | `signature` | `malformed` |
+| text with a lone surrogate | `malformed` | `signature` |
 
-This also goes against the task's "It uses only `keys`": an old copy stops verifying because of a field that the check should not use.
-
-### 2. A `uri` that is no URI, or is too long
-
-The document asks only for "`uri` a string" under `malformed`. The schema asks for a URI of at most 3072 characters.
-
-| `uri` | Package | Second checker |
-| --- | --- | --- |
-| `x` | `malformed` | `owner` |
-| longer than 3072 characters | `malformed` | `owner` |
-
-### 3. Address rules of `entity://`
-
-The package accepts only addresses in the normal form of `docs/entity-uri.md` (DID method `plc` or `web`, lowercase type domain, and so on). The second checker accepts any DID and any NSID. `signed-copies.md` links to that page but does not say that its normal form is part of the `owner` check.
-
-| `owner`, also in `uri` | Package | Second checker |
-| --- | --- | --- |
-| `did:example:ana` | `owner` | passes the address check (`signature`) |
-| `did:plc:ANA` | `owner` | passes the address check (`signature`) |
-| `did:web:127.0.0.1` | `owner` | passes the address check (`signature`) |
+Both refuse the copy; only the reason differs. The document says "Text of at most 1024 bytes".
 
 ## Notes, no action needed
 
-- The raised time limit in `tests/namespace-copy.test.ts` (20 to 40 minutes) is outside the task list. The full run stays within budget.
+- The raised time limit in `tests/namespace-copy.test.ts` (20 to 40 minutes) is outside the task list. The full run stays within the 60-minute budget.
