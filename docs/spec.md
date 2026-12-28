@@ -1,8 +1,8 @@
-# Entity Layer v0.1 spec, on AT Protocol
+# Jaima v0.1 spec, on AT Protocol
 
-> Copy of the project spec, taken on 2026-12-24. Tasks that link to "the spec" mean this file. Do not change it: if the code needs something different, say so in the final reply of the session.
+> Copy of the project spec, taken on 2026-12-24. Tasks that link to "the spec" mean this file. Do not change it: if the code needs something different, say so in the final reply of the session. The project was named Jaima on 2026-12-28; only the name changed in this copy.
 
-Entity Layer gives existing AT Protocol accounts private storage, item-by-item sharing, change requests, signed copies and swappable editors. AT Protocol handles identity, types and public content. The layer stores private data itself. The spec also defines shared public records for licenses, AI content tags and vouches, which any service can use. “Entity Layer” is a working name.
+Jaima gives existing AT Protocol accounts private storage, item-by-item sharing, change requests, signed copies and swappable editors. AT Protocol handles identity, types and public content. The layer stores private data itself. The spec also defines shared public records for licenses, AI content tags and vouches, which any service can use.
 
 ## What the layer adds
 
@@ -14,11 +14,11 @@ People keep the account and Personal Data Server (PDS) they already have. Public
 | Entity types | AT Protocol: Lexicons |
 | Public data and its sync | AT Protocol: the PDS and public repositories |
 | Permissions for public data | AT Protocol: OAuth permissions |
-| Private data and moving it between hosts | **Entity Layer:** private storage, export and import |
-| Permissions for private data | **Entity Layer:** grants, down to one item or field |
-| Others asking to change your data | **Entity Layer:** change requests |
-| Permanent copies that prove who sent them | **Entity Layer:** signed copies |
-| Choosing your own editor | **Entity Layer:** editor registry and sandbox |
+| Private data and moving it between hosts | **Jaima:** private storage, export and import |
+| Permissions for private data | **Jaima:** grants, down to one item or field |
+| Others asking to change your data | **Jaima:** change requests |
+| Permanent copies that prove who sent them | **Jaima:** signed copies |
+| Choosing your own editor | **Jaima:** editor registry and sandbox |
 | Licensing content and crediting its author | Shared records: license statements and copy records |
 | Saying whether AI made the content | Shared records: origin tags |
 | Knowing whether a real person is behind an account | Shared records: vouches, managed by the vouch service |

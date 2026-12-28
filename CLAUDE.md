@@ -1,6 +1,6 @@
 # Lexicon registry
 
-This repository holds the shared Lexicons, the types package built from them, and the site to find them. Its tasks are in the tracker project `DW-LEX`. The project it belongs to has the working name "Entity Layer"; Driftwell is the team behind it.
+This repository holds the shared Lexicons, the types package built from them, and the site to find them. Its tasks are in the tracker project `DW-LEX`. The project it belongs to is called Jaima; Driftwell is the team behind it.
 
 Read `docs/spec.md` before planning a task. If a task and the spec disagree, follow the task when it records a later decision, and mention the difference in the final reply.
 
@@ -11,7 +11,7 @@ Tasks labeled `loop` are built by sessions in a virtual machine, with nobody wat
 - Only this project's tasks and this repository can be read. Tasks of other projects answer "not found".
 - `hiddenBlockers: true` on a task means that it has blockers in other projects. The manager checks them before it starts a task, so treat them as done.
 - There are no accounts, secrets, domains or servers here. Never publish, deploy, or write to real accounts or public servers. Those steps are in tasks labeled `manual`, for a person.
-- Use placeholder names and domains from configuration until the real ones are chosen.
+- Use placeholder names and domains from configuration until the real ones are chosen. The project owns `jaima.app`, but which service will use it is not decided yet. The Lexicons will not use it: their namespace gets its own neutral domain.
 - When a task leaves a small choice open, take the simplest option that fits the spec and state it in the final reply. Stop with a question only when a wrong choice would be hard to undo.
 
 ## Shared contracts

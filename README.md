@@ -1,6 +1,6 @@
 # lexicon-registry
 
-Shared Lexicon definitions for the Entity Layer, and a registry to find and reuse them.
+Shared Lexicon definitions for Jaima, and a registry to find and reuse them.
 
 **Until the project has a domain, our types use a placeholder namespace, kept in `namespace.json`. Lexicons under it MUST NOT be published to the network.**
 
