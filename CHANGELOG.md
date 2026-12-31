@@ -2,6 +2,13 @@
 
 Changes to published paths and types.
 
+## Unreleased
+
+### Added
+
+- The repository and `@driftwell/lexicons` are licensed under Apache-2.0: `LICENSE` at the root and in the package, and `"license": "Apache-2.0"` in every `package.json`.
+- `THIRD-PARTY-NOTICES.md` in the package, with the notices of the third-party Lexicons that its generated code is made from. They keep their own licenses.
+
 ## 0.12.0 - 2026-12-26
 
 ### Added

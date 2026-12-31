@@ -11,7 +11,7 @@ COPY packages/lexicons/package.json packages/lexicons/
 RUN corepack pnpm install --frozen-lockfile --prod --filter @driftwell/registry
 
 # What the site reads at start.
-COPY namespace.json CHANGELOG.md ./
+COPY namespace.json CHANGELOG.md LICENSE ./
 COPY lexicons lexicons
 COPY docs docs
 COPY packages/lexicons/examples packages/lexicons/examples

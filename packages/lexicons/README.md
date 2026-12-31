@@ -1,6 +1,6 @@
 # @driftwell/lexicons
 
-The shared types of Jaima: TypeScript types, validators, type names, rule functions, the Lexicon JSON and test vectors. `@driftwell/lexicons` is a working name. The package is ES modules only, needs Node.js 22.18 or later, and is not on npm: install it from a commit of its public repository.
+The shared types of Jaima: TypeScript types, validators, type names, rule functions, the Lexicon JSON and test vectors. `@driftwell/lexicons` is a working name. The package is ES modules only, needs Node.js 22.18 or later, and is not on npm: install it from a commit of its public repository. It is licensed under Apache-2.0 (`LICENSE`); the third-party Lexicons that some of its code is made from keep their own licenses ([`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)).
 
 **The type names use a placeholder namespace until the project has a domain. Changing the namespace breaks consumers, and any records already written with the old names.** So take names from the package, as below, and never write the namespace in your code.
 

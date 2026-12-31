@@ -74,6 +74,14 @@ if [[ -n $load_only ]]; then
   exit 0
 fi
 
+# The license and the notices of third-party Lexicons travel with the package.
+for file in LICENSE THIRD-PARTY-NOTICES.md; do
+  if [[ ! -f node_modules/@driftwell/lexicons/$file ]]; then
+    echo "The installed package lacks $file" >&2
+    exit 1
+  fi
+done
+
 node "$root/scripts/write-consumer.mjs" checks "$work/consumer"
 pnpm exec tsc -p tsconfig.json
 for program in out/*.js; do

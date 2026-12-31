@@ -8,6 +8,9 @@ PATH="$PWD/node_modules/.bin:$PATH"
 
 step() { printf '\n==> %s\n' "$*"; }
 
+step 'Licenses'
+node scripts/check-license.mjs
+
 step 'Third-party Lexicons match the lock'
 node scripts/check-lock.mjs
 

@@ -2,7 +2,13 @@
 
 Shared Lexicon definitions for Jaima, and a registry to find and reuse them.
 
-**Until the project has a domain, our types use a placeholder namespace, kept in `namespace.json`. Lexicons under it MUST NOT be published to the network.**
+**Our types still use a placeholder namespace, kept in `namespace.json`. Lexicons under it MUST NOT be published to the network.**
+
+Decided, and not yet applied here (DW-LEX-0002):
+
+- Namespace: `app.jaima`
+- Domain: `jaima.app`
+- Registry site and publishing account: `lexicon.jaima.app`
 
 ## What this repository owns
 
@@ -25,7 +31,7 @@ Other projects point to these paths, so do not rename them.
 | `packages/lexicons/examples/<type name>/valid` and `/invalid` | Example JSON for each Lexicon |
 | `packages/lexicons/vectors/<topic>/` | Test vectors in JSON that any implementation can run |
 | `third-party-lexicons/` | Lexicons we reference but do not own, locked in `lexicons.json` |
-| `docs/` | Rules and formats that a Lexicon cannot hold: [public records](docs/public-records.md), [images](docs/images.md), [address proof](docs/address-proof.md), [private item addresses and versions](docs/entity-uri.md), [registry queries](docs/registry-queries.md), [service listing](docs/service-listing.md), [vouches](docs/vouches.md), [layer records](docs/layer-records.md), [layer methods](docs/layer-methods.md), [files of private items](docs/files.md), [planned moves](docs/move.md), [connect requests](docs/connect.md), [signed copies and notices](docs/signed-copies.md), [mail records](docs/mail-records.md), [the inbox](docs/inbox.md). How to [publish the Lexicons](docs/publishing.md) and to [write a record check](docs/check-template.md). Also how to run the [registry site](docs/registry-site.md) |
+| `docs/` | Rules and formats that a Lexicon cannot hold: [public records](docs/public-records.md), [images](docs/images.md), [address proof](docs/address-proof.md), [private item addresses and versions](docs/entity-uri.md), [registry queries](docs/registry-queries.md), [service listing](docs/service-listing.md), [vouches](docs/vouches.md), [layer records](docs/layer-records.md), [layer methods](docs/layer-methods.md), [files of private items](docs/files.md), [planned moves](docs/move.md), [connect requests](docs/connect.md), [signed copies and notices](docs/signed-copies.md), [mail records](docs/mail-records.md), [the inbox](docs/inbox.md). How to [publish the Lexicons](docs/publishing.md) and to [write a record check](docs/check-template.md). Also how to run the [registry site](docs/registry-site.md). The [license check](docs/licenses.md) |
 | `scripts/` | The checks and commands; `scripts/vectors/` holds the generators of test vectors |
 | `apps/registry/` | The registry site and API ([how to run it](docs/registry-site.md)) |
 
@@ -95,3 +101,15 @@ corepack pnpm exec lex install com.atproto.repo.strongRef --manifest lexicons.js
 ```
 
 Replace the type name with the one you need. Always pass both options: `lex install` deletes JSON files that the lock does not list from the folder it is given.
+
+## License
+
+[Apache-2.0](LICENSE). Copyright 2026 The Driftwell authors.
+
+Apache-2.0 does not cover the third-party material in this repository, which keeps its own licenses:
+
+- The Lexicons in `third-party-lexicons/`. Their [notices](packages/lexicons/THIRD-PARTY-NOTICES.md) are also in the types package.
+- The recorded answers of another service in `apps/registry/test/fixtures/`, which quote Lexicons of other authors under unknown licenses.
+- The OpenSpec skills in `.agents/` and `.claude/` (MIT).
+
+[`docs/licenses.md`](docs/licenses.md) records what was checked.

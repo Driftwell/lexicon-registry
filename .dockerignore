@@ -5,6 +5,7 @@
 !pnpm-workspace.yaml
 !namespace.json
 !CHANGELOG.md
+!LICENSE
 !lexicons
 !docs
 !apps/registry/package.json
