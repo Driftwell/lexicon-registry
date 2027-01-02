@@ -11,7 +11,7 @@ Tasks labeled `loop` are built by sessions in a virtual machine, with nobody wat
 - Only this project's tasks and this repository can be read. Tasks of other projects answer "not found".
 - `hiddenBlockers: true` on a task means that it has blockers in other projects. The manager checks them before it starts a task, so treat them as done.
 - There are no accounts, secrets, domains or servers here. Never publish, deploy, or write to real accounts or public servers. Those steps are in tasks labeled `manual`, for a person.
-- Use placeholder names and domains from configuration until the real ones are chosen. The project owns `jaima.app`, but which service will use it is not decided yet. The Lexicons will not use it: their namespace gets its own neutral domain.
+- Use placeholder names and domains from configuration until the real ones are applied. They are decided: the namespace is `app.jaima`, the domain is `jaima.app`, and `lexicon.jaima.app` is the registry site and the publishing account (DW-LEX-0002). Do not switch to them in other tasks: DW-LEX-0007 changes the namespace with `set-namespace`.
 - When a task leaves a small choice open, take the simplest option that fits the spec and state it in the final reply. Stop with a question only when a wrong choice would be hard to undo.
 
 ## Shared contracts
